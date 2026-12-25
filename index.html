@@ -6950,7 +6950,11 @@ body[data-theme="dark"] .penugasan-tech-manual-inp {
    ONLINE VIEWER MODE (TSM Google Sheet Read-Only Snapshot)
    ===================================================================== */
 .online-refresh-btn { display: none !important; }
-body[data-online-viewer="1"] .online-refresh-btn { display: inline-flex !important; }
+body[data-online-viewer="1"] #btnOnlineRefreshAll.online-refresh-btn { display: inline-flex !important; }
+body[data-online-viewer="1"] #btnTableOnlineRefresh,
+body[data-online-viewer="1"] #btnTagihanOnlineRefresh,
+body[data-online-viewer="1"] #btnGotwOnlineRefresh,
+body[data-online-viewer="1"] #btnThemeToggle,
 body[data-online-viewer="1"] [onclick="openModal('modalInput')"],
 body[data-online-viewer="1"] [onclick="runAction('JABOTO')"],
 body[data-online-viewer="1"] #btnMonitoringToggle,
@@ -6962,6 +6966,355 @@ body[data-online-viewer="1"] #btnGotwAutoToggle,
 body[data-online-viewer="1"] #btnInputAsa11,
 body[data-online-viewer="1"] .online-hide-local {
   display: none !important;
+}
+
+/* Full-screen detail popups with 1mm padding on all sides (APK Online only) */
+body[data-online-viewer="1"] #modalRowDetail.modal-backdrop,
+body[data-online-viewer="1"] #modalSlaBreakdown.modal-backdrop,
+body[data-online-viewer="1"] #modalSlaDetail.modal-backdrop,
+body[data-online-viewer="1"] #modalOutputHarian.modal-backdrop,
+body[data-online-viewer="1"] #modalOutputHarianDetail.modal-backdrop,
+body[data-online-viewer="1"] #modalGlobalSearch.modal-backdrop,
+body[data-online-viewer="1"] #modalRusakBerulang.modal-backdrop,
+body[data-online-viewer="1"] #modalReportStock.modal-backdrop,
+body[data-online-viewer="1"] #modalReportStockPriority.modal-backdrop,
+body[data-online-viewer="1"] #modalPipoLookup.modal-backdrop,
+body[data-online-viewer="1"] #modalRekapPdfView.modal-backdrop,
+body[data-online-viewer="1"] #modalDaftar.modal-backdrop,
+body[data-online-viewer="1"] #modalKwitansi.modal-backdrop,
+body[data-online-viewer="1"] #modalOutput.modal-backdrop,
+body[data-online-viewer="1"] #modalBonKasUsers.modal-backdrop,
+body[data-online-viewer="1"] #modalSoPartUsers.modal-backdrop,
+body[data-online-viewer="1"] #modalWipCompUpdte.modal-backdrop,
+body[data-online-viewer="1"] #modalTableFormMenu.modal-backdrop {
+  padding: 1mm !important;
+  align-items: stretch !important;
+  justify-content: stretch !important;
+}
+body[data-online-viewer="1"] #modalRowDetail > .modal,
+body[data-online-viewer="1"] #modalRowDetail > .modal.row-detail-modal,
+body[data-online-viewer="1"] #modalSlaBreakdown > .modal,
+body[data-online-viewer="1"] #modalSlaBreakdown.modal-chart-fit > .modal,
+body[data-online-viewer="1"] #modalSlaDetail > .modal,
+body[data-online-viewer="1"] #modalSlaDetail > .modal.sla-detail-modal,
+body[data-online-viewer="1"] #modalOutputHarian > .modal,
+body[data-online-viewer="1"] #modalOutputHarianDetail > .modal,
+body[data-online-viewer="1"] #modalGlobalSearch > .modal,
+body[data-online-viewer="1"] #modalGlobalSearch > .modal.gs-modal,
+body[data-online-viewer="1"] #modalRusakBerulang > .modal,
+body[data-online-viewer="1"] #modalRusakBerulang > .modal.rb-detail-modal,
+body[data-online-viewer="1"] #modalReportStock > .modal,
+body[data-online-viewer="1"] #modalReportStock > .modal.rs-stock-modal,
+body[data-online-viewer="1"] #modalReportStockPriority > .modal,
+body[data-online-viewer="1"] #modalPipoLookup > .modal,
+body[data-online-viewer="1"] #modalRekapPdfView > .modal,
+body[data-online-viewer="1"] #modalDaftar > .modal,
+body[data-online-viewer="1"] #modalKwitansi > .modal,
+body[data-online-viewer="1"] #modalOutput > .modal,
+body[data-online-viewer="1"] #modalBonKasUsers > .modal,
+body[data-online-viewer="1"] #modalSoPartUsers > .modal,
+body[data-online-viewer="1"] #modalWipCompUpdte > .modal,
+body[data-online-viewer="1"] #modalTableFormMenu > .modal {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  margin: 0 !important;
+  border-radius: 6px !important;
+}
+body[data-online-viewer="1"] #modalRowDetail .modal-header,
+body[data-online-viewer="1"] #modalSlaBreakdown .modal-header,
+body[data-online-viewer="1"] #modalSlaDetail .modal-header,
+body[data-online-viewer="1"] #modalOutputHarian .modal-header,
+body[data-online-viewer="1"] #modalGlobalSearch .modal-header {
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 10px;
+}
+body[data-online-viewer="1"] #modalSlaBreakdown #slaBreakBody,
+body[data-online-viewer="1"] #modalGlobalSearch .gs-table-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none !important;
+  overflow: auto !important;
+}
+
+/* Compact table text & cell size (APK Online only, excluding mini chart tables .daily-tbl) */
+body[data-online-viewer="1"] table:not(.daily-tbl),
+body[data-online-viewer="1"] table.clean-table {
+  font-size: 11px !important;
+  line-height: 1.25 !important;
+}
+body[data-online-viewer="1"] table:not(.daily-tbl) thead th,
+body[data-online-viewer="1"] table.clean-table thead th,
+body[data-online-viewer="1"] table.clean-table thead tr.hdr-titles th {
+  font-size: 10.5px !important;
+  padding: 5px 6px !important;
+  line-height: 1.2 !important;
+}
+body[data-online-viewer="1"] table:not(.daily-tbl) tbody td,
+body[data-online-viewer="1"] table.clean-table tbody td {
+  font-size: 11px !important;
+  padding: 4px 6px !important;
+  line-height: 1.25 !important;
+}
+body[data-online-viewer="1"] .daily-box table.daily-tbl,
+body[data-online-viewer="1"] .daily-box table.daily-tbl th,
+body[data-online-viewer="1"] .daily-box table.daily-tbl td {
+  font-size: 7px !important;
+  padding: 1px 2px !important;
+  line-height: 1.1 !important;
+}
+body[data-online-viewer="1"] .daily-finish-wrap .chart-box-title,
+body[data-online-viewer="1"] .daily-finish-wrap .tech-legend {
+  font-size: 8px !important;
+  line-height: 1.1 !important;
+}
+body[data-online-viewer="1"] .daily-finish-wrap .d-val {
+  font-size: 6px !important;
+  line-height: 1 !important;
+  margin-bottom: 1px !important;
+}
+body[data-online-viewer="1"] .daily-finish-wrap table.daily-tbl {
+  width: 100% !important;
+  table-layout: fixed !important;
+  font-size: 5.8px !important;
+  letter-spacing: -0.35px !important;
+  line-height: 1.05 !important;
+}
+body[data-online-viewer="1"] .daily-finish-wrap table.daily-tbl th,
+body[data-online-viewer="1"] .daily-finish-wrap table.daily-tbl td {
+  font-size: 5.8px !important;
+  padding: 1px 0 !important;
+  line-height: 1.08 !important;
+  overflow: hidden !important;
+}
+body[data-online-viewer="1"] .daily-finish-wrap table.daily-tbl th.row-name {
+  width: 38px !important;
+  font-size: 5.6px !important;
+  padding: 1px 2px !important;
+  white-space: nowrap !important;
+}
+body[data-online-viewer="1"] table.clean-table thead tr.hdr-titles th.col-no,
+body[data-online-viewer="1"] table.clean-table tbody td.col-no {
+  min-width: 34px !important;
+  width: 34px !important;
+  padding: 4px 3px !important;
+  font-size: 10px !important;
+}
+body[data-online-viewer="1"] table.clean-table .hdr-filters th {
+  padding: 3px 4px !important;
+}
+body[data-online-viewer="1"] table.clean-table .hdr-filters input,
+body[data-online-viewer="1"] table.clean-table .hdr-filters select {
+  font-size: 10.5px !important;
+  height: 22px !important;
+  padding: 1px 4px !important;
+}
+body[data-online-viewer="1"] table .badge,
+body[data-online-viewer="1"] table .btn-xs {
+  font-size: 10px !important;
+  padding: 2px 5px !important;
+}
+
+/* Shorten Output (#chartTeknisi) & Case Masuk/Finish (#chartDaily) chart boxes to match top TAT/Visited/<7 Hari cards (APK Online only) */
+body[data-online-viewer="1"] .dash-lower-right {
+  justify-content: flex-start;
+}
+body[data-online-viewer="1"] .dash-lower-right .tech-chart-wrap,
+body[data-online-viewer="1"] .dash-lower-right .daily-finish-wrap {
+  flex: 0 0 auto !important;
+  height: clamp(106px, 16vh, 128px) !important;
+  min-height: 98px !important;
+  max-height: 130px !important;
+  padding: 4px 8px 3px !important;
+  gap: 2px !important;
+}
+body[data-online-viewer="1"] .dash-lower-right .tech-bars-area,
+body[data-online-viewer="1"] .dash-lower-right .daily-finish-wrap .daily-bars {
+  min-height: 22px !important;
+  padding: 2px 3px 1px !important;
+}
+body[data-online-viewer="1"] .dash-lower-right .tech-chart-wrap .chart-box-title,
+body[data-online-viewer="1"] .dash-lower-right .tech-chart-wrap .tech-legend {
+  font-size: 8px !important;
+  line-height: 1.1 !important;
+  gap: 6px !important;
+}
+body[data-online-viewer="1"] .dash-lower-right .tech-bars-area {
+  gap: 3px !important;
+  min-height: 24px !important;
+  padding: 2px 2px 1px !important;
+}
+body[data-online-viewer="1"] .dash-lower-right .tech-chart-wrap .t-bar {
+  width: 6px !important;
+}
+body[data-online-viewer="1"] .dash-lower-right .tech-names-row {
+  gap: 2px !important;
+  padding-top: 2px !important;
+  height: auto !important;
+  min-height: 13px !important;
+  align-items: flex-start !important;
+  overflow: visible !important;
+}
+body[data-online-viewer="1"] .dash-lower-right .tech-name {
+  font-size: 5.5px !important;
+  line-height: 1.05 !important;
+  letter-spacing: -0.2px !important;
+  white-space: normal !important;
+  word-break: break-word !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+}
+body[data-online-viewer="1"] .dash-lower-right .t-val {
+  font-size: 6px !important;
+  line-height: 1 !important;
+  margin-bottom: 1px !important;
+}
+
+/* Floating square scroll-to-top button (APK Online only, visible when scrolled down) */
+.scroll-top-float-btn {
+  display: none !important;
+}
+body[data-online-viewer="1"] .scroll-top-float-btn.is-visible {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  right: 10px;
+  bottom: 12px;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  z-index: 950;
+  cursor: pointer;
+  background: linear-gradient(180deg, rgba(14, 165, 233, 0.72) 0%, rgba(3, 105, 161, 0.78) 100%);
+  backdrop-filter: blur(2px);
+  opacity: 0.76;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  outline: 1px solid rgba(15, 23, 42, 0.7);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 2px 0 rgba(15, 23, 42, 0.55), 0 6px 14px rgba(2, 6, 23, 0.24);
+  transition: transform 0.14s ease, opacity 0.14s ease, filter 0.14s ease;
+}
+body[data-online-viewer="1"] .scroll-top-float-btn svg {
+  width: 14px;
+  height: 14px;
+}
+body[data-online-viewer="1"] .scroll-top-float-btn.is-visible:hover {
+  opacity: 0.96;
+  filter: brightness(1.06);
+}
+body[data-online-viewer="1"] .scroll-top-float-btn.is-visible:active {
+  transform: translateY(1.5px);
+}
+
+/* Mobile Cash Opname layout fix (APK Online only) */
+@media (max-width: 900px) {
+  body[data-online-viewer="1"][data-view="CASH_OPNAME"] .main-area {
+    height: auto !important;
+    min-height: 100vh !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
+  body[data-online-viewer="1"][data-view="CASH_OPNAME"] .content {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+  body[data-online-viewer="1"] .co-view {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    gap: 8px !important;
+  }
+  body[data-online-viewer="1"] .co-view > .table-bar {
+    padding: 6px 8px !important;
+    gap: 6px !important;
+    flex-wrap: wrap !important;
+  }
+  body[data-online-viewer="1"] .co-view .co-scroll {
+    flex: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    padding: 0 0 18px 0 !important;
+  }
+  body[data-online-viewer="1"] .co-grid-2,
+  body[data-online-viewer="1"] .co-grid-2.co-nota-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 8px !important;
+  }
+  body[data-online-viewer="1"] .co-grid-2.co-nota-grid > .sla-section-card {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  body[data-online-viewer="1"] .co-grid-2.co-nota-grid > .sla-section-card:last-child {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+  body[data-online-viewer="1"] .co-grid-2.co-nota-grid .co-item-scroll,
+  body[data-online-viewer="1"] .co-grid-2.co-nota-grid .co-denom-scroll {
+    flex: none !important;
+    max-height: none !important;
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+  }
+  body[data-online-viewer="1"] .co-grid-2.co-nota-grid .co-denom-tbl {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  body[data-online-viewer="1"] .co-grid-2.co-nota-grid .co-denom-tbl th:last-child,
+  body[data-online-viewer="1"] .co-grid-2.co-nota-grid .co-denom-tbl td:last-child {
+    width: auto !important;
+    min-width: 82px !important;
+  }
+  body[data-online-viewer="1"] .co-grid-2.co-nota-grid .co-denom-tbl .co-qty-inp {
+    width: 56px !important;
+    padding: 3px 4px !important;
+    font-size: 11px !important;
+    text-align: center !important;
+  }
+  body[data-online-viewer="1"] .co-nota-summary-row {
+    padding: 8px !important;
+    gap: 8px !important;
+    flex-direction: column !important;
+  }
+  body[data-online-viewer="1"] .co-nota-saldo-field,
+  body[data-online-viewer="1"] .co-nota-diff-box {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    flex: none !important;
+    margin-left: 0 !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+  }
+  body[data-online-viewer="1"] .co-nota-diff-val {
+    font-size: 14px !important;
+    word-break: break-word;
+  }
+  body[data-online-viewer="1"] .co-inp-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    padding: 8px !important;
+    gap: 8px !important;
+  }
+  body[data-online-viewer="1"] .co-pic-input-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    padding: 8px !important;
+    gap: 8px !important;
+  }
+  body[data-online-viewer="1"] .co-report-wrap {
+    justify-content: flex-start !important;
+    overflow-x: auto !important;
+    padding: 4px 0 12px !important;
+  }
+  body[data-online-viewer="1"] .doc-co-sheet {
+    zoom: 0.43;
+    transform-origin: top left;
+  }
 }
 
 /* =====================================================================
@@ -7088,6 +7441,13 @@ body[data-online-viewer="1"] .online-hide-local {
     height: auto !important;
     min-height: 220px !important;
     max-height: none !important;
+    flex: none !important;
+  }
+  body[data-online-viewer="1"] .dash-lower-right .tech-chart-wrap,
+  body[data-online-viewer="1"] .dash-lower-right .daily-finish-wrap {
+    height: clamp(104px, 16vh, 126px) !important;
+    min-height: 98px !important;
+    max-height: 128px !important;
     flex: none !important;
   }
 }
@@ -9236,11 +9596,11 @@ body[data-online-viewer="1"] .online-hide-local {
 <!-- MODAL: PROGRESS -->
 <div id="modalProgress" class="modal-backdrop">
   <div class="modal" style="max-width:400px;">
-    <div class="modal-header"><span>Memproses Data...</span></div>
+    <div class="modal-header"><span>Mengambil Data...</span></div>
     <div class="modal-body">
-      <div id="progMsg" style="font-weight:600;">Mohon Tunggu...</div>
-      <div class="progress-wrap"><div id="progFill" class="progress-fill"></div></div>
-      <div id="progPct" style="text-align:right;font-size:12px;color:var(--muted);">0%</div>
+      <div class="progress-wrap" style="margin-top:4px;"><div id="progFill" class="progress-fill"></div></div>
+      <div id="progPct" style="text-align:center;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:4px;">0%</div>
+      <div id="progMsg" style="text-align:center;font-weight:600;">Mohon Tunggu</div>
     </div>
   </div>
 </div>
@@ -9255,6 +9615,13 @@ body[data-online-viewer="1"] .online-hide-local {
 
 <!-- FLOATING COLUMN SORT & FILTER POPOVER -->
 <div id="colMenuPopover" class="col-popover" style="display:none;" onclick="event.stopPropagation()"></div>
+
+<button id="btnScrollTopFloat" type="button" class="scroll-top-float-btn no-print" onclick="scrollActiveViewToTop()" title="Kembali ke Atas" aria-label="Scroll ke Atas">
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 19V5"/>
+    <path d="M5 12l7-7 7 7"/>
+  </svg>
+</button>
 
 <div id="toast" class="toast"></div>
 <div id="pdfNotifyStack" class="pdf-notify-stack no-print" aria-live="polite"></div>
@@ -30790,7 +31157,7 @@ async function refreshOnlineSnapshotClick(silent = false) {
   if (_onlineRefreshInFlight) return { ok: false, busy: true };
   _onlineRefreshInFlight = true;
   if (!silent) {
-    startProgressModal(10, "Mengambil Data...", 85, "Mengambil Data");
+    startProgressModal(10, "Mohon Tunggu", 85, "Mengambil Data...");
   }
   try {
     await ensureAppEngineReady();
@@ -30801,7 +31168,7 @@ async function refreshOnlineSnapshotClick(silent = false) {
       ? await window.LocalEngine.loadTsmOnlineSnapshot(true)
       : { ok: false, error: "Engine offline tidak tersedia" };
     if (!silent) {
-      _applyProgressDom(68, "Mengambil Data...");
+      _applyProgressDom(68, "Mohon Tunggu");
     }
     await Promise.all([
       typeof _silentPeriodicSheetSync === "function" ? _silentPeriodicSheetSync(true).catch(() => {}) : Promise.resolve(),
@@ -31040,10 +31407,90 @@ function escapeHtml(s) {
 
 function toggleSidebar() {
   document.getElementById("appLayout").classList.toggle("sidebar-collapsed");
+  if (typeof _syncAppHistoryGuard === "function") _syncAppHistoryGuard();
   if (typeof _refitAllTableWatermarks === "function") {
     requestAnimationFrame(_refitAllTableWatermarks);
     setTimeout(_refitAllTableWatermarks, 260);
   }
+}
+
+function closeSidebar() {
+  const lay = document.getElementById("appLayout");
+  if (lay && !lay.classList.contains("sidebar-collapsed")) {
+    lay.classList.add("sidebar-collapsed");
+    if (typeof _refitAllTableWatermarks === "function") {
+      requestAnimationFrame(_refitAllTableWatermarks);
+      setTimeout(_refitAllTableWatermarks, 260);
+    }
+  }
+}
+
+let _scrollTopBtnRaf = 0;
+function _getScrollTopFloatTargets() {
+  if (typeof document === "undefined") return [];
+  const sels = [
+    ".main-area",
+    ".content",
+    ".co-scroll",
+    ".rp-scroll",
+    ".bk-table-scroll",
+    ".table-scroll",
+    ".tagihan-scroll",
+    ".tagihan-table-wrap",
+    ".out-scroll",
+    ".sla-scroll",
+    ".rb-scroll",
+    ".abs-scroll",
+    ".modal-backdrop.open .modal-body",
+  ];
+  return Array.from(document.querySelectorAll(sels.join(","))).filter((el) => {
+    if (!el) return false;
+    const st = window.getComputedStyle(el);
+    return st.display !== "none" && st.visibility !== "hidden" && el.scrollTop > 0;
+  });
+}
+
+function _updateScrollTopFloatBtn() {
+  _scrollTopBtnRaf = 0;
+  const btn = document.getElementById("btnScrollTopFloat");
+  if (!btn || !window.ONLINE_VIEWER_MODE) return;
+  const winY = Math.max(
+    window.scrollY || 0,
+    document.documentElement ? (document.documentElement.scrollTop || 0) : 0,
+    document.body ? (document.body.scrollTop || 0) : 0
+  );
+  const anyElScrolled = _getScrollTopFloatTargets().some((el) => el.scrollTop > 60);
+  btn.classList.toggle("is-visible", winY > 60 || anyElScrolled);
+}
+
+function _scheduleScrollTopBtnUpdate() {
+  if (!window.ONLINE_VIEWER_MODE || _scrollTopBtnRaf) return;
+  _scrollTopBtnRaf = requestAnimationFrame(_updateScrollTopFloatBtn);
+}
+
+function scrollActiveViewToTop() {
+  try {
+    if (window.scrollTo) window.scrollTo({ top: 0, behavior: "smooth" });
+    if (document.documentElement) document.documentElement.scrollTop = 0;
+    if (document.body) document.body.scrollTop = 0;
+  } catch {}
+  for (const el of _getScrollTopFloatTargets()) {
+    try {
+      if (typeof el.scrollTo === "function") el.scrollTo({ top: 0, behavior: "smooth" });
+      else el.scrollTop = 0;
+    } catch {
+      el.scrollTop = 0;
+    }
+  }
+  setTimeout(_updateScrollTopFloatBtn, 160);
+  setTimeout(_updateScrollTopFloatBtn, 420);
+}
+
+if (typeof document !== "undefined") {
+  document.addEventListener("scroll", _scheduleScrollTopBtnUpdate, true);
+}
+if (typeof window !== "undefined") {
+  window.addEventListener("scroll", _scheduleScrollTopBtnUpdate, { passive: true });
 }
 
 function _bringModalToFront(modalEl) {
@@ -31078,6 +31525,7 @@ function openModal(id) {
   }
   if (id === "modalOutput") switchOutputTab("wa", document.querySelector("#modalOutput .tab-btn"));
   _syncMainModalScrollLock();
+  if (id !== "modalProgress" && typeof _syncAppHistoryGuard === "function") _syncAppHistoryGuard();
 }
 function closeModal(id) {
   closeColMenu();
@@ -31087,6 +31535,7 @@ function closeModal(id) {
     modalEl.style.zIndex = "";
   }
   _syncMainModalScrollLock();
+  if (id !== "modalProgress" && typeof _syncAppHistoryGuard === "function") _syncAppHistoryGuard();
 }
 
 async function apiGet(url) {
@@ -31208,17 +31657,15 @@ function _toSliderTitleCase(txt) {
 }
 
 function _sidebarNavigate(openFn) {
+  closeSidebar();
   state.navHistory = [];
   if (state.activeView !== "DASHBOARD") {
     state.activeView = "DASHBOARD";
     state.activeTable = "DASHBOARD";
   }
-  try {
-    if (window.location.protocol !== "file:") {
-      history.replaceState({ view: "DASHBOARD", table: "DASHBOARD" }, "", "#dashboard");
-    }
-  } catch {}
-  return openFn();
+  const res = openFn();
+  if (typeof _syncAppHistoryGuard === "function") _syncAppHistoryGuard();
+  return res;
 }
 
 function renderSidebar() {
@@ -31249,7 +31696,7 @@ function renderSidebar() {
   nav.innerHTML = `
     <div>
       <div class="nav-list">
-        <button class="nav-item ${state.activeView === "DASHBOARD" ? "active" : ""}" onclick="switchToDashboard()">
+        <button class="nav-item ${state.activeView === "DASHBOARD" ? "active" : ""}" onclick="_sidebarNavigate(() => switchToDashboard())">
           <span>DASHBOARD</span>
         </button>
         <button class="nav-item ${state.activeView === "SLA" && state.activeTable !== "VISITED" && state.activeTable !== "FINISH7" ? "active" : ""}" onclick="_sidebarNavigate(() => openSlaView())">
@@ -31690,26 +32137,74 @@ function _findHistoryIdx(navArr, target) {
   return -1;
 }
 
-function _syncBrowserHistoryState(viewState, replace = false) {
+let _skipNextModalPopstate = 0;
+
+function _getTopOpenBackModal() {
+  if (typeof document === "undefined") return null;
+  const opens = Array.from(document.querySelectorAll(".modal-backdrop.open")).filter((el) => {
+    if (!el || el.id === "modalProgress") return false;
+    if (el.id === "modalSiteCode" && typeof state !== "undefined" && state._firstSiteSetupRequired) return false;
+    return true;
+  });
+  if (!opens.length) return null;
+  opens.sort((a, b) => {
+    const za = parseInt(window.getComputedStyle(a).zIndex, 10) || 1000;
+    const zb = parseInt(window.getComputedStyle(b).zIndex, 10) || 1000;
+    return zb - za;
+  });
+  return opens[0];
+}
+
+function _isMobileSidebarOpen() {
+  if (typeof window === "undefined" || window.innerWidth > 860) return false;
+  const lay = document.getElementById("appLayout");
+  return !!(lay && !lay.classList.contains("sidebar-collapsed"));
+}
+
+function _hasAppBackTarget() {
+  if (_getTopOpenBackModal()) return true;
+  if (_isMobileSidebarOpen()) return true;
+  if (state.activeView !== "DASHBOARD") return true;
+  if (Array.isArray(state.navHistory) && state.navHistory.length > 0) return true;
+  return false;
+}
+
+function _syncAppHistoryGuard() {
   try {
-    if (window.location.protocol !== "file:") {
-      const hashUrl = viewState.view === "DASHBOARD"
-        ? "#dashboard"
-        : `#${encodeURIComponent(viewState.view + ":" + viewState.table)}`;
-      if (replace || (history.state && history.state.modal)) {
-        history.replaceState(viewState, "", hashUrl);
+    if (typeof window === "undefined" || window.location.protocol === "file:") return;
+    const needGuard = _hasAppBackTarget();
+    const curHash = state.activeView === "DASHBOARD"
+      ? "#dashboard"
+      : `#${encodeURIComponent((state.activeView || "DASHBOARD") + ":" + (state.activeTable || "DASHBOARD"))}`;
+    if (needGuard) {
+      const payload = { __appGuard: true, view: state.activeView, table: state.activeTable };
+      if (!(history.state && history.state.__appGuard)) {
+        history.pushState(payload, "", curHash);
       } else {
-        history.pushState(viewState, "", hashUrl);
+        history.replaceState(payload, "", curHash);
+      }
+    } else {
+      const rootPayload = { __appRoot: true, view: "DASHBOARD", table: "DASHBOARD" };
+      if (history.state && history.state.__appGuard) {
+        _skipNextModalPopstate++;
+        setTimeout(() => { if (_skipNextModalPopstate > 0) _skipNextModalPopstate--; }, 300);
+        window.history.back();
+      } else if (!history.state || !history.state.__appRoot) {
+        history.replaceState(rootPayload, "", "#dashboard");
       }
     }
   } catch {}
+}
+
+function _syncBrowserHistoryState(viewState, replace = false) {
+  _syncAppHistoryGuard();
 }
 
 function _pushHistory(viewState, pushHist) {
   if (!pushHist) return;
   if (viewState && viewState.view === "DASHBOARD") {
     state.navHistory = [];
-    _syncBrowserHistoryState({ view: "DASHBOARD", table: "DASHBOARD" }, true);
+    _syncAppHistoryGuard();
     return;
   }
   const cur = { view: state.activeView, table: state.activeTable };
@@ -31722,7 +32217,7 @@ function _pushHistory(viewState, pushHist) {
       state.navHistory.push(cur);
     }
   }
-  _syncBrowserHistoryState(viewState, false);
+  _syncAppHistoryGuard();
 }
 
 function _formSiteText(txt) {
@@ -32380,20 +32875,8 @@ function _syncPopupsWithHistoryState(st, isProgrammaticClose = false) {
 function openModalWithBack(id, replace = false) {
   openModal(id);
   _syncGlobalSearchHighlight();
-  try {
-    if (window.location.protocol !== "file:") {
-      const hash = state.activeView === "DASHBOARD" ? "#dashboard" : `#${encodeURIComponent(state.activeView + ":" + state.activeTable)}`;
-      const nextSt = { view: state.activeView, table: state.activeTable, modal: id };
-      if (replace) {
-        history.replaceState(nextSt, "", `${hash}:${id}`);
-      } else {
-        history.pushState(nextSt, "", `${hash}:${id}`);
-      }
-    }
-  } catch {}
+  _syncAppHistoryGuard();
 }
-
-let _skipNextModalPopstate = 0;
 
 function closeModalWithBack(id, skipHistoryBack = false) {
   closeColMenu();
@@ -32404,15 +32887,7 @@ function closeModalWithBack(id, skipHistoryBack = false) {
   }
   _syncGlobalSearchHighlight();
   _syncMainModalScrollLock();
-  if (!skipHistoryBack) {
-    try {
-      if (window.location.protocol !== "file:" && history.state && history.state.modal === id) {
-        _skipNextModalPopstate++;
-        setTimeout(() => { if (_skipNextModalPopstate > 0) _skipNextModalPopstate--; }, 300);
-        window.history.back();
-      }
-    } catch {}
-  }
+  if (!skipHistoryBack) _syncAppHistoryGuard();
 }
 
 function _openNavTarget(view, table, pushHist = false) {
@@ -32466,90 +32941,80 @@ function navigateBackTo(view, table) {
   _openNavTarget(target.view, target.table, false);
 }
 
-function goBack() {
-  for (const id of [..._POPUP_BACK_IDS].reverse()) {
-    const el = document.getElementById(id);
-    if (el && el.classList.contains("open")) {
-      closeModalWithBack(id);
-      return;
-    }
+function goBack(fromPopstate = false) {
+  const topModal = _getTopOpenBackModal();
+  if (topModal) {
+    closeModal(topModal.id);
+    if (!fromPopstate) _syncAppHistoryGuard();
+    return;
+  }
+  if (_isMobileSidebarOpen()) {
+    closeSidebar();
+    if (!fromPopstate) _syncAppHistoryGuard();
+    return;
   }
   if (state.activeView === "GOTW") {
     state.navHistory = [];
-    _syncBrowserHistoryState({ view: "DASHBOARD", table: "DASHBOARD" }, true);
     switchToDashboard(false);
+    if (!fromPopstate) _syncAppHistoryGuard();
     return;
   }
   if (state.navHistory && state.navHistory.length) {
     const topHist = state.navHistory[state.navHistory.length - 1];
     if (state.activeView === "CASH_OPNAME" && typeof cashOpnameState !== "undefined" && cashOpnameState.tab !== "nota" && (!topHist || topHist.view !== "CASH_OPNAME")) {
-      _syncBrowserHistoryState({ view: "CASH_OPNAME", table: "CASH_OPNAME:nota" }, true);
       switchCashOpnameTab("nota", false);
+      if (!fromPopstate) _syncAppHistoryGuard();
       return;
     }
     const prev = state.navHistory.pop();
     if (!prev || prev.view === "DASHBOARD") {
       state.navHistory = [];
-      _syncBrowserHistoryState({ view: "DASHBOARD", table: "DASHBOARD" }, true);
       switchToDashboard(false);
+      if (!fromPopstate) _syncAppHistoryGuard();
       return;
     }
-    _syncBrowserHistoryState(prev, true);
     _openNavTarget(prev.view, prev.table, false);
+    if (!fromPopstate) _syncAppHistoryGuard();
     return;
   }
   if (state.activeView === "CASH_OPNAME" && typeof cashOpnameState !== "undefined" && cashOpnameState.tab !== "nota") {
-    _syncBrowserHistoryState({ view: "CASH_OPNAME", table: "CASH_OPNAME:nota" }, true);
     switchCashOpnameTab("nota", false);
+    if (!fromPopstate) _syncAppHistoryGuard();
     return;
   }
   if (state.activeView !== "DASHBOARD") {
-    _syncBrowserHistoryState({ view: "DASHBOARD", table: "DASHBOARD" }, true);
     switchToDashboard(false);
+    if (!fromPopstate) _syncAppHistoryGuard();
     return;
   }
-  if (window.history.length > 1 && window.location.protocol !== "file:") {
+  if (!fromPopstate && window.history.length > 1 && window.location.protocol !== "file:") {
     window.history.back();
   }
 }
 
-window.addEventListener("popstate", (ev) => {
-  const st = ev.state;
-  const isProgClose = _skipNextModalPopstate > 0;
-  _syncPopupsWithHistoryState(st, isProgClose);
-  if (isProgClose) {
+window.addEventListener("popstate", () => {
+  if (_skipNextModalPopstate > 0) {
     _skipNextModalPopstate--;
-    if (!st || !st.modal) return;
-  }
-  if (st && st.view === state.activeView && st.table === state.activeTable) {
     return;
   }
-  if (!st || st.view === "DASHBOARD") {
-    state.navHistory = [];
-    switchToDashboard(false);
-    return;
+  if (_hasAppBackTarget()) {
+    goBack(true);
+    _syncAppHistoryGuard();
   }
-  const idx = _findHistoryIdx(state.navHistory, st);
-  if (idx >= 0) {
-    state.navHistory = state.navHistory.slice(0, idx);
-  }
-  _openNavTarget(st.view, st.table, false);
 });
 
 document.addEventListener("keydown", (ev) => {
   if (ev.key !== "Escape") return;
-  for (const id of [..._POPUP_BACK_IDS].reverse()) {
-    const el = document.getElementById(id);
-    if (el && el.classList.contains("open")) {
-      closeModalWithBack(id);
-      return;
-    }
+  const topModal = _getTopOpenBackModal();
+  if (topModal) {
+    closeModalWithBack(topModal.id);
+    return;
   }
 });
 
 try {
   if (window.location.protocol !== "file:") {
-    history.replaceState({ view: "DASHBOARD", table: "DASHBOARD" }, "", "#dashboard");
+    history.replaceState({ __appRoot: true, view: "DASHBOARD", table: "DASHBOARD" }, "", "#dashboard");
   }
 } catch {}
 
@@ -38220,6 +38685,8 @@ function closeProgressModalNow() {
   state._localProgressActive = false;
   closeModal("modalProgress");
   _setProgressModalTitle("Memproses Data...");
+  const m = document.getElementById("progMsg");
+  if (m) m.textContent = "Mohon Tunggu";
 }
 
 async function finishProgressModal(msg = "Selesai!") {
