@@ -7100,6 +7100,54 @@ body[data-online-viewer="1"] #modalGlobalSearch .modal-header {
   gap: 6px;
   padding: 8px 10px;
 }
+body[data-online-viewer="1"] #modalRowDetail .modal-body {
+  padding: 6px !important;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+body[data-online-viewer="1"] #modalRowDetail .row-detail-grid,
+body[data-online-viewer="1"] #modalRowDetail .row-detail-grid.is-rows-6 {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  grid-template-rows: none !important;
+  grid-auto-flow: row !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 6px !important;
+  box-sizing: border-box !important;
+}
+body[data-online-viewer="1"] #modalRowDetail .row-detail-card {
+  width: 100% !important;
+  min-width: 0 !important;
+  padding: 7px 9px !important;
+  gap: 3px !important;
+  border-radius: 7px !important;
+  box-sizing: border-box !important;
+  overflow: hidden;
+}
+body[data-online-viewer="1"] #modalRowDetail .row-detail-card.span-2,
+body[data-online-viewer="1"] #modalRowDetail .row-detail-card.span-all {
+  grid-column: 1 / -1 !important;
+}
+body[data-online-viewer="1"] #modalRowDetail .row-detail-card .k {
+  font-size: 9.5px !important;
+  line-height: 1.2 !important;
+}
+body[data-online-viewer="1"] #modalRowDetail .row-detail-card .v {
+  font-size: 11.5px !important;
+  line-height: 1.3 !important;
+  word-break: break-word !important;
+  overflow-wrap: anywhere !important;
+}
+body[data-online-viewer="1"] #modalRowDetail .modal-header .btn,
+body[data-online-viewer="1"] #modalRowDetail .modal-header .icon-btn {
+  height: 26px !important;
+  min-height: 26px !important;
+  font-size: 11px !important;
+  padding: 0 8px !important;
+}
 body[data-online-viewer="1"] #modalSlaBreakdown #slaBreakBody,
 body[data-online-viewer="1"] #modalGlobalSearch .gs-table-wrap {
   flex: 1 1 auto;
@@ -10374,6 +10422,7 @@ window.__EMBEDDED_BON_SALDO_KAS_HTML__ = "PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9Im
       return fb;
     };
     return {
+      siteIdx: findHdr(["site", "branch office", "branch", "site code"], 1),
       vpIdx: findHdr(["value part item cost"], 46),
       catIdx: findHdr(["category barang"], 48),
       diagIdx: findHdr(["diagram number"], 49),
@@ -10400,6 +10449,7 @@ window.__EMBEDDED_BON_SALDO_KAS_HTML__ = "PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9Im
     const seriColIdx = detectSeriHeaderIdx(headers);
     const petugasColIdx = detectPetugasHeaderIdx(headers);
     const partColIdxs = detectPartColIndices(headers);
+    const siteColIdx = Number.isInteger(partColIdxs.siteIdx) ? partColIdxs.siteIdx : 1;
     const srIdx = Number.isInteger(partColIdxs.serviceRepIdx) ? partColIdxs.serviceRepIdx : 71;
     const tailDelimsAfterBt = headers.length > srIdx ? Math.max(0, headers.length - 1 - srIdx) : 3;
 
@@ -10408,7 +10458,7 @@ window.__EMBEDDED_BON_SALDO_KAS_HTML__ = "PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9Im
       : (siteFilterUpper ? [_u(siteFilterUpper)].filter(Boolean) : []);
     const filterSet = filterList.length > 1 ? new Set(filterList) : null;
     const singleSite = filterList.length === 1 ? filterList[0] : "";
-    const needles = filterList.map((s) => [s, s.toLowerCase()]);
+    const needles = filterList.map((s) => [s, s.toLowerCase(), s.charAt(0) + s.slice(1).toLowerCase()]);
 
     const rows = [];
     const len = clean.length;
@@ -10448,11 +10498,13 @@ window.__EMBEDDED_BON_SALDO_KAS_HTML__ = "PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9Im
       return false;
     };
 
-    const needleCursors = needles.map(([sUp, sLow]) => ({
+    const needleCursors = needles.map(([sUp, sLow, sCap]) => ({
       sUp,
       sLow,
+      sCap,
       nUp: pos < len ? clean.indexOf(sUp, pos) : -1,
       nLow: (pos < len && sLow !== sUp) ? clean.indexOf(sLow, pos) : -1,
+      nCap: (pos < len && sCap !== sUp && sCap !== sLow) ? clean.indexOf(sCap, pos) : -1,
     }));
     let nextQuote = pos < len ? clean.indexOf('"', pos) : -1;
 
@@ -10482,13 +10534,17 @@ window.__EMBEDDED_BON_SALDO_KAS_HTML__ = "PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9Im
               if (nc.nLow !== -1 && nc.nLow < pos) nc.nLow = clean.indexOf(nc.sLow, pos);
               if (nc.nLow !== -1 && nc.nLow < lineEnd) { maybeMatch = true; break; }
             }
+            if (nc.sCap !== nc.sUp && nc.sCap !== nc.sLow) {
+              if (nc.nCap !== -1 && nc.nCap < pos) nc.nCap = clean.indexOf(nc.sCap, pos);
+              if (nc.nCap !== -1 && nc.nCap < lineEnd) { maybeMatch = true; break; }
+            }
           }
         }
         const maybeBt = collectBtRows && !maybeMatch && hasTailBtInRange(pos, lineEnd);
         if (maybeMatch || maybeBt) {
           const line = preSliced !== null ? preSliced : clean.slice(pos, lineEnd);
           const row = parseCsvSingleLine(line, delim);
-          const sVal = _u(row[1]);
+          const sVal = _u(row[siteColIdx]).replace(/^[\s'|]+/, "").trim();
           if (maybeMatch && (!filterSet || filterSet.has(sVal))) {
             if (!singleSite || sVal === singleSite) rows.push(row);
           }
@@ -10513,6 +10569,7 @@ window.__EMBEDDED_BON_SALDO_KAS_HTML__ = "PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9Im
     const seriColIdx = detectSeriHeaderIdx(headers);
     const petugasColIdx = detectPetugasHeaderIdx(headers);
     const partColIdxs = detectPartColIndices(headers);
+    const siteColIdx = Number.isInteger(partColIdxs.siteIdx) ? partColIdxs.siteIdx : 1;
     const srIdx = Number.isInteger(partColIdxs.serviceRepIdx) ? partColIdxs.serviceRepIdx : 71;
     const tailDelimsAfterBt = headers.length > srIdx ? Math.max(0, headers.length - 1 - srIdx) : 3;
 
@@ -10521,7 +10578,7 @@ window.__EMBEDDED_BON_SALDO_KAS_HTML__ = "PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9Im
       : (siteFilterUpper ? [_u(siteFilterUpper)].filter(Boolean) : []);
     const filterSet = filterList.length > 1 ? new Set(filterList) : null;
     const singleSite = filterList.length === 1 ? filterList[0] : "";
-    const needles = filterList.map((s) => [s, s.toLowerCase()]);
+    const needles = filterList.map((s) => [s, s.toLowerCase(), s.charAt(0) + s.slice(1).toLowerCase()]);
     const rows = [];
     const len = clean.length || 1;
     let pos = nlIdx >= 0 ? nlIdx + 1 : len;
@@ -10560,11 +10617,13 @@ window.__EMBEDDED_BON_SALDO_KAS_HTML__ = "PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9Im
       return false;
     };
 
-    const needleCursors = needles.map(([sUp, sLow]) => ({
+    const needleCursors = needles.map(([sUp, sLow, sCap]) => ({
       sUp,
       sLow,
+      sCap,
       nUp: pos < len ? clean.indexOf(sUp, pos) : -1,
       nLow: (pos < len && sLow !== sUp) ? clean.indexOf(sLow, pos) : -1,
+      nCap: (pos < len && sCap !== sUp && sCap !== sLow) ? clean.indexOf(sCap, pos) : -1,
     }));
     let nextQuote = pos < len ? clean.indexOf('"', pos) : -1;
     let sliceStartMs = performance.now();
@@ -10596,13 +10655,17 @@ window.__EMBEDDED_BON_SALDO_KAS_HTML__ = "PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9Im
               if (nc.nLow !== -1 && nc.nLow < pos) nc.nLow = clean.indexOf(nc.sLow, pos);
               if (nc.nLow !== -1 && nc.nLow < lineEnd) { maybeMatch = true; break; }
             }
+            if (nc.sCap !== nc.sUp && nc.sCap !== nc.sLow) {
+              if (nc.nCap !== -1 && nc.nCap < pos) nc.nCap = clean.indexOf(nc.sCap, pos);
+              if (nc.nCap !== -1 && nc.nCap < lineEnd) { maybeMatch = true; break; }
+            }
           }
         }
         const maybeBt = collectBtRows && !maybeMatch && hasTailBtInRange(pos, lineEnd);
         if (maybeMatch || maybeBt) {
           const line = preSliced !== null ? preSliced : clean.slice(pos, lineEnd);
           const row = parseCsvSingleLine(line, delim);
-          const sVal = _u(row[1]);
+          const sVal = _u(row[siteColIdx]).replace(/^[\s'|]+/, "").trim();
           if (maybeMatch && (!filterSet || filterSet.has(sVal))) {
             if (!singleSite || sVal === singleSite) rows.push(row);
           }
@@ -10655,7 +10718,7 @@ window.__EMBEDDED_BON_SALDO_KAS_HTML__ = "PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9Im
     const petugasVal = (pPrimary && pPrimary !== "-") ? pPrimary : (pFallback && pFallback !== "-" ? pFallback : "");
     return {
       src: srcKind,
-      siteCol: _u(g(1)),
+      siteCol: _u(g(pIdxs.siteIdx ?? 1)).replace(/^[\s'|]+/, "").trim(),
       caseNo: g(2).replace(/^\|?'+/, ""),
       tglCaseStr: g(3),
       petugas: petugasVal,
@@ -16241,6 +16304,16 @@ function doPost(e) {
       mem.waConfig = await idbGet("kv", siteWcKey, null);
       mem.noSuratLedger = await loadNoSuratLedgerForSiteLocal(mem.siteCode);
     }
+    const cachedMtimeSite = _u(mem.lastFileMtimes?.site || "");
+    if (cachedMtimeSite && cachedMtimeSite !== _u(mem.siteCode || "TSM")) {
+      mem.records = [];
+      mem.psrRecords = [];
+      mem.asaActive = null;
+      mem.asa11UpdateInfo = null;
+      mem.dataTimestampStr = "";
+      mem.pendingDeltaText = "";
+      mem.prevPendingTotal = null;
+    }
     mem._waConfigSite = mem.siteCode;
     const savedParsedCsv = await idbGet("kv", "parsedAsr10Cache", null);
     if (savedParsedCsv && typeof savedParsedCsv === "object" && _u(savedParsedCsv.site) === _u(mem.siteCode || "TSM")) {
@@ -16859,7 +16932,8 @@ function doPost(e) {
 
     await reportLocalProgress(48, "Membaca Data");
     const siteUpper = _u(site);
-    const siteAllRows = siteUpper ? pParsedAll.rows.filter((r) => _u(Array.isArray(r) ? r[1] : "") === siteUpper) : pParsedAll.rows;
+    const wipSiteIdx = Number.isInteger(pParsedAll?.partColIdxs?.siteIdx) ? pParsedAll.partColIdxs.siteIdx : 1;
+    const siteAllRows = siteUpper ? pParsedAll.rows.filter((r) => _u(Array.isArray(r) ? r[wipSiteIdx] : "").replace(/^[\s'|]+/, "").trim() === siteUpper) : pParsedAll.rows;
     const pParsed = { ...pParsedAll, rows: siteAllRows.filter((r) => !isExplicitBeresRow(r)) };
     const origSiteRowCnt = siteAllRows.length;
     const skippedBeres = origSiteRowCnt - pParsed.rows.length;
@@ -19454,7 +19528,7 @@ function doPost(e) {
     const curSite = _u(srcMem.siteCode || "TSM") || "TSM";
     const allRecs = Array.isArray(srcMem.psrRecords) ? srcMem.psrRecords : [];
     const siteMatched = allRecs.filter((r) => r && (_u(r.siteCol) === curSite || _u(r.serviceRep) === curSite));
-    const pool = siteMatched.length > 0 ? siteMatched : allRecs;
+    const pool = siteMatched;
     const btSet = new Set();
     const btCounts = new Map();
     for (const r of pool) {
@@ -28896,6 +28970,7 @@ function doPost(e) {
         await saveNoSuratLedgerForSiteLocal(prevSite, mem.noSuratLedger).catch(() => {});
       }
       const site = _u(body.site_code || "TSM").replace(/[^A-Z0-9_-]/g, "") || "TSM";
+      const siteChanged = prevSite !== site;
       mem.siteCode = site;
       mem._hasPersistedSite = true;
       await idbSet("kv", "siteCode", site);
@@ -28908,6 +28983,22 @@ function doPost(e) {
       mem._waConfigSite = site;
       mem.formOverrides = _stripNoSuratFromOverridesLocal(mem.formOverrides);
       mem.noSuratLedger = site === "TSM" ? [] : await loadNoSuratLedgerForSiteLocal(site);
+      if (siteChanged) {
+        mem.records = [];
+        mem.psrRecords = [];
+        mem.asaActive = null;
+        mem.asa11UpdateInfo = null;
+        mem.dataTimestampStr = "";
+        mem.pendingDeltaText = "";
+        mem.prevPendingTotal = null;
+        mem.lastFileMtimes = { pending: 0, beres: 0, pendingStr: "", beresStr: "", site };
+        mem.psrBtFilter = "ALL";
+        mem.dashFilterMonth = "ALL";
+        mem._model = null;
+        mem._psrModel = null;
+        mem._psrModelSig = "";
+        mem._psrModelCache = {};
+      }
       if (_u(mem._parsedAsr10Cache?.site) !== site) mem._parsedAsr10Cache = {};
       addLog("Site", `Kode Site Drive U diatur ke: ${site}`);
       let synced = false;
@@ -28916,13 +29007,16 @@ function doPost(e) {
         try {
           const perm = await mem.driveUHandle.queryPermission({ mode: "read" });
           if (perm === "granted") {
-            const syncRes = await syncFromDriveUHandle(mem.driveUHandle, false, { silent: true });
+            const syncRes = await syncFromDriveUHandle(mem.driveUHandle, false, { silent: true, force: siteChanged });
             if (syncRes !== null) {
               synced = true;
               rowsCnt = typeof syncRes === "object" ? syncRes.rows : syncRes;
             }
           }
         } catch {}
+      }
+      if (siteChanged && !synced) {
+        await saveCoreStateToIdb().catch(() => {});
       }
       computeDerivedModel(mem);
       return { ok: true, site_code: mem.siteCode, synced, rows: rowsCnt };
@@ -30197,8 +30291,8 @@ function doPost(e) {
     const site = mem.siteCode || "TSM";
     const site1Idx = h1Map.get("site");
     let data1 = asa1Rows.slice(1).filter((r) => r.some((v) => _s(v) !== ""));
-    if (site1Idx !== undefined && data1.some((r) => _u(r[site1Idx]) === site)) {
-      data1 = data1.filter((r) => _u(r[site1Idx]) === site);
+    if (site1Idx !== undefined && data1.some((r) => _u(r[site1Idx]).replace(/^[\s'|]+/, "").trim() !== "")) {
+      data1 = data1.filter((r) => _u(r[site1Idx]).replace(/^[\s'|]+/, "").trim() === site);
     }
 
     // Validasi tidak ada case yang sudah INVOICED (persis Excel & backend)
@@ -30415,8 +30509,8 @@ function doPost(e) {
 
     const site2Idx = h2Map.get("site");
     let data11 = asa11Rows.slice(1).filter((r) => r.some((v) => _s(v) !== ""));
-    if (site2Idx !== undefined && data11.some((r) => _u(r[site2Idx]) === site)) {
-      data11 = data11.filter((r) => _u(r[site2Idx]) === site);
+    if (site2Idx !== undefined && data11.some((r) => _u(r[site2Idx]).replace(/^[\s'|]+/, "").trim() !== "")) {
+      data11 = data11.filter((r) => _u(r[site2Idx]).replace(/^[\s'|]+/, "").trim() === site);
     }
 
     const caseNewRecs = [];
@@ -31646,6 +31740,10 @@ async function ensureAppEngineReady() {
         if (pHdr) pHdr.textContent = "Mengambil Data...";
         const pMsg = document.getElementById("progMsg");
         if (pMsg) pMsg.textContent = "Mohon Tunggu";
+        const hintEl = document.querySelector("#tableView .table-hint-bar");
+        if (hintEl && /Klik 3x/i.test(hintEl.textContent || "")) {
+          hintEl.textContent = "Klik 1x pada baris untuk melihat detail";
+        }
       }
       if (window.LocalEngine) {
         await window.LocalEngine.loadCoreStateFromIdb();
@@ -31690,11 +31788,15 @@ async function refreshOnlineSnapshotClick(silent = false) {
       typeof refreshRekapPdfData === "function" ? refreshRekapPdfData(false, true).catch(() => {}) : Promise.resolve(),
     ]);
     await refreshAppState(true);
-    if (state.activeView === "TABLE") await loadTableData();
+    if (String(state.siteCode || "TSM").toUpperCase() !== "TSM" && ["BON_SALDO_KAS", "SO_BARANG", "SO_PART"].includes(state.activeView)) {
+      await openDashboardView(false);
+    } else if (state.activeView === "TABLE") await loadTableData();
     else if (state.activeView === "SURAT") await loadSuratData();
     else if (state.activeView === "SLA") await loadSlaData();
     else if (state.activeView === "OUTPUT") await loadOutputInsentifData();
     else if (state.activeView === "REKAP_PENDING") await loadRekapPendingData();
+    else if (state.activeView === "RUSAK_BERULANG") await renderRusakBerulangView();
+    else if (state.activeView === "UM_NAS") await loadUmNasView(false);
     else if (state.activeView === "CASH_OPNAME") await loadCashOpnameData();
     else if (state.activeView === "TAGIHAN") await loadTagihanInvoiceData();
     else if (state.activeView === "GOTW") await loadGotwData(false);
@@ -32886,11 +32988,15 @@ async function saveSiteCodeSetting() {
     }
     await refreshAppState(true);
     await _syncSebaranAfterDataChange(true);
-    if (state.activeView === "TABLE") await loadTableData();
+    if (String(state.siteCode || "TSM").toUpperCase() !== "TSM" && ["BON_SALDO_KAS", "SO_BARANG", "SO_PART"].includes(state.activeView)) {
+      await openDashboardView(false);
+    } else if (state.activeView === "TABLE") await loadTableData();
     else if (state.activeView === "SURAT") await loadSuratData();
     else if (state.activeView === "SLA") await loadSlaData();
     else if (state.activeView === "OUTPUT") await loadOutputInsentifData();
     else if (state.activeView === "REKAP_PENDING") await loadRekapPendingData();
+    else if (state.activeView === "RUSAK_BERULANG") await renderRusakBerulangView();
+    else if (state.activeView === "UM_NAS") await loadUmNasView(false);
     else if (state.activeView === "CASH_OPNAME") await loadCashOpnameData();
     else if (state.activeView === "TAGIHAN") await loadTagihanInvoiceData();
     else if (state.activeView === "GOTW") await loadGotwData(false);
@@ -38086,7 +38192,7 @@ async function loadTableData(opts = {}) {
       const stampHtml = pTime
         ? `<span id="tablePendingUpdateStamp" class="table-hint-stamp" title="Tanggal update file ASR10_PENDING">Update ASR10_PENDING (${escapeHtml(pSrc || "Drive U")}): <b>${escapeHtml(pTime)}</b></span>`
         : `<span id="tablePendingUpdateStamp" class="table-hint-stamp">Update ASR10_PENDING: -</span>`;
-      hintBar.innerHTML = `<span>Klik 3x pada baris untuk melihat detail</span>${stampHtml}`;
+      hintBar.innerHTML = `<span>${window.ONLINE_VIEWER_MODE ? "Klik 1x pada baris untuk melihat detail" : "Klik 3x pada baris untuk melihat detail"}</span>${stampHtml}`;
     } else if (newGroupStampMenus.includes(d.name)) {
       const aInfo = d.asa11_update_info || (state.data && state.data.asa11_update_info) || {};
       const dashRaw = String(state.data?.dashboard?.D4?.display || "").trim();
@@ -38097,9 +38203,9 @@ async function loadTableData(opts = {}) {
       const stampHtml = validTime
         ? `<span id="tableNewUpdateStamp" class="table-hint-stamp" title="Tanggal update data (${escapeHtml(aSrc)})">Update (${escapeHtml(aSrc)}): <b>${escapeHtml(validTime)}</b></span>`
         : `<span id="tableNewUpdateStamp" class="table-hint-stamp">Update: -</span>`;
-      hintBar.innerHTML = `<span>Klik 3x pada baris untuk melihat detail</span>${stampHtml}`;
+      hintBar.innerHTML = `<span>${window.ONLINE_VIEWER_MODE ? "Klik 1x pada baris untuk melihat detail" : "Klik 3x pada baris untuk melihat detail"}</span>${stampHtml}`;
     } else {
-      hintBar.innerHTML = `<span>Klik 3x pada baris untuk melihat detail</span>`;
+      hintBar.innerHTML = `<span>${window.ONLINE_VIEWER_MODE ? "Klik 1x pada baris untuk melihat detail" : "Klik 3x pada baris untuk melihat detail"}</span>`;
     }
   }
 
@@ -38356,11 +38462,12 @@ async function loadTableData(opts = {}) {
       if (hasPrintedWipNr) trClsList.push("row-printed-wip-nr");
       if (hasWipNrStock) trClsList.push("row-wip-nr-stock-ada");
       const trClsAttr = trClsList.length ? ` class="${trClsList.join(" ")}"` : "";
+      const clickVerb = window.ONLINE_VIEWER_MODE ? "Klik 1x pada baris untuk melihat detail" : "Klik 3x pada baris untuk melihat detail";
       const rowTip = hasWipNrStock
-        ? `Type ${nrStockRow.type_raw || nrStockRow.tipe_produk} ada stok (${nrStockRow.nama_stock}: Saldo ${nrStockRow.saldo}) • Klik 3x pada baris untuk melihat detail`
+        ? `Type ${nrStockRow.type_raw || nrStockRow.tipe_produk} ada stok (${nrStockRow.nama_stock}: Saldo ${nrStockRow.saldo}) • ${clickVerb}`
         : (hasPrintedWipNr
-          ? "Status WIP NR (otomatis ditandai kuning) • Klik 3x pada baris untuk melihat detail"
-          : "Klik 3x pada baris untuk melihat detail");
+          ? `Status WIP NR (otomatis ditandai kuning) • ${clickVerb}`
+          : clickVerb);
       html += `<tr${trClsAttr} style="cursor:pointer;" onclick="_handleTableRowClick(event, ${idx})" title="${escapeHtml(rowTip)}"><td class="col-no col-compact">${startNo + idx + 1}</td>`;
       if (hasPdfCol) {
         const typVal = pdfColIdxMap.type ? (rObj.cells[pdfColIdxMap.type]?.display || "") : "";
@@ -38881,7 +38988,12 @@ function exportRekapFormXlsx() {
 let _rowTripleClickState = { idx: -1, count: 0, lastMs: 0 };
 
 function _handleTableRowClick(ev, idx) {
-  if (ev && ev.target && ev.target.closest && ev.target.closest("button, a, input, label, select, .col-pdf, .col-map, .tbl-chk-label, .wip-updte-cell, .btn-copy-scl, .btn-part-stock-find, .btn-part-pipo-find")) {
+  if (ev && ev.target && ev.target.closest && ev.target.closest("button, a, input, label, select, .col-pdf, .col-map, .tbl-chk-label, .wip-updte-cell, .btn-copy-scl, .btn-part-stock-find, .btn-part-pipo-find, .row-paint-btn, .fbb-nr-sk-cell, .penugasan-tech-cell")) {
+    return;
+  }
+  if (window.ONLINE_VIEWER_MODE) {
+    _rowTripleClickState = { idx: -1, count: 0, lastMs: 0 };
+    openRowDetailModal(idx);
     return;
   }
   const now = Date.now();
@@ -39446,11 +39558,15 @@ async function uploadAsa1Files() {
     await finishProgressModal("Data Berhasil Di Perbarui");
     await refreshAppState(true);
     await _syncSebaranAfterDataChange(true);
-    if (state.activeView === "TABLE") await loadTableData();
+    if (String(state.siteCode || "TSM").toUpperCase() !== "TSM" && ["BON_SALDO_KAS", "SO_BARANG", "SO_PART"].includes(state.activeView)) {
+      await openDashboardView(false);
+    } else if (state.activeView === "TABLE") await loadTableData();
     else if (state.activeView === "SURAT") await loadSuratData();
     else if (state.activeView === "SLA") await loadSlaData();
     else if (state.activeView === "OUTPUT") await loadOutputInsentifData();
     else if (state.activeView === "REKAP_PENDING") await loadRekapPendingData();
+    else if (state.activeView === "RUSAK_BERULANG") await renderRusakBerulangView();
+    else if (state.activeView === "UM_NAS") await loadUmNasView(false);
     else if (state.activeView === "CASH_OPNAME") await loadCashOpnameData();
     showToast("Data Berhasil Di Perbarui");
   } catch (err) {
@@ -39527,11 +39643,15 @@ async function uploadAsa11OnlyFile(fAsa11) {
     await finishProgressModal("Selesai!");
     await refreshAppState(true);
     await _syncSebaranAfterDataChange(true);
-    if (state.activeView === "TABLE") await loadTableData();
+    if (String(state.siteCode || "TSM").toUpperCase() !== "TSM" && ["BON_SALDO_KAS", "SO_BARANG", "SO_PART"].includes(state.activeView)) {
+      await openDashboardView(false);
+    } else if (state.activeView === "TABLE") await loadTableData();
     else if (state.activeView === "SURAT") await loadSuratData();
     else if (state.activeView === "SLA") await loadSlaData();
     else if (state.activeView === "OUTPUT") await loadOutputInsentifData();
     else if (state.activeView === "REKAP_PENDING") await loadRekapPendingData();
+    else if (state.activeView === "RUSAK_BERULANG") await renderRusakBerulangView();
+    else if (state.activeView === "UM_NAS") await loadUmNasView(false);
     else if (state.activeView === "CASH_OPNAME") await loadCashOpnameData();
     showToast("Data Berhasil Di Perbarui");
   } catch (err) {
@@ -39670,11 +39790,15 @@ async function uploadAsr10Files() {
     await finishProgressModal("Data Berhasil Di Perbarui");
     await refreshAppState(true);
     await _syncSebaranAfterDataChange(true);
-    if (state.activeView === "TABLE") await loadTableData();
+    if (String(state.siteCode || "TSM").toUpperCase() !== "TSM" && ["BON_SALDO_KAS", "SO_BARANG", "SO_PART"].includes(state.activeView)) {
+      await openDashboardView(false);
+    } else if (state.activeView === "TABLE") await loadTableData();
     else if (state.activeView === "SURAT") await loadSuratData();
     else if (state.activeView === "SLA") await loadSlaData();
     else if (state.activeView === "OUTPUT") await loadOutputInsentifData();
     else if (state.activeView === "REKAP_PENDING") await loadRekapPendingData();
+    else if (state.activeView === "RUSAK_BERULANG") await renderRusakBerulangView();
+    else if (state.activeView === "UM_NAS") await loadUmNasView(false);
     else if (state.activeView === "CASH_OPNAME") await loadCashOpnameData();
     showToast("Data Berhasil Di Perbarui");
   } catch (err) {
