@@ -1544,17 +1544,82 @@ body[data-theme="light"] #chartTeknisi .tech-grp:hover { background: rgba(15, 23
   display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
 }
 .bar-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.search-input {
-  padding: 0 12px; border: 1px solid var(--border); border-radius: 8px;
-  width: 240px; height: 30px; font-size: 12.5px; background: var(--surface-soft); outline: none; box-sizing: border-box;
+.search-input,
+#bonKasSearchInput,
+#soBarangSearchInput,
+#soPartSearchInput,
+#bonKasUserSearchInput,
+#soUserSearchInput,
+#bonKasStatusFilter {
+  padding: 0 11px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  outline: 1px solid #cbd5e1;
+  outline-offset: 0;
+  border-radius: 7px;
+  height: 30px;
+  min-height: 30px;
+  font-size: 12.5px;
+  background: var(--surface-soft);
+  color: var(--text);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.06), 0 1.5px 0 #94a3b8;
+  box-sizing: border-box;
+  line-height: 1.2;
 }
-.search-input:focus { border-color: var(--accent); background: #fff; }
+.search-input {
+  width: 240px;
+}
+.search-input:focus,
+#bonKasSearchInput:focus,
+#soBarangSearchInput:focus,
+#soPartSearchInput:focus,
+#bonKasUserSearchInput:focus,
+#soUserSearchInput:focus,
+#bonKasStatusFilter:focus {
+  outline: 1px solid var(--accent);
+  border-color: rgba(255, 255, 255, 0.95);
+  background: #fff;
+}
+#modalBonKasUsers .btn-sm,
+#modalSoPartUsers .btn-sm {
+  height: 30px;
+  min-height: 30px;
+  padding-top: 0;
+  padding-bottom: 0;
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  line-height: 1;
+}
 .select-sm {
   padding: 0 8px; border: 1px solid var(--border); border-radius: 8px; font-size: 12px;
   background: #fff; height: 30px; min-height: 30px; box-sizing: border-box; line-height: 1.2;
 }
+#pageSizeSel,
+#gotwPageSizeSel {
+  height: 30px;
+  min-height: 30px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  outline: 1px solid #cbd5e1;
+  outline-offset: 0;
+  background: linear-gradient(180deg, #ffffff 0%, #eef2f7 100%);
+  color: #0f172a;
+  box-shadow: inset 0 1px 0 #ffffff, 0 1.5px 0 #94a3b8, 0 2px 4px rgba(15, 23, 42, 0.1);
+  font-weight: 700;
+  box-sizing: border-box;
+}
+.table-bar .select-sm,
+.table-controls .select-sm {
+  height: 30px;
+  min-height: 30px;
+  box-sizing: border-box;
+}
 .table-bar .btn,
 .table-bar .btn-sm,
+.table-controls .btn,
+.table-controls .btn-sm,
+.table-foot .btn,
+.table-foot .btn-sm,
 .wa-subbar .btn,
 .wa-subbar .btn-sm,
 .wa-subbar .select-sm {
@@ -1730,8 +1795,9 @@ table.clean-table tbody td {
   border-right: 1px solid rgba(15, 23, 42, 0.22);
 }
 table.clean-table tbody td.col-no { width: 52px; color: var(--muted); text-align: center; font-size: 12px; font-weight: 600; }
+table.clean-table thead th.col-dklk,
+table.clean-table tbody td.col-dklk { text-align: center; white-space: nowrap; }
 table.clean-table tbody td.col-usia,
-table.clean-table tbody td.col-dklk,
 table.clean-table tbody td.col-stokin { text-align: center; }
 .tbl-chk-label {
   display: inline-flex; align-items: center; justify-content: center;
@@ -2371,7 +2437,9 @@ img.doc-trd-gbj-sig { max-width: 155px; }
 
   .table-card, .sla-card { height: calc(100vh - 78px); }
   .table-bar, .table-foot { padding: 6px 8px; flex-wrap: wrap; gap: 6px; }
-  .bar-group { width: 100%; }
+  .table-bar > .bar-group { width: auto; max-width: 100%; }
+  .table-bar .search-input { width: auto; flex: 1 1 120px; min-width: 95px; max-width: 240px; }
+  .table-foot .bar-group { width: 100%; }
   .search-input { width: 100%; max-width: 100%; }
   .sla-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sla-charts-grid { grid-template-columns: minmax(0, 1fr); }
@@ -5904,9 +5972,9 @@ body[data-theme="light"] .sb-pin-lbl {
 .sb-lg-dot.low { background: #0d9488; }
 .sb-lg-dot.mid { background: #ea580c; }
 .sb-lg-dot.high { background: #e11d48; }
-.sb-search { width: 145px; height: 28px; font-size: 11.5px; }
+.sb-search { width: 145px; height: 30px; min-height: 30px; font-size: 11.5px; }
 .sb-list-actions { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; flex-wrap: nowrap; }
-.sb-list-actions .btn-icon-only { height: 28px; width: 28px; min-width: 28px; display: inline-flex; align-items: center; justify-content: center; }
+.sb-list-actions .btn-icon-only { height: 30px; width: 30px; min-width: 30px; min-height: 30px; display: inline-flex; align-items: center; justify-content: center; }
 .sb-table-wrap { flex: 1; overflow-y: auto; min-height: 0; }
 .sb-bar-track { height: 4px; border-radius: 999px; background: var(--surface-soft); margin-top: 3px; overflow: hidden; }
 .sb-bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #0d9488, #0284c7); }
@@ -7210,36 +7278,253 @@ body[data-online-viewer="1"] .scroll-top-float-btn.is-visible:active {
   transform: translateY(1.5px);
 }
 
-/* Mobile Cash Opname layout fix (APK Online only) */
+/* All non-Dashboard menus full screen with 1mm padding on all sides; only inner table/content scrolls (APK Online only) */
+html:has(body[data-online-viewer="1"]:not([data-view="DASHBOARD"])),
+body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) {
+  height: 100vh !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  overflow: hidden !important;
+}
+body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .layout,
+body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .main-area {
+  height: 100% !important;
+  max-height: 100% !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content {
+  flex: 1 1 0 !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  min-height: 0 !important;
+  padding: 1mm !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView),
+body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) #waView.table-card,
+body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) #absensiView.abs-view,
+body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) #bonKasView.rp-view,
+body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) #soBarangView.rp-view,
+body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) #soPartView.rp-view,
+body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) #cashOpnameView.co-view,
+body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) #rekapPendingView.rp-view,
+body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) #outputView.out-view,
+body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) #rusakBerulangView.rb-view,
+body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) #tableView.table-card,
+body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) #suratView.surat-card,
+body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) #slaView.sla-card,
+body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) #tagihanView.table-card,
+body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) #gotwView.table-card,
+body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) #umNasView.table-card,
+body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) #liburnasView.table-card,
+body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) #kelolaAksesView.table-card,
+body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) #auditView.table-card,
+body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) #rekapFormView.table-card,
+body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) #rekapNoSuratView.table-card,
+body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) #sebaranLoadView.table-card {
+  flex: 1 1 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  overflow: hidden !important;
+  flex-direction: column !important;
+}
+body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView) > .table-bar,
+body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView) > .wa-subbar,
+body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView) > .table-controls,
+body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView) > .table-foot,
+body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView) > .wa-site-gate-banner {
+  flex-shrink: 0 !important;
+}
+body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView) > .table-scroll,
+body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView) > .surat-scroll,
+body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView) > .sla-scroll,
+body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView) > .abs-scroll,
+body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView) > .out-scroll,
+body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView) > .rp-scroll,
+body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView) > .co-scroll,
+body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView) > .rb-scroll,
+body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView) > .tagihan-scroll,
+body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView) > #rekapFormMainWrap {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) #rekapFormMainWrap .table-scroll {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  overflow: auto !important;
+}
+/* GOTW badges wrapper (default inline on Main desktop, stacked atas-bawah on Online Viewer) */
+.gotw-badges-stack,
+.gotw-badges-subrow {
+  display: contents;
+}
+body[data-online-viewer="1"] #gotwSiteBadge {
+  display: none !important;
+}
+body[data-online-viewer="1"] #gotwView > .table-bar {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 5px 8px !important;
+}
+body[data-online-viewer="1"] #gotwView > .table-bar > .bar-group:first-child {
+  display: contents !important;
+}
+body[data-online-viewer="1"] #gotwView > .table-bar > .bar-group:first-child > .burger-btn,
+body[data-online-viewer="1"] #gotwView > .table-bar > .bar-group:first-child > .btn,
+body[data-online-viewer="1"] #gotwView > .table-bar > .bar-group:first-child > .view-bar-title {
+  order: 1;
+}
+body[data-online-viewer="1"] #gotwView > .table-bar > .bar-group:last-child {
+  order: 2;
+  margin-left: auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  flex-shrink: 0 !important;
+}
+body[data-online-viewer="1"] #gotwView > .table-bar .gotw-badges-stack {
+  order: 3;
+  flex: 1 0 100%;
+  width: 100%;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 3px !important;
+  margin-top: 1px;
+}
+body[data-online-viewer="1"] #gotwView > .table-bar .gotw-badges-subrow {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 4px !important;
+}
+
+/* Keep buttons on Row 1 beside the menu title whenever they fit across all menus */
+@media (max-width: 1120px) {
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView) > .table-bar,
+  body[data-online-viewer="1"] .co-view > .table-bar {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 4px 5px !important;
+    padding: 5px 8px !important;
+  }
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView):not(#gotwView) > .table-bar > .bar-group,
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) #tableActionBtns,
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) #suratActionBtns {
+    display: contents !important;
+  }
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView):not(#gotwView) > .table-bar .burger-btn,
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView):not(#gotwView) > .table-bar .btn[onclick="goBack()"],
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView):not(#gotwView) > .table-bar .view-bar-title,
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) #btnTableCaseNew {
+    order: 1;
+  }
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView):not(#gotwView) > .table-bar .btn:not([onclick="goBack()"]):not(#btnTableCaseNew):not(#tableResetFilterBtn):not(#tagihanResetFilterBtn):not(#rbResetBtn),
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView):not(#gotwView) > .table-bar .wa-topbar-actions {
+    order: 2;
+  }
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) #tagihanView > .table-bar > .bar-group:last-child,
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) #cashOpnameView > .table-bar > .bar-group:last-child,
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) #liburnasView > .table-bar > .bar-group:last-child {
+    order: 2;
+    margin-left: auto !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    flex-shrink: 0 !important;
+  }
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView):not(#gotwView) > .table-bar .select-sm,
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView):not(#gotwView) > .table-bar label {
+    order: 3;
+  }
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView):not(#gotwView) > .table-bar .badge,
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView):not(#gotwView) > .table-bar .gsheet-pill,
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView):not(#gotwView) > .table-bar .um-nas-month-badge,
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView):not(#gotwView) > .table-bar .um-nas-pink-total,
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView):not(#gotwView) > .table-bar .search-input,
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView):not(#gotwView) > .table-bar input[type="search"],
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView):not(#gotwView) > .table-bar select:not(.select-sm) {
+    order: 4;
+  }
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView):not(#gotwView) > .table-bar .search-input,
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView):not(#gotwView) > .table-bar input[type="search"] {
+    width: auto !important;
+    min-width: 110px !important;
+    max-width: 220px !important;
+    flex: 1 1 120px !important;
+    height: 26px !important;
+  }
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView) > .table-bar .btn,
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView) > .table-bar .burger-btn,
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView) > .table-bar .badge,
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView) > .table-bar .select-sm,
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView) > .table-bar .search-input,
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView) > .table-bar input[type="search"],
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView) > .table-bar #bonKasStatusFilter,
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView) .tagihan-scroll > .table-bar .btn,
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView) .tagihan-scroll > .table-bar .select-sm,
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView) .tagihan-scroll > .table-bar .search-input,
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView) .table-controls .btn,
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView) .table-controls .select-sm,
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView) .table-foot .btn {
+    flex-shrink: 0 !important;
+    height: 26px !important;
+    min-height: 26px !important;
+    font-size: 11px !important;
+    padding: 0 7px !important;
+  }
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView) .table-controls .search-input,
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView) .sb-list-actions .search-input,
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView) .sb-list-actions .btn {
+    height: 26px !important;
+    min-height: 26px !important;
+    font-size: 11px !important;
+    padding: 0 8px !important;
+  }
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView) .sb-list-actions .btn.btn-icon-only {
+    width: 26px !important;
+    min-width: 26px !important;
+    padding: 0 !important;
+  }
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView) > .table-bar .btn.btn-icon-only,
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView) > .table-bar .burger-btn {
+    width: 28px !important;
+    min-width: 28px !important;
+    padding: 0 !important;
+  }
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView) > .table-bar .view-bar-title {
+    font-size: 12.5px !important;
+    margin-right: auto !important;
+    padding-right: 4px;
+  }
+}
+
+/* Mobile Cash Opname inner layout fix (APK Online only, frame stays 100% locked with .co-scroll scrolling inside) */
 @media (max-width: 900px) {
-  body[data-online-viewer="1"][data-view="CASH_OPNAME"] .main-area {
+  body[data-online-viewer="1"] .co-view .co-scroll {
+    flex: 1 1 0 !important;
     height: auto !important;
-    min-height: 100vh !important;
+    min-height: 0 !important;
     overflow-x: hidden !important;
     overflow-y: auto !important;
-  }
-  body[data-online-viewer="1"][data-view="CASH_OPNAME"] .content {
-    height: auto !important;
-    min-height: 0 !important;
-    overflow: visible !important;
-  }
-  body[data-online-viewer="1"] .co-view {
-    height: auto !important;
-    min-height: 0 !important;
-    overflow: visible !important;
-    gap: 8px !important;
-  }
-  body[data-online-viewer="1"] .co-view > .table-bar {
-    padding: 6px 8px !important;
-    gap: 6px !important;
-    flex-wrap: wrap !important;
-  }
-  body[data-online-viewer="1"] .co-view .co-scroll {
-    flex: none !important;
-    height: auto !important;
-    min-height: 0 !important;
-    overflow: visible !important;
-    padding: 0 0 18px 0 !important;
+    padding: 6px 4px 18px 4px !important;
   }
   body[data-online-viewer="1"] .co-grid-2,
   body[data-online-viewer="1"] .co-grid-2.co-nota-grid {
@@ -7530,7 +7815,7 @@ body[data-online-viewer="1"] .scroll-top-float-btn.is-visible:active {
           <button id="btnDataScopeMode" type="button" class="scope-mode-btn is-all" onclick="cycleDataScopeMode()" title="MODE ALL (Klik untuk kembali ke MODE PDS)">MODE ALL</button>
         </div>
         <button class="btn btn-primary" onclick="openModal('modalInput')" title="Input / Upload Data ASA1, ASR10, atau Hubungkan Drive U">Input Data</button>
-        <button id="btnMonitoringToggle" type="button" class="status-chip monitor-toggle-btn" onclick="runAction('ToggleMonitoring1')" title="Monitoring: OFF — klik untuk aktifkan / matikan auto-monitoring" aria-label="Monitoring OFF">
+        <button id="btnMonitoringToggle" type="button" class="status-chip monitor-toggle-btn" onclick="runAction('ToggleMonitoring1')" title="Auto-Update (Dashboard &amp; GOTW): OFF — klik untuk aktifkan / matikan auto-update Drive U" aria-label="Auto-Update OFF">
           <span class="monitor-switch-track"></span>
         </button>
         <button class="btn btn-primary" onclick="runAction('JABOTO')">Update Data</button>
@@ -8275,16 +8560,17 @@ body[data-online-viewer="1"] .scroll-top-float-btn.is-visible:active {
             <button class="btn btn-soft btn-sm" onclick="goBack()">← Kembali</button>
             <span class="view-bar-title">GOTW</span>
             <span id="gotwSiteBadge" class="badge ok">Site: TSM</span>
-            <span id="gotwUpdateBadge" class="badge neutral">Update GOTW: -</span>
-            <span id="gotwRmsBadge" class="badge neutral" title="Data pembanding INFORMASI PENGIRIMAN RMS KUDUS">Kirim: -</span>
-            <span id="gotwGudangBadge" class="badge neutral" title="Data Pengiriman Gudang (Col Q -> No Polisi &amp; Driver)">Gudang: -</span>
+            <span class="gotw-badges-stack">
+              <span id="gotwUpdateBadge" class="badge neutral">Update GOTW: -</span>
+              <span class="gotw-badges-subrow">
+                <span id="gotwRmsBadge" class="badge neutral" title="Data pembanding INFORMASI PENGIRIMAN RMS KUDUS">Kirim: -</span>
+                <span id="gotwGudangBadge" class="badge neutral" title="Data Pengiriman Gudang (Col Q -> No Polisi &amp; Driver)">Gudang: -</span>
+              </span>
+            </span>
           </div>
           <div class="bar-group">
             <button type="button" id="btnGotwRmsConnect" class="btn btn-blue btn-sm" onclick="syncGotwRmsDownloads(event)" title="Pilih file Excel INFORMASI PENGIRIMAN RMS KUDUS (.xlsx) di Downloads">Input Data Kirim</button>
             <button type="button" id="btnGotwUpdate" class="btn btn-primary btn-sm" onclick="syncGotwDriveU()">Update Data</button>
-            <button type="button" id="btnGotwAutoToggle" class="status-chip monitor-toggle-btn" onclick="toggleGotwAutoUpdate()" title="Auto-Update GOTW: OFF — klik untuk aktifkan update otomatis di latar belakang" aria-label="Auto Update GOTW OFF">
-              <span class="monitor-switch-track"></span>
-            </button>
             <button type="button" id="btnGotwOnlineRefresh" class="btn btn-primary btn-sm online-refresh-btn" onclick="refreshOnlineSnapshotClick()" title="Mengambil Data GOTW &amp; Gudang">↻ Refresh</button>
             <button type="button" class="btn btn-soft btn-sm" onclick="captureViewScreenshotToClipboard(this)" title="Ambil screenshot tabel ke clipboard">📷</button>
             <button type="button" class="btn btn-soft btn-sm" onclick="printActiveViewWithLoader()">🖨 Cetak</button>
@@ -8449,7 +8735,7 @@ body[data-online-viewer="1"] .scroll-top-float-btn.is-visible:active {
             <span id="bonKasSummaryBadge" class="badge info">0 data</span>
           </div>
           <div class="bar-group" style="flex-wrap:wrap;">
-            <select id="bonKasStatusFilter" class="btn-soft" style="height:30px;padding:0 8px;border:1px solid var(--border);border-radius:7px;font-size:12px;" onchange="renderBonKasViewTable()">
+            <select id="bonKasStatusFilter" class="btn-soft select-sm" style="padding:0 8px;font-size:12px;" onchange="renderBonKasViewTable()">
               <option value="ALL">Semua Status</option>
               <option value="PENDING">PENDING</option>
               <option value="APPROVED">APPROVED</option>
@@ -8457,7 +8743,7 @@ body[data-online-viewer="1"] .scroll-top-float-btn.is-visible:active {
               <option value="LUNAS">LUNAS</option>
               <option value="DIBATALKAN">DIBATALKAN</option>
             </select>
-            <input id="bonKasSearchInput" type="search" placeholder="Cari NIK / Nama / Keperluan..." style="height:30px;padding:0 9px;border:1px solid var(--border);border-radius:7px;font-size:12px;min-width:170px;" oninput="renderBonKasViewTable()" />
+            <input id="bonKasSearchInput" type="search" class="search-input" placeholder="Cari NIK / Nama / Keperluan..." style="width:auto;min-width:170px;padding:0 9px;font-size:12px;" oninput="renderBonKasViewTable()" />
             <button type="button" id="btnBonKasUsers" class="btn btn-soft btn-sm" onclick="openBonKasUsersModal()">👥 Kelola User</button>
             <button type="button" id="btnBonKasExportXlsx" class="btn btn-soft btn-sm btn-icon-only" onclick="exportBonKasXlsx()" title="Unduh Data Excel (.xlsx)" aria-label="Unduh Data Excel (.xlsx)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><polyline points="9.5 15.5 12 18 14.5 15.5"/></svg></button>
             <button type="button" id="btnBonKasRefresh" class="btn btn-soft btn-sm btn-icon-only" onclick="loadBonKasView(true)" title="Refresh Data Bon Saldo Kas" aria-label="Refresh Data Bon Saldo Kas"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></button>
@@ -8531,7 +8817,7 @@ body[data-online-viewer="1"] .scroll-top-float-btn.is-visible:active {
             <span id="soBarangSummaryBadge" class="badge info">0 barang</span>
           </div>
           <div class="bar-group" style="flex-wrap:wrap;">
-            <input id="soBarangSearchInput" type="search" placeholder="Cari Seri / Type / Pemilik / Ket..." style="height:30px;padding:0 9px;border:1px solid var(--border);border-radius:7px;font-size:12px;min-width:170px;" oninput="renderSoBarangViewTable()" />
+            <input id="soBarangSearchInput" type="search" class="search-input" placeholder="Cari Seri / Type / Pemilik / Ket..." style="width:auto;min-width:170px;padding:0 9px;font-size:12px;" oninput="renderSoBarangViewTable()" />
             <button type="button" id="btnSoBarangExportXlsx" class="btn btn-soft btn-sm btn-icon-only" onclick="exportSoBarangXlsx()" title="Unduh Format Excel (.xlsx)" aria-label="Unduh Format Excel (.xlsx)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><polyline points="9.5 15.5 12 18 14.5 15.5"/></svg></button>
             <button type="button" id="btnSoBarangRefresh" class="btn btn-soft btn-sm btn-icon-only" onclick="loadSoBarangView(true)" title="Refresh Data SO BARANG" aria-label="Refresh Data SO BARANG"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></button>
           </div>
@@ -8557,7 +8843,7 @@ body[data-online-viewer="1"] .scroll-top-float-btn.is-visible:active {
           </div>
           <div class="sla-section-card so-table-frame" style="flex:1 1 auto;display:flex;flex-direction:column;">
             <div class="sla-card-hdr rp-table-hdr">
-              <span>Rekap SO Barang TSM (Kolom A–I • Baca Saja)</span>
+              <span>Rekap SO Barang TSM</span>
             </div>
             <div class="rp-table-wrap bk-table-scroll" style="flex:1 1 auto;min-height:0;overflow-x:auto;overflow-y:auto;">
               <table class="clean-table" id="tblSoBarang" data-pop-tbl-key="tblSoBarang">
@@ -8593,7 +8879,7 @@ body[data-online-viewer="1"] .scroll-top-float-btn.is-visible:active {
             <span id="soPartFileUpdatedLbl" class="badge neutral" style="margin-left:4px;">Update Stok: -</span>
           </div>
           <div class="bar-group" style="flex-wrap:wrap;">
-            <input id="soPartSearchInput" type="search" placeholder="Cari Lokasi / Teknisi / Part..." style="height:30px;padding:0 9px;border:1px solid var(--border);border-radius:7px;font-size:12px;min-width:170px;" oninput="renderSoPartViewTable()" />
+            <input id="soPartSearchInput" type="search" class="search-input" placeholder="Cari Lokasi / Teknisi / Part..." style="width:auto;min-width:170px;padding:0 9px;font-size:12px;" oninput="renderSoPartViewTable()" />
             <button type="button" id="btnSoPartUsers" class="btn btn-soft btn-sm" onclick="openSoPartUsersModal()">👥 Kelola User SO</button>
             <button type="button" id="btnSoPartExportXlsx" class="btn btn-soft btn-sm btn-icon-only" onclick="exportSoPartXlsx()" title="Unduh Format Excel (.xlsx)" aria-label="Unduh Format Excel (.xlsx)"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><polyline points="9.5 15.5 12 18 14.5 15.5"/></svg></button>
             <button type="button" id="btnSoPartRefresh" class="btn btn-soft btn-sm btn-icon-only" onclick="loadSoPartView(true)" title="Refresh Data SO PART" aria-label="Refresh Data SO PART"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></button>
@@ -9343,7 +9629,7 @@ body[data-online-viewer="1"] .scroll-top-float-btn.is-visible:active {
     </div>
     <div class="modal-body" style="display:flex;flex-direction:column;gap:10px;">
       <div style="display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
-        <input id="bonKasUserSearchInput" type="search" placeholder="Cari NIK / Nama / Site..." style="height:32px;padding:0 10px;border:1px solid var(--border);border-radius:7px;font-size:12px;min-width:190px;flex:1;" oninput="renderBonKasUsersTable()" />
+        <input id="bonKasUserSearchInput" type="search" class="search-input" placeholder="Cari NIK / Nama / Site..." style="width:auto;padding:0 10px;font-size:12px;min-width:190px;flex:1;" oninput="renderBonKasUsersTable()" />
         <div style="display:flex;gap:6px;flex-wrap:nowrap;">
           <button type="button" class="btn btn-soft btn-sm" onclick="loadBonKasUsersTable(true)">🔄 Refresh User</button>
           <button type="button" id="btnBonKasAddUser" class="btn btn-primary btn-sm" onclick="openBonKasUserFormModal()">➕ Tambah User</button>
@@ -9430,7 +9716,7 @@ body[data-online-viewer="1"] .scroll-top-float-btn.is-visible:active {
     </div>
     <div class="modal-body" style="display:flex;flex-direction:column;gap:10px;">
       <div style="display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
-        <input id="soUserSearchInput" type="search" placeholder="Cari NIK / Nama / Jabatan..." style="height:32px;padding:0 10px;border:1px solid var(--border);border-radius:7px;font-size:12px;min-width:190px;flex:1;" oninput="renderSoPartUsersTable()" />
+        <input id="soUserSearchInput" type="search" class="search-input" placeholder="Cari NIK / Nama / Jabatan..." style="width:auto;padding:0 10px;font-size:12px;min-width:190px;flex:1;" oninput="renderSoPartUsersTable()" />
         <div style="display:flex;gap:6px;flex-wrap:nowrap;">
           <button type="button" class="btn btn-soft btn-sm btn-icon-only" onclick="loadSoPartUsersTable(true)" title="Refresh User SO" aria-label="Refresh User SO"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></button>
           <button type="button" id="btnSoPartAddUser" class="btn btn-primary btn-sm" onclick="openSoPartUserFormModal()">➕ Tambah User SO</button>
@@ -9596,11 +9882,13 @@ body[data-online-viewer="1"] .scroll-top-float-btn.is-visible:active {
 <!-- MODAL: PROGRESS -->
 <div id="modalProgress" class="modal-backdrop">
   <div class="modal" style="max-width:400px;">
-    <div class="modal-header"><span>Mengambil Data...</span></div>
+    <div class="modal-header"><span>Memproses Data...</span></div>
     <div class="modal-body">
-      <div class="progress-wrap" style="margin-top:4px;"><div id="progFill" class="progress-fill"></div></div>
-      <div id="progPct" style="text-align:center;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:4px;">0%</div>
-      <div id="progMsg" style="text-align:center;font-weight:600;">Mohon Tunggu</div>
+      <div class="progress-wrap" style="margin-top:4px;margin-bottom:8px;"><div id="progFill" class="progress-fill"></div></div>
+      <div class="prog-status-row" style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+        <div id="progMsg" style="text-align:left;font-weight:600;font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Membaca data...</div>
+        <div id="progPct" style="text-align:right;font-size:12.5px;font-weight:700;color:var(--muted);flex-shrink:0;">0%</div>
+      </div>
     </div>
   </div>
 </div>
@@ -10095,6 +10383,7 @@ window.__EMBEDDED_BON_SALDO_KAS_HTML__ = "PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9Im
       noBuktiIdx: findHdr(["no bukti", "no rsv", "nomor bukti", "no. bukti"], 58),
       valAfterDiscIdx: findHdr(["value after discount", "nilai setelah diskon"], 61),
       ppnValIdx: findHdr(["ppn value", "nilai ppn", "ppn"], 62),
+      dkLkIdx: findHdr(["dk/lk", "lk/dk", "dk / lk", "lk / dk", "dklk", "lkdk"], 70),
       serviceRepIdx: findHdr(["service representative", "service_representative", "psr"], 71),
     };
   }
@@ -10408,6 +10697,7 @@ window.__EMBEDDED_BON_SALDO_KAS_HTML__ = "PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9Im
       statusBeres: g(64),
       tglBeresStr: g(65),
       seriReturn: g(67).replace(/^\|?'+/, ""),
+      dkLk: g(pIdxs.dkLkIdx ?? 70).replace(/^\|?'+/, "").trim(),
       serviceRep: _u(g(pIdxs.serviceRepIdx ?? 71)),
       partWip: g(73),
       vpCode: g(pIdxs.vpIdx).replace(/^'+/, ""),
@@ -10474,6 +10764,7 @@ window.__EMBEDDED_BON_SALDO_KAS_HTML__ = "PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9Im
     const bySclPart = new Map();
     const byCaseSeri = new Map();
     const byCasePetugas = new Map();
+    const byCaseDkLk = new Map();
 
     const addToken = (map, k, v) => {
       if (!k || !v) return;
@@ -10542,6 +10833,10 @@ window.__EMBEDDED_BON_SALDO_KAS_HTML__ = "PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9Im
       if (ck && pRaw && pRaw !== "-" && !byCasePetugas.has(ck)) {
         byCasePetugas.set(ck, pRaw);
       }
+      const dkRaw = _s(rec.dkLk).replace(/^\|?'+/, "").trim();
+      if (ck && dkRaw && dkRaw !== "-" && !byCaseDkLk.has(ck)) {
+        byCaseDkLk.set(ck, dkRaw);
+      }
     }
 
     const dedup = [];
@@ -10557,6 +10852,9 @@ window.__EMBEDDED_BON_SALDO_KAS_HTML__ = "PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9Im
       }
       if ((!rec.petugas || rec.petugas === "-") && ck && byCasePetugas.has(ck)) {
         rec.petugas = byCasePetugas.get(ck);
+      }
+      if ((!rec.dkLk || rec.dkLk === "-") && ck && byCaseDkLk.has(ck)) {
+        rec.dkLk = byCaseDkLk.get(ck);
       }
       const sk = rec.sclNo.toUpperCase();
       const rsvList = (byCaseBukti.get(ck) || []).concat(bySclBukti.get(sk) || []);
@@ -10734,8 +11032,14 @@ window.__EMBEDDED_BON_SALDO_KAS_HTML__ = "PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9Im
 
   function computeDkLkLocal(rec) {
     if (!rec) return "";
-    const alamatUp = _u(rec.alamat);
-    const layananUp = _u(rec.layanan);
+    const rawDkLk = _u(rec.dkLk).replace(/^[\s'|]+/, "").trim();
+    if (rawDkLk && rawDkLk !== "-") {
+      if (rawDkLk === "LK" || /^LK\b/.test(rawDkLk) || rawDkLk.includes("LUAR KOTA")) return "LK";
+      if (rawDkLk === "DK" || /^DK\b/.test(rawDkLk) || rawDkLk.includes("DALAM KOTA")) return "DK";
+      return rawDkLk;
+    }
+    const alamatUp = _u(rec.alamat).replace(/^[\s'|]+/, "").trim();
+    const layananUp = _u(rec.layanan).replace(/^[\s'|]+/, "").trim();
     if (alamatUp.startsWith("LK") || layananUp === "LUAR KOTA") return "LK";
     if (_s(rec.caseNo) || alamatUp || _s(rec.kota)) return "DK";
     return "";
@@ -10766,6 +11070,10 @@ window.__EMBEDDED_BON_SALDO_KAS_HTML__ = "PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9Im
     if (!_s(useRec.kec) && extraLookup && typeof extraLookup.resolveKec === "function") {
       const fbKec = extraLookup.resolveKec(useRec);
       if (fbKec) useRec = { ...useRec, kec: fbKec };
+    }
+    if (!_s(useRec.dkLk) && extraLookup && typeof extraLookup.resolveDkLk === "function") {
+      const fbDkLk = extraLookup.resolveDkLk(useRec);
+      if (fbDkLk) useRec = { ...useRec, dkLk: fbDkLk };
     }
 
     const nwBd = tCase ? networkdaysMonSat(tCase, todayDate) : null;
@@ -10913,6 +11221,7 @@ window.__EMBEDDED_BON_SALDO_KAS_HTML__ = "PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9Im
     const petugasByCase = new Map();
     const kelByCase = new Map();
     const kecByCase = new Map();
+    const dkLkByCase = new Map();
     const ktpByKey = new Map();
     const namaKtpByKey = new Map();
     const kc = mem.ktpCache || {};
@@ -10947,6 +11256,8 @@ window.__EMBEDDED_BON_SALDO_KAS_HTML__ = "PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9Im
       if (ck && kelRaw && kelRaw !== "-" && !kelByCase.has(ck)) kelByCase.set(ck, kelRaw);
       const kecRaw = _s(srcRec.kec);
       if (ck && kecRaw && kecRaw !== "-" && !kecByCase.has(ck)) kecByCase.set(ck, kecRaw);
+      const dkRaw = _s(srcRec.dkLk).replace(/^\|?'+/, "").trim();
+      if (ck && dkRaw && dkRaw !== "-" && !dkLkByCase.has(ck)) dkLkByCase.set(ck, dkRaw);
       const sr = _s(srcRec.seri).replace(/^\|?'+/, "");
       if (!sr || sr === "-") return;
       if (ck && !seriByCase.has(ck)) seriByCase.set(ck, sr);
@@ -11003,7 +11314,11 @@ window.__EMBEDDED_BON_SALDO_KAS_HTML__ = "PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9Im
       const ck = _u(r && r.caseNo);
       return (ck && kecByCase.get(ck)) || "";
     };
-    const seriLookup = { resolveSeri, resolvePetugas, resolveKel, resolveKec };
+    const resolveDkLk = (r) => {
+      const ck = _u(r && r.caseNo);
+      return (ck && dkLkByCase.get(ck)) || "";
+    };
+    const seriLookup = { resolveSeri, resolvePetugas, resolveKel, resolveKec, resolveDkLk };
 
     const katTotals = new Map([["HA", 0], ["AV", 0], ["EV", 0], ["AC", 0], ["BLANK", 0]]);
     const layTotals = new Map();
@@ -12693,18 +13008,52 @@ function _handleTsmOnlineSnapshotAction(act, body) {
     });
     return { ok: true, site: siteReq, updated_at: latestUpd, sections: outSecs };
   }
+  function _rewriteTsmSnapSheet(sh, hdrs, rowsOut) {
+    var colCount = hdrs.length;
+    var normRows = (rowsOut || []).map(function(row) {
+      var out = [];
+      for (var c = 0; c < colCount; c++) out.push(row && row[c] !== undefined && row[c] !== null ? String(row[c]) : "");
+      return out;
+    });
+    if (normRows.length) {
+      var rngWrite = sh.getRange(2, 1, normRows.length, colCount);
+      rngWrite.setNumberFormat("@");
+      rngWrite.setValues(normRows);
+    }
+    var lastRowCur = sh.getLastRow();
+    var targetLastRow = normRows.length + 1;
+    if (lastRowCur > targetLastRow) {
+      sh.getRange(targetLastRow + 1, 1, lastRowCur - targetLastRow, colCount).clearContent();
+    }
+    SpreadsheetApp.flush();
+  }
   var lockS = LockService.getScriptLock();
   lockS.waitLock(20000);
   try {
+    if (act === "clear_tsm_online_snapshot_all") {
+      var vClearAll = sh.getDataRange().getValues();
+      var keptOther = [];
+      for (var rca = 1; rca < vClearAll.length; rca++) {
+        if (String(vClearAll[rca][0] || "").trim().toUpperCase() !== siteReq) {
+          keptOther.push(vClearAll[rca]);
+        }
+      }
+      _rewriteTsmSnapSheet(sh, hdrs, keptOther);
+      return { ok: true, site: siteReq, cleared_all: true };
+    }
     var sec = String(body.section || "").trim().toUpperCase();
     if (!sec) return { ok: false, error: "section wajib diisi" };
     if (act === "clear_tsm_online_snapshot_section") {
       var vClear = sh.getDataRange().getValues();
-      for (var rc = vClear.length - 1; rc >= 1; rc--) {
-        if (String(vClear[rc][0] || "").trim().toUpperCase() === siteReq && String(vClear[rc][1] || "").trim().toUpperCase() === sec) {
-          sh.deleteRow(rc + 1);
+      var keptClear = [];
+      for (var rc = 1; rc < vClear.length; rc++) {
+        var rSiteC = String(vClear[rc][0] || "").trim().toUpperCase();
+        var rSecC = String(vClear[rc][1] || "").trim().toUpperCase();
+        if (!(rSiteC === siteReq && rSecC === sec)) {
+          keptClear.push(vClear[rc]);
         }
       }
+      _rewriteTsmSnapSheet(sh, hdrs, keptClear);
       return { ok: true, site: siteReq, section: sec, cleared: true };
     }
     var cIdx = parseInt(body.chunk_idx, 10);
@@ -12713,32 +13062,27 @@ function _handleTsmOnlineSnapshotAction(act, body) {
     var updAt = String(body.updated_at || "").trim() || Utilities.formatDate(new Date(), _bonTz(), "dd/MM/yyyy HH:mm:ss");
     var payStr = String(body.payload_json || "");
     if (!sId || isNaN(cIdx) || isNaN(cTot) || cTot < 1) return { ok: false, error: "Parameter chunk snapshot tidak lengkap" };
-    sh.appendRow([siteReq, sec, cIdx, cTot, sId, updAt, payStr]);
-    var lastRowNow = sh.getLastRow();
-    if (lastRowNow >= 2) sh.getRange(lastRowNow, 1, 1, hdrs.length).setNumberFormat("@");
-    var finalized = false;
-    if (body.finalize === true || cIdx === cTot - 1) {
-      var vAll = sh.getDataRange().getValues();
-      var cntCur = 0;
-      for (var rCheck = 1; rCheck < vAll.length; rCheck++) {
-        if (String(vAll[rCheck][0] || "").trim().toUpperCase() === siteReq &&
-            String(vAll[rCheck][1] || "").trim().toUpperCase() === sec &&
-            String(vAll[rCheck][4] || "").trim() === sId) {
-          cntCur++;
-        }
+    var replaceAll = (body.replace_all === true && cIdx === 0);
+    var replaceSec = (cIdx === 0 || body.replace_section === true);
+    var vAll = sh.getDataRange().getValues();
+    var keptRows = [];
+    for (var rk = 1; rk < vAll.length; rk++) {
+      var rr = vAll[rk];
+      var rSiteK = String(rr[0] || "").trim().toUpperCase();
+      var rSecK = String(rr[1] || "").trim().toUpperCase();
+      var rIdxK = parseInt(rr[2], 10);
+      var rSidK = String(rr[4] || "").trim();
+      if (!rSiteK && !rSecK && !rSidK) continue;
+      if (replaceAll && rSiteK === siteReq) continue;
+      if (rSiteK === siteReq && rSecK === sec) {
+        if (replaceSec) continue;
+        if (rSidK !== sId || rIdxK === cIdx) continue;
       }
-      if (cntCur >= cTot) {
-        finalized = true;
-        for (var rDel = vAll.length - 1; rDel >= 1; rDel--) {
-          if (String(vAll[rDel][0] || "").trim().toUpperCase() === siteReq &&
-              String(vAll[rDel][1] || "").trim().toUpperCase() === sec &&
-              String(vAll[rDel][4] || "").trim() !== sId) {
-            sh.deleteRow(rDel + 1);
-          }
-        }
-      }
+      keptRows.push(rr);
     }
-    return { ok: true, site: siteReq, section: sec, chunk_idx: cIdx, total_chunks: cTot, sync_id: sId, finalized: finalized };
+    keptRows.push([siteReq, sec, String(cIdx), String(cTot), sId, updAt, payStr]);
+    _rewriteTsmSnapSheet(sh, hdrs, keptRows);
+    return { ok: true, site: siteReq, section: sec, chunk_idx: cIdx, total_chunks: cTot, sync_id: sId, finalized: true, replaced_inline: true };
   } finally { lockS.releaseLock(); }
 }
 function _bonTz() { return Session.getScriptTimeZone() || "Asia/Jakarta"; }
@@ -13970,7 +14314,7 @@ function doPost(e) {
     }
     return _jsonOut({ ok: true, sheet: sName, rows: dataA.length, append: isAppend });
   }
-  if (action === "get_tsm_online_snapshot" || action === "save_tsm_online_snapshot_chunk" || action === "clear_tsm_online_snapshot_section") {
+  if (action === "get_tsm_online_snapshot" || action === "save_tsm_online_snapshot_chunk" || action === "clear_tsm_online_snapshot_section" || action === "clear_tsm_online_snapshot_all") {
     return _jsonOut(_handleTsmOnlineSnapshotAction(action, body));
   }
   return _jsonOut({ ok: false, error: "Unknown action" });
@@ -14498,6 +14842,7 @@ function doPost(e) {
       seenUrls.add(clean);
       candidates.push({ kind, url: clean });
     };
+    const canCrossFetchGoogle = (typeof window === "undefined") || window.location.protocol === "file:" || _isPolytronSitesHost();
     for (const src of [readUrl, masterUrl, gasFallback]) {
       const s = String(src || "").trim();
       if (!s) continue;
@@ -14510,9 +14855,11 @@ function doPost(e) {
       const sid = _extractSheetIdBrowser(s);
       if (sid) {
         if (!jsonpSids.includes(sid)) jsonpSids.push(sid);
-        const gidM = s.match(/[?&#]gid=(\d+)/);
-        if (gidM && s === readUrl) pushCand("csv", `https://docs.google.com/spreadsheets/d/${sid}/export?format=csv&gid=${gidM[1]}`);
-        pushCand("csv", `https://docs.google.com/spreadsheets/d/${sid}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(sheetName)}`);
+        if (canCrossFetchGoogle) {
+          const gidM = s.match(/[?&#]gid=(\d+)/);
+          if (gidM && s === readUrl) pushCand("csv", `https://docs.google.com/spreadsheets/d/${sid}/export?format=csv&gid=${gidM[1]}`);
+          pushCand("csv", `https://docs.google.com/spreadsheets/d/${sid}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(sheetName)}`);
+        }
       } else if (/^https?:\/\//i.test(s)) {
         pushCand("auto", s);
       }
@@ -14522,7 +14869,7 @@ function doPost(e) {
     }
     let lastErr = "Tidak dapat menarik data sinkronisasi";
     const tsBust = Date.now();
-    for (const c of candidates) {
+    for (const c of candidates.filter((x) => x.kind !== "csv")) {
       try {
         const reqUrl = `${c.url}${c.url.includes("?") ? "&" : "?"}_ts=${tsBust}`;
         const r = await _gasFetchBrowser(reqUrl, { cache: "no-store" });
@@ -14544,11 +14891,28 @@ function doPost(e) {
         lastErr = String(e?.message || e);
       }
     }
-    for (const sid of jsonpSids) {
+    if (typeof document !== "undefined") {
+      for (const sid of jsonpSids) {
+        try {
+          const js = await _fetchGvizJsonpBrowser(sid, `headers=1&sheet=${encodeURIComponent(sheetName)}`, 7000);
+          const rows = _gvizJsonpTableToRowsBrowser(js, true);
+          if (Array.isArray(rows)) return { ok: true, rows, source: `gviz_jsonp:${sid}` };
+        } catch (e) {
+          lastErr = String(e?.message || e);
+        }
+      }
+    }
+    for (const c of candidates.filter((x) => x.kind === "csv")) {
       try {
-        const js = await _fetchGvizJsonpBrowser(sid, `headers=1&sheet=${encodeURIComponent(sheetName)}`, 7000);
-        const rows = _gvizJsonpTableToRowsBrowser(js, true);
-        if (Array.isArray(rows)) return { ok: true, rows, source: `gviz_jsonp:${sid}` };
+        const reqUrl = `${c.url}${c.url.includes("?") ? "&" : "?"}_ts=${tsBust}`;
+        const r = await _gasFetchBrowser(reqUrl, { cache: "no-store" });
+        if (!r.ok) { lastErr = `HTTP ${r.status}`; continue; }
+        const txt = (await r.text()).replace(/^\ufeff/, "").trim();
+        if (/<html|<!doctype|ppConfig|accounts\.google\.com/i.test(txt)) {
+          lastErr = "Sumber data belum mendukung akses baca langsung.";
+          continue;
+        }
+        return { ok: true, rows: _parseCsvBrowser(txt), source: c.url };
       } catch (e) {
         lastErr = String(e?.message || e);
       }
@@ -15565,7 +15929,8 @@ function doPost(e) {
           errMsg = String(e?.message || e);
         }
       }
-      if (!parsed) {
+      const canCrossFetchGoogle = (typeof window === "undefined") || window.location.protocol === "file:" || _isPolytronSitesHost();
+      if (!parsed && canCrossFetchGoogle) {
         for (const u of [
           `https://docs.google.com/spreadsheets/d/${encodeURIComponent(sid)}/gviz/tq?tqx=out:json&gid=0&headers=0&range=${encodeURIComponent("A1:I5000")}&_ts=${nowMs}`,
           `https://docs.google.com/spreadsheets/d/${encodeURIComponent(sid)}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent("DATA")}&headers=0&range=${encodeURIComponent("A1:I5000")}&_ts=${nowMs}`,
@@ -15795,7 +16160,7 @@ function doPost(e) {
     mem.gotwHeaders = await idbGet("kv", "gotwHeaders", []);
     mem.gotwRows = await idbGet("kv", "gotwRows", []);
     mem.gotwMeta = await idbGet("kv", "gotwMeta", null);
-    mem.gotwAutoOn = !!(await idbGet("kv", "gotwAutoOn", false));
+    mem.gotwAutoOn = !!mem.monitoringOn;
     mem.gotwGudangMap = (await idbGet("kv", "gotwGudangMap", null)) || {};
     mem.gotwGudangMeta = await idbGet("kv", "gotwGudangMeta", null);
     mem.rmsKudusFileHandle = await idbGet("kv", "rmsKudusFileHandle", null);
@@ -16400,7 +16765,7 @@ function doPost(e) {
       }).catch((e) => addLog("FonnteWA", `Auto WA error: ${e?.message || e}`));
     }
     maybeAutoMacroSyncLocal(label, label !== "AutoDriveU");
-    _scheduleTsmOnlineSnapshotPush(["MASTER_RECORDS", "PSR_RECORDS", "ASA_ACTIVE", "AUX_DATA", "CASH_OPNAME"], 600);
+    _scheduleTsmOnlineSnapshotPush(TSM_SNAP_ALL_SECTIONS, 600, true);
     scheduleWipCompGotwSjlPushLocal();
     scheduleFinTsnNrSyncLocal();
     scheduleTradeInSyncLocal();
@@ -16724,7 +17089,8 @@ function doPost(e) {
           if (mem._pendingEnableMonitoringAfterFallback) {
             mem._pendingEnableMonitoringAfterFallback = false;
             mem.monitoringOn = true;
-            await idbSet("kv", "monitoringOn", true);
+            mem.gotwAutoOn = true;
+            await idbSetMany("kv", [["monitoringOn", true], ["gotwAutoOn", true]]);
           }
           await idbSet("kv", "driveUFolderName", mem.driveUFolderName);
           updateDriveUStatusUi();
@@ -16995,7 +17361,7 @@ function doPost(e) {
     await idbSetMany("kv", [["tagihanRawRows", parsedAll], ["tagihanMeta", mem.tagihanMeta]]);
     const st = getTagihanStateLocal(mem.siteCode || "TSM");
     addLog("TagihanInvoice", `${sourceLabel}: ${st.rows.length} invoice site ${st.site_code} (total ${parsedAll.length} baris semua site)`);
-    _scheduleTsmOnlineSnapshotPush(["AUX_DATA"], 900);
+    _scheduleTsmOnlineSnapshotPush(["TAGIHAN"], 700);
     return st;
   }
 
@@ -17334,27 +17700,30 @@ function doPost(e) {
     const task = (async () => {
       let matrix = null;
       let srcTag = "";
-      try {
-        const gvizUrl = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(GOTW_GUDANG_SHEET_ID)}/gviz/tq?tqx=out:json&gid=${encodeURIComponent(GOTW_GUDANG_SHEET_GID)}&_ts=${Date.now()}`;
-        const r = await _gasFetchBrowser(gvizUrl, { cache: "no-store", timeoutMs: 7000 });
-        if (r && r.ok) {
-          const txt = await r.text();
-          const sI = txt.indexOf("{"), eI = txt.lastIndexOf("}");
-          if (sI >= 0 && eI > sI) {
-            const js = JSON.parse(txt.slice(sI, eI + 1));
-            matrix = _gvizJsonToMatrixWithColsLocal(js);
-            srcTag = "gviz_fetch";
-          }
-        }
-      } catch {}
-      if (!matrix) {
+      if (typeof document !== "undefined") {
         try {
           const jsP = await _fetchGvizJsonpBrowser(GOTW_GUDANG_SHEET_ID, `gid=${encodeURIComponent(GOTW_GUDANG_SHEET_GID)}`, 8000);
           matrix = _gvizJsonToMatrixWithColsLocal(jsP);
-          srcTag = "gviz_jsonp";
+          if (matrix && matrix.length) srcTag = "gviz_jsonp";
         } catch {}
       }
-      if (!matrix) {
+      const canCrossFetchGoogle = (typeof window === "undefined") || window.location.protocol === "file:" || _isPolytronSitesHost();
+      if (!matrix && canCrossFetchGoogle) {
+        try {
+          const gvizUrl = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(GOTW_GUDANG_SHEET_ID)}/gviz/tq?tqx=out:json&gid=${encodeURIComponent(GOTW_GUDANG_SHEET_GID)}&_ts=${Date.now()}`;
+          const r = await _gasFetchBrowser(gvizUrl, { cache: "no-store", timeoutMs: 7000 });
+          if (r && r.ok) {
+            const txt = await r.text();
+            const sI = txt.indexOf("{"), eI = txt.lastIndexOf("}");
+            if (sI >= 0 && eI > sI) {
+              const js = JSON.parse(txt.slice(sI, eI + 1));
+              matrix = _gvizJsonToMatrixWithColsLocal(js);
+              srcTag = "gviz_fetch";
+            }
+          }
+        } catch {}
+      }
+      if (!matrix && canCrossFetchGoogle) {
         try {
           const csvUrl = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(GOTW_GUDANG_SHEET_ID)}/export?format=csv&gid=${encodeURIComponent(GOTW_GUDANG_SHEET_GID)}&_ts=${Date.now()}`;
           const rCsv = await _gasFetchBrowser(csvUrl, { cache: "no-store", timeoutMs: 7000 });
@@ -17689,7 +18058,7 @@ function doPost(e) {
       last_modified_ms: Number(meta.lastModified || 0),
       last_updated: meta.last_updated || (meta.lastModified ? fmtDateTimeSec(meta.lastModified) : "-"),
       source: meta.source || "Belum ada file OutStandingGOTWReport",
-      auto_on: !!mem.gotwAutoOn,
+      auto_on: !!mem.monitoringOn,
       drive_u_connected: !!mem.driveUHandle,
       rms_connected: !!(mem.rmsKudusFileHandle || mem.rmsKudusDirHandle),
       matched_rms_count: matchedRmsCount,
@@ -17893,7 +18262,7 @@ function doPost(e) {
     const st = getGotwStateLocal(mem.siteCode || "TSM");
     addLog("GOTW", `${sourceLabel}: ${st.site_rows_count} baris site ${st.site_code} (total ${parsed.rows.length} baris)`);
     scheduleWipCompGotwSjlPushLocal();
-    _scheduleTsmOnlineSnapshotPush(["AUX_DATA"], 900);
+    _scheduleTsmOnlineSnapshotPush(["GOTW"], 700);
     return st;
   }
 
@@ -18023,6 +18392,7 @@ function doPost(e) {
     const st = getGotwStateLocal(mem.siteCode || "TSM");
     addLog("GOTW", `RMS Kudus (${mem.rmsKudusMeta.fileName}): ${parsed.doc_count} dokumen (${st.matched_rms_count || 0} cocok GOTW)`);
     scheduleWipCompGotwSjlPushLocal();
+    _scheduleTsmOnlineSnapshotPush(["GOTW"], 700);
     return { ...st, unchanged: false };
   }
 
@@ -19016,7 +19386,7 @@ function doPost(e) {
   let _gotwLastCheckAtMs = 0;
 
   async function _runBackgroundGotwSyncTick() {
-    if (_gotwBgSyncRunning || !window.USE_LOCAL_ENGINE || !mem.gotwAutoOn || (!mem.driveUHandle && !mem.rmsKudusFileHandle && !mem.rmsKudusDirHandle)) {
+    if (_gotwBgSyncRunning || !window.USE_LOCAL_ENGINE || !mem.monitoringOn || (!mem.driveUHandle && !mem.rmsKudusFileHandle && !mem.rmsKudusDirHandle)) {
       return null;
     }
     _gotwBgSyncRunning = true;
@@ -19155,7 +19525,7 @@ function doPost(e) {
     if (mode === "PDS" && !hasMixedBtInSite) return mem._model || computeDerivedModel(mem);
     const info = getPsrDatasetInfoLocal(mem, mode === "ALL");
     const filterKey = mode === "ALL" ? `ALL:${info.pool_count}` : `${info.effective_filter}:${info.filtered_count}`;
-    const sig = `${mode}|${_u(mem.siteCode || "TSM")}|${_u(mem.dashFilterMonth || "ALL")}|${filterKey}|${baseRecs.length}|${mem.holidays?.length || 0}`;
+    const sig = `${mode}|${_u(mem.siteCode || "TSM")}|${_u(mem.dashFilterMonth || "ALL")}|${filterKey}|${baseRecs.length}|${mem.holidays?.length || 0}|${mem.asaActive?.masterRecs?.length || 0}|${mem.asaActive?.caseNewRecs?.length || 0}|${mem.asa11UpdateInfo?.epoch || 0}`;
     if (mem._psrModel && mem._psrModelSig === sig) return mem._psrModel;
     if (mem._psrModelCache && mem._psrModelCache[sig]) {
       mem._psrModel = mem._psrModelCache[sig];
@@ -22377,7 +22747,7 @@ function doPost(e) {
         tagihan_total_count: getTagihanStateLocal(mem.siteCode || "TSM").summary?.total_count || 0,
         tagihan_wa_count: getTagihanStateLocal(mem.siteCode || "TSM").summary?.wa_count || 0,
         gotw_count: getGotwStateLocal(mem.siteCode || "TSM").site_rows_count || 0,
-        gotw_auto_on: !!mem.gotwAutoOn,
+        gotw_auto_on: !!mem.monitoringOn,
         wip_nr_stock_alert: _hasAnyWipNrStockAvailableLocal(mem.siteCode || "TSM"),
         artemis_access: getArtemisAccessStateLocal(mem.siteCode || "TSM"),
         artemis_access_pending_count: (_u(mem.siteCode || "TSM") === "TSM"
@@ -23220,6 +23590,13 @@ function doPost(e) {
     }
 
     if (p === "/api/tagihan_invoice") {
+      if (_isOnlineViewer()) {
+        const wantSync = ["1", "true", "yes"].includes(String(u.searchParams.get("sync") || "").toLowerCase());
+        if (wantSync || !Array.isArray(mem.tagihanRawRows) || !mem.tagihanRawRows.length) {
+          await loadTsmOnlineSnapshotSectionOnlyLocal("TAGIHAN").catch(() => {});
+        }
+        return getTagihanStateLocal(mem.siteCode || "TSM");
+      }
       if (["1", "true", "yes"].includes(String(u.searchParams.get("sync") || "").toLowerCase()) && mem.driveUHandle) {
         try {
           const perm = await mem.driveUHandle.queryPermission({ mode: "read" });
@@ -23234,6 +23611,17 @@ function doPost(e) {
     }
 
     if (p === "/api/gotw") {
+      if (_isOnlineViewer()) {
+        const wantSync = ["1", "true", "yes"].includes(String(u.searchParams.get("sync") || "").toLowerCase());
+        if (wantSync || !Array.isArray(mem.gotwRows) || !mem.gotwRows.length) {
+          await loadTsmOnlineSnapshotSectionOnlyLocal("GOTW").catch(() => {});
+        }
+        const hasGudang = !!(mem.gotwGudangMap && Object.keys(mem.gotwGudangMap.exactMap || {}).length);
+        if (!hasGudang || wantSync) {
+          try { await syncGotwGudangFromGsheetLocal(wantSync); } catch {}
+        }
+        return getGotwStateLocal(mem.siteCode || "TSM");
+      }
       if (["1", "true", "yes"].includes(String(u.searchParams.get("sync") || "").toLowerCase()) && mem.driveUHandle) {
         try {
           await syncGotwFromDriveUHandle(mem.driveUHandle, false, { force: false });
@@ -25465,14 +25853,14 @@ function doPost(e) {
     const queryPart = `gid=${SALDO_STOCK_SHEET_GID_LOCAL}&headers=1&tq=${encodeURIComponent("select A, B, C, D, E")}`;
     let jsPayload = null;
     let sourceTag = "saldo_stock_gviz";
-    const preferJsonpFirst = typeof window !== "undefined" && ((window.location && window.location.protocol === "file:") || _isPolytronSitesHost());
-    if (preferJsonpFirst) {
+    const canCrossFetchGoogle = (typeof window === "undefined") || window.location.protocol === "file:" || _isPolytronSitesHost();
+    if (typeof document !== "undefined") {
       try {
         jsPayload = await _fetchGvizJsonpBrowser(SALDO_STOCK_SHEET_ID_LOCAL, queryPart, 9000);
         sourceTag = "saldo_stock_jsonp";
       } catch {}
     }
-    if (!jsPayload) {
+    if (!jsPayload && canCrossFetchGoogle) {
       try {
         const gvizUrl = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(SALDO_STOCK_SHEET_ID_LOCAL)}/gviz/tq?tqx=out:json&${queryPart}&_ts=${Date.now()}`;
         const resp = await _gasFetchBrowser(gvizUrl, { cache: "no-store", timeoutMs: 9000 });
@@ -25485,12 +25873,6 @@ function doPost(e) {
             sourceTag = "saldo_stock_gviz";
           }
         }
-      } catch {}
-    }
-    if (!jsPayload) {
-      try {
-        jsPayload = await _fetchGvizJsonpBrowser(SALDO_STOCK_SHEET_ID_LOCAL, queryPart, 9000);
-        sourceTag = "saldo_stock_jsonp";
       } catch {}
     }
     const rows = _parseSaldoStockGvizPayloadLocal(jsPayload);
@@ -25639,16 +26021,19 @@ function doPost(e) {
 
     let jsPayload = null;
     let sourceTag = "pipo_database";
-    const preferJsonpFirst = typeof window !== "undefined" && ((window.location && window.location.protocol === "file:") || _isPolytronSitesHost());
+    let lastJsonpErr = "";
+    const canCrossFetchGoogle = (typeof window === "undefined") || window.location.protocol === "file:" || _isPolytronSitesHost();
 
-    if (preferJsonpFirst) {
+    if (typeof document !== "undefined") {
       try {
         jsPayload = await _fetchGvizJsonpBrowser(PIPO_SHEET_ID_LOCAL, queryPart, 9000);
         sourceTag = "pipo_jsonp";
-      } catch {}
+      } catch (err) {
+        lastJsonpErr = String(err?.message || err);
+      }
     }
 
-    if (!jsPayload) {
+    if (!jsPayload && canCrossFetchGoogle) {
       try {
         const gvizUrl = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(PIPO_SHEET_ID_LOCAL)}/gviz/tq?tqx=out:json&${queryPart}&_ts=${Date.now()}`;
         const resp = await _gasFetchBrowser(gvizUrl, { cache: "no-store", timeoutMs: 9000 });
@@ -25661,24 +26046,21 @@ function doPost(e) {
             sourceTag = "pipo_gviz";
           }
         }
-      } catch {}
+      } catch (err) {
+        lastJsonpErr = String(err?.message || err);
+      }
     }
 
     if (!jsPayload) {
-      try {
-        jsPayload = await _fetchGvizJsonpBrowser(PIPO_SHEET_ID_LOCAL, queryPart, 9000);
-        sourceTag = "pipo_jsonp";
-      } catch (err) {
-        return {
-          ok: false,
-          query: String(partQuery || ""),
-          tokens,
-          rows: [],
-          total_history: 0,
-          unique_parts: 0,
-          error: `Gagal membaca Database PIPO: ${String(err?.message || err)}`,
-        };
-      }
+      return {
+        ok: false,
+        query: String(partQuery || ""),
+        tokens,
+        rows: [],
+        total_history: 0,
+        unique_parts: 0,
+        error: `Gagal membaca Database PIPO: ${lastJsonpErr || "tidak tersedia"}`,
+      };
     }
 
     if (!jsPayload || jsPayload.status === "error") {
@@ -25939,9 +26321,11 @@ function doPost(e) {
     const rJsonp = await tryJsonpAll();
     if (rJsonp.res) return rJsonp.res;
     if (rJsonp.err) lastErr = rJsonp.err;
-    const rFetch = await tryFetchAll();
-    if (rFetch.res) return rFetch.res;
-    if (rFetch.err) lastErr = rFetch.err;
+    if (typeof window === "undefined" || window.location.protocol === "file:" || _isPolytronSitesHost()) {
+      const rFetch = await tryFetchAll();
+      if (rFetch.res) return rFetch.res;
+      if (rFetch.err) lastErr = rFetch.err;
+    }
     if (_hasPolySiteData()) {
       const saved = await _polySiteGet("nr_tsn_cache", null);
       if (saved && typeof saved === "object") {
@@ -26681,7 +27065,7 @@ function doPost(e) {
       }
     }
 
-    if (_isPolytronSitesHost() || (typeof window !== "undefined" && window.location && window.location.protocol === "file:")) {
+    if (typeof document !== "undefined") {
       try {
         const rJsonpMid = await tryRekapJsonp();
         if (rJsonpMid) return rJsonpMid;
@@ -26690,36 +27074,32 @@ function doPost(e) {
       }
     }
 
-    try {
-      const gvizUrl = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(sheetId)}/gviz/tq?tqx=out:json&${rekapGvizQp}&_ts=${ts}`;
-      const resp = await _gasFetchBrowser(gvizUrl, { cache: "no-store" });
-      if (resp.ok) {
-        const raw = await resp.text();
-        const sIdx = raw.indexOf("{");
-        const eIdx = raw.lastIndexOf("}");
-        if (sIdx >= 0 && eIdx > sIdx) {
-          const js = JSON.parse(raw.slice(sIdx, eIdx + 1));
-          const gRows = (js && js.table && Array.isArray(js.table.rows)) ? js.table.rows : [];
-          const mapped = gRows.map((tr) => (tr.c || []).map((cell) => (cell && (cell.f || cell.v)) ? String(cell.f || cell.v).trim() : ""));
-          const normed = mapped.map((r, i) => _normalizeRekapPdfRowLocal(r, i)).filter(Boolean);
-          _rekapPdfCacheLocal.ts = Date.now();
-          _rekapPdfCacheLocal.rows = normed;
-          _rekapPdfCacheLocal.source = "gviz";
-          _rekapPdfCacheLocal.ok = true;
-          _rekapPdfCacheLocal.error = "";
-          if (_hasPolySiteData()) _polySiteSet("rekap_pdf", normed).catch(() => {});
-          return { ok: true, rows: _annotateRekapPdfAppMatchesLocal(normed), source: "gviz", error: "" };
+    const canCrossFetchGoogle = (typeof window === "undefined") || window.location.protocol === "file:" || _isPolytronSitesHost();
+    if (canCrossFetchGoogle) {
+      try {
+        const gvizUrl = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(sheetId)}/gviz/tq?tqx=out:json&${rekapGvizQp}&_ts=${ts}`;
+        const resp = await _gasFetchBrowser(gvizUrl, { cache: "no-store" });
+        if (resp.ok) {
+          const raw = await resp.text();
+          const sIdx = raw.indexOf("{");
+          const eIdx = raw.lastIndexOf("}");
+          if (sIdx >= 0 && eIdx > sIdx) {
+            const js = JSON.parse(raw.slice(sIdx, eIdx + 1));
+            const gRows = (js && js.table && Array.isArray(js.table.rows)) ? js.table.rows : [];
+            const mapped = gRows.map((tr) => (tr.c || []).map((cell) => (cell && (cell.f || cell.v)) ? String(cell.f || cell.v).trim() : ""));
+            const normed = mapped.map((r, i) => _normalizeRekapPdfRowLocal(r, i)).filter(Boolean);
+            _rekapPdfCacheLocal.ts = Date.now();
+            _rekapPdfCacheLocal.rows = normed;
+            _rekapPdfCacheLocal.source = "gviz";
+            _rekapPdfCacheLocal.ok = true;
+            _rekapPdfCacheLocal.error = "";
+            if (_hasPolySiteData()) _polySiteSet("rekap_pdf", normed).catch(() => {});
+            return { ok: true, rows: _annotateRekapPdfAppMatchesLocal(normed), source: "gviz", error: "" };
+          }
         }
+      } catch (err) {
+        lastErr = String(err?.message || err);
       }
-    } catch (err) {
-      lastErr = String(err?.message || err);
-    }
-
-    try {
-      const rJsonpEnd = await tryRekapJsonp();
-      if (rJsonpEnd) return rJsonpEnd;
-    } catch (err) {
-      lastErr = String(err?.message || err);
     }
 
     if (_hasPolySiteData()) {
@@ -26797,7 +27177,8 @@ function doPost(e) {
               const okConn = await connectDriveUFolder();
               if (!okConn && !mem.driveUHandle) {
                 mem.monitoringOn = false;
-                await idbSet("kv", "monitoringOn", false);
+                mem.gotwAutoOn = false;
+                await idbSetMany("kv", [["monitoringOn", false], ["gotwAutoOn", false]]);
                 return { ok: true, monitoring: { enabled: false, monitoring_on: false, color: "red", label: "OFF" } };
               }
             } else {
@@ -26805,14 +27186,17 @@ function doPost(e) {
               triggerDriveUFallbackPicker();
               return { ok: true, pending_folder: true, monitoring: { enabled: false, monitoring_on: false, color: "red", label: "OFF" } };
             }
-          } else if (mem.driveUHandle) {
+          } else if (mem.driveUHandle || mem.rmsKudusFileHandle || mem.rmsKudusDirHandle) {
             mem.monitoringOn = true;
-            _runBackgroundDriveUSyncTick().catch(() => {});
+            mem.gotwAutoOn = true;
+            if (mem.driveUHandle) _runBackgroundDriveUSyncTick().catch(() => {});
+            _runBackgroundGotwSyncTick().catch(() => {});
           }
         }
         mem.monitoringOn = nextOn;
-        await idbSet("kv", "monitoringOn", mem.monitoringOn);
-        addLog("Monitoring", mem.monitoringOn ? "Saklar Auto-Update ASR10 Drive U AKTIF (cek otomatis setiap 25 detik)" : "Saklar Auto-Update ASR10 Drive U DIMATIKAN");
+        mem.gotwAutoOn = nextOn;
+        await idbSetMany("kv", [["monitoringOn", mem.monitoringOn], ["gotwAutoOn", mem.gotwAutoOn]]);
+        addLog("Monitoring", mem.monitoringOn ? "Saklar Auto-Update (Dashboard & GOTW) AKTIF (cek otomatis setiap 25 detik)" : "Saklar Auto-Update (Dashboard & GOTW) DIMATIKAN");
         return {
           ok: true,
           monitoring: {
@@ -27213,14 +27597,18 @@ function doPost(e) {
     }
 
     if (p === "/api/gotw/toggle_auto") {
-      const nextAuto = ("enabled" in body) ? !!body.enabled : !mem.gotwAutoOn;
+      const nextAuto = ("enabled" in body) ? !!body.enabled : !mem.monitoringOn;
+      mem.monitoringOn = nextAuto;
       mem.gotwAutoOn = nextAuto;
-      await idbSet("kv", "gotwAutoOn", mem.gotwAutoOn);
-      addLog("GOTW", mem.gotwAutoOn ? "Auto-Update GOTW ON (cek latar belakang aktif)" : "Auto-Update GOTW OFF");
-      if (mem.gotwAutoOn && mem.driveUHandle) {
-        setTimeout(() => { _runBackgroundGotwSyncTick().catch(() => {}); }, 50);
+      await idbSetMany("kv", [["monitoringOn", mem.monitoringOn], ["gotwAutoOn", mem.gotwAutoOn]]);
+      addLog("Monitoring", mem.monitoringOn ? "Auto-Update Dashboard & GOTW ON (cek latar belakang aktif)" : "Auto-Update Dashboard & GOTW OFF");
+      if (mem.monitoringOn && (mem.driveUHandle || mem.rmsKudusFileHandle || mem.rmsKudusDirHandle)) {
+        setTimeout(() => {
+          if (mem.driveUHandle) _runBackgroundDriveUSyncTick().catch(() => {});
+          _runBackgroundGotwSyncTick().catch(() => {});
+        }, 50);
       }
-      return { ok: true, auto_on: !!mem.gotwAutoOn };
+      return { ok: true, auto_on: !!mem.monitoringOn };
     }
 
     if (p === "/api/report_stock/sync") {
@@ -29871,6 +30259,7 @@ function doPost(e) {
         partWip: "",
         noRsv: "",
         partWipAll: "",
+        dkLk: get1(r, "dk/lk", "lk/dk", "dk / lk", "lk / dk", "dklk", "lkdk").replace(/^\|?'+/, "").trim(),
       };
     });
 
@@ -29913,6 +30302,9 @@ function doPost(e) {
       timestamp: fmtDateTimeSec(nowMs),
       epoch: nowMs,
     };
+    mem._psrModel = null;
+    mem._psrModelSig = "";
+    mem._psrModelCache = {};
     addLog("InputASA1", `INPUT DATA ASA1 & ASA11 selesai (${masterRecs.length} + ${data11.length} baris, ${caseNewRecs.length} CASE NEW)`);
     _clearOutputQtyOverridesOnDataUpdate();
     await reportLocalProgress(82, "Menghitung KPI, SLA & formulir...");
@@ -30083,6 +30475,7 @@ function doPost(e) {
         partWip: "",
         noRsv: "",
         partWipAll: "",
+        dkLk: (get2(r, "dk/lk", "lk/dk", "dk / lk", "lk / dk", "dklk", "lkdk") || _s(r[48])).replace(/^\|?'+/, "").trim(),
       });
     }
     return { data11, caseNewRecs };
@@ -30127,6 +30520,9 @@ function doPost(e) {
       timestamp: stampFmt,
       epoch: nowMs,
     };
+    mem._psrModel = null;
+    mem._psrModelSig = "";
+    mem._psrModelCache = {};
     addLog("InputASA11", `INPUT ASA11 saja selesai (${data11.length} baris, ${caseNewRecs.length} data NEW)`);
     await reportLocalProgress(78, "Memperbarui menu NEW, Tunggu Jadwal, Telat, Belum Konfirmasi, Booking & Penugasan...");
     computeDerivedModel(mem);
@@ -30708,7 +31104,7 @@ function doPost(e) {
   // TSM ONLINE SNAPSHOT (Push bertahap dari APK Utama TSM -> Read di Online App)
   // ============================================================================
   const TSM_SNAP_CHUNK_SIZE = 32000;
-  const TSM_SNAP_ALL_SECTIONS = ["MASTER_RECORDS", "PSR_RECORDS", "ASA_ACTIVE", "CASH_OPNAME", "AUX_DATA"];
+  const TSM_SNAP_ALL_SECTIONS = ["MASTER_RECORDS", "PSR_RECORDS", "ASA_ACTIVE", "CASH_OPNAME", "TAGIHAN", "GOTW", "AUX_DATA"];
   const _tsmSnapDirty = new Set();
   const _tsmSnapLastSentSig = {};
   let _tsmSnapTimer = null;
@@ -30798,27 +31194,57 @@ function doPost(e) {
     if (sec === "CASH_OPNAME") {
       return mem.cashOpname || null;
     }
-    if (sec === "AUX_DATA") {
+    if (sec === "TAGIHAN") {
       const tsmTagihan = (Array.isArray(mem.tagihanRawRows) ? mem.tagihanRawRows : []).filter((r) => _u(r.site) === "TSM");
+      return {
+        tagihanRawRows: tsmTagihan,
+        tagihanMeta: mem.tagihanMeta || null,
+      };
+    }
+    if (sec === "GOTW") {
       const rawGotw = Array.isArray(mem.gotwRows) ? mem.gotwRows : [];
-      const tsmGotw = rawGotw.length <= 500
-        ? rawGotw
-        : rawGotw.filter((r) => _matchesGotwSiteLocal(r?.site_from, "TSM") || _matchesGotwSiteLocal(r?.site_to, "TSM"));
+      const matched = rawGotw.filter((r) => _matchesGotwSiteLocal(r?.site_from, "TSM") || _matchesGotwSiteLocal(r?.site_to, "TSM"));
+      const tsmGotw = matched.length ? matched : (rawGotw.length <= 500 ? rawGotw : []);
+      const gotwHeaders = Array.isArray(mem.gotwHeaders) ? mem.gotwHeaders : [];
+      const { idxDoc } = _resolveGotwMetaColIndicesLocal(gotwHeaders);
+      const rmsSrc = (mem.rmsKudusMap && typeof mem.rmsKudusMap === "object") ? mem.rmsKudusMap : {};
+      const rmsCompact = {};
+      const gudangSrc = (mem.gotwGudangMap && typeof mem.gotwGudangMap === "object") ? mem.gotwGudangMap : {};
+      const gudangExactCompact = {};
+      const gudangFallbackCompact = {};
+      if (idxDoc >= 0 && tsmGotw.length) {
+        for (const r of tsmGotw) {
+          const dk = _normRmsDocKeyLocal(r?.cells?.[idxDoc]);
+          if (!dk) continue;
+          if (rmsSrc[dk]) rmsCompact[dk] = rmsSrc[dk];
+          const gEx = gudangSrc.exactMap || {};
+          const gFb = gudangSrc.fallbackMap || {};
+          if (gEx[dk]) gudangExactCompact[dk] = gEx[dk];
+          if (gFb[dk]) gudangFallbackCompact[dk] = gFb[dk];
+          const mPref = dk.match(/^[A-Z]{2,5}\s+([A-Z0-9][A-Z0-9\/_-]{3,})$/);
+          if (mPref && mPref[1]) {
+            if (gEx[mPref[1]]) gudangExactCompact[mPref[1]] = gEx[mPref[1]];
+            if (gFb[mPref[1]]) gudangFallbackCompact[mPref[1]] = gFb[mPref[1]];
+          }
+        }
+      }
+      return {
+        gotwHeaders,
+        gotwRows: tsmGotw,
+        gotwMeta: mem.gotwMeta || null,
+        gotwGudangMap: { exactMap: gudangExactCompact, fallbackMap: gudangFallbackCompact },
+        gotwGudangMeta: mem.gotwGudangMeta || null,
+        rmsKudusMap: rmsCompact,
+        rmsKudusMeta: mem.rmsKudusMeta || null,
+      };
+    }
+    if (sec === "AUX_DATA") {
       return {
         dataTimestampStr: mem.dataTimestampStr || "",
         lastFileMtimes: mem.lastFileMtimes || {},
         prevPendingTotal: mem.prevPendingTotal ?? null,
         pendingDeltaText: mem.pendingDeltaText || "",
         ktpCache: mem.ktpCache || { byScl: {}, byCase: {}, namaByScl: {}, namaByCase: {} },
-        tagihanRawRows: tsmTagihan,
-        tagihanMeta: mem.tagihanMeta || null,
-        gotwHeaders: Array.isArray(mem.gotwHeaders) ? mem.gotwHeaders : [],
-        gotwRows: tsmGotw,
-        gotwMeta: mem.gotwMeta || null,
-        gotwGudangMap: mem.gotwGudangMap || {},
-        gotwGudangMeta: mem.gotwGudangMeta || null,
-        rmsKudusMap: mem.rmsKudusMap || {},
-        rmsKudusMeta: mem.rmsKudusMeta || null,
         outputJobOverrides: mem.outputJobOverrides || {},
         outputQtyOverrides: mem.outputQtyOverrides || {},
         outputRowOverrides: mem.outputRowOverrides || {},
@@ -30840,13 +31266,24 @@ function doPost(e) {
     return null;
   }
 
-  async function _pushSingleTsmSnapshotSection(secName, gasUrl, runEpoch) {
+  async function _pushSingleTsmSnapshotSection(secName, gasUrl, runEpoch, forceReplaceAll = false) {
     const payloadObj = _buildTsmSnapshotSectionData(secName);
     const jsonStr = JSON.stringify(payloadObj);
     const sig = _fastStrSig(jsonStr);
-    if (_tsmSnapLastSentSig[secName] === sig) {
+    if (!forceReplaceAll && _tsmSnapLastSentSig[secName] === sig) {
       return { ok: true, skipped: true, reason: "unchanged" };
     }
+    if (_isOnlineViewer() || _u(mem.siteCode || "TSM") !== "TSM" || runEpoch !== _tsmSnapEpoch) {
+      return { ok: false, aborted: true };
+    }
+    // Hapus data lama section ini lebih dulu agar tidak pernah menumpuk ke bawah
+    await postGasBrowser(gasUrl, {
+      key: "VBA_ONLY_1234567",
+      action: "clear_tsm_online_snapshot_section",
+      site: "TSM",
+      section: secName,
+    }).catch(() => {});
+    await sleepMs(120);
     const totalChunks = Math.max(1, Math.ceil(jsonStr.length / TSM_SNAP_CHUNK_SIZE));
     const syncId = `S${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
     const updAt = fmtDateTimeSec(Date.now());
@@ -30868,6 +31305,8 @@ function doPost(e) {
           sync_id: syncId,
           updated_at: updAt,
           payload_json: sliceStr,
+          replace_section: ci === 0,
+          replace_all: !!(forceReplaceAll && ci === 0),
           finalize: ci === totalChunks - 1,
         });
         if (res && res.ok) {
@@ -30886,6 +31325,8 @@ function doPost(e) {
     return { ok: true, chunks: totalChunks, bytes: jsonStr.length };
   }
 
+  let _tsmSnapReplaceAllPending = false;
+
   async function _drainTsmOnlineSnapshotPushQueue() {
     if (_isOnlineViewer() || _tsmSnapBusy) return;
     if (_u(mem.siteCode || "TSM") !== "TSM") { _tsmSnapDirty.clear(); return; }
@@ -30895,14 +31336,25 @@ function doPost(e) {
     if (!gasUrl) return;
     _tsmSnapBusy = true;
     const myEpoch = ++_tsmSnapEpoch;
+    let firstReplaceAll = _tsmSnapReplaceAllPending;
+    _tsmSnapReplaceAllPending = false;
     try {
+      if (firstReplaceAll) {
+        await postGasBrowser(gasUrl, {
+          key: "VBA_ONLY_1234567",
+          action: "clear_tsm_online_snapshot_all",
+          site: "TSM",
+        }).catch(() => {});
+        await sleepMs(120);
+      }
       let okSecs = 0, failSecs = 0, totalChunks = 0;
       while (_tsmSnapDirty.size > 0) {
         if (_isOnlineViewer() || _u(mem.siteCode || "TSM") !== "TSM") break;
         const order = TSM_SNAP_ALL_SECTIONS.filter((s) => _tsmSnapDirty.has(s));
         const nextSec = order[0] || Array.from(_tsmSnapDirty)[0];
         _tsmSnapDirty.delete(nextSec);
-        const r = await _pushSingleTsmSnapshotSection(nextSec, gasUrl, myEpoch);
+        const r = await _pushSingleTsmSnapshotSection(nextSec, gasUrl, myEpoch, firstReplaceAll);
+        firstReplaceAll = false;
         if (r && r.aborted) break;
         if (r && r.ok) {
           if (!r.skipped) { okSecs++; totalChunks += Number(r.chunks || 0); }
@@ -30923,13 +31375,21 @@ function doPost(e) {
     }
   }
 
-  function _scheduleTsmOnlineSnapshotPush(sections = null, delayMs = 700) {
+  function _scheduleTsmOnlineSnapshotPush(sections = null, delayMs = 700, forceAll = false) {
     try {
       if (_isOnlineViewer()) return;
       if (_u(mem.siteCode || "TSM") !== "TSM") return;
       if (typeof window !== "undefined" && window.__DISABLE_TSM_SNAPSHOT_PUSH__) return;
+      if (forceAll) {
+        Object.keys(_tsmSnapLastSentSig).forEach((k) => { delete _tsmSnapLastSentSig[k]; });
+        _tsmSnapReplaceAllPending = true;
+      }
       const list = Array.isArray(sections) && sections.length ? sections : TSM_SNAP_ALL_SECTIONS;
-      for (const s of list) _tsmSnapDirty.add(_u(s));
+      for (const s of list) {
+        const uSec = _u(s);
+        delete _tsmSnapLastSentSig[uSec];
+        _tsmSnapDirty.add(uSec);
+      }
       if (_tsmSnapTimer) clearTimeout(_tsmSnapTimer);
       _tsmSnapTimer = setTimeout(() => {
         _tsmSnapTimer = null;
@@ -30938,11 +31398,19 @@ function doPost(e) {
     } catch {}
   }
 
-  async function pushTsmOnlineSnapshotNow(sections = null) {
+  async function pushTsmOnlineSnapshotNow(sections = null, forceAll = true) {
     if (_isOnlineViewer()) return { ok: false, skipped: true, error: "Mode Viewer Online tidak mengirim snapshot" };
     if (_u(mem.siteCode || "TSM") !== "TSM") return { ok: false, blocked_non_tsm: true, error: "Khusus site TSM" };
+    if (forceAll) {
+      Object.keys(_tsmSnapLastSentSig).forEach((k) => { delete _tsmSnapLastSentSig[k]; });
+      _tsmSnapReplaceAllPending = true;
+    }
     const list = Array.isArray(sections) && sections.length ? sections : TSM_SNAP_ALL_SECTIONS;
-    for (const s of list) _tsmSnapDirty.add(_u(s));
+    for (const s of list) {
+      const uSec = _u(s);
+      delete _tsmSnapLastSentSig[uSec];
+      _tsmSnapDirty.add(uSec);
+    }
     if (_tsmSnapTimer) { clearTimeout(_tsmSnapTimer); _tsmSnapTimer = null; }
     await _drainTsmOnlineSnapshotPushQueue();
     return { ok: true };
@@ -30955,7 +31423,7 @@ function doPost(e) {
       const u = new URL(gasUrl);
       for (const [k, v] of Object.entries(cleanParams)) u.searchParams.set(k, String(v));
       u.searchParams.set("_ts", String(Date.now()));
-      const r = await _gasFetchBrowser(u.toString(), { cache: "no-store", timeoutMs: 22000 });
+      const r = await _gasFetchBrowser(u.toString(), { cache: "no-store", timeoutMs: 32000 });
       if (r && r.ok) {
         const txt = (await r.text()).replace(/^\ufeff/, "").trim();
         if (txt.startsWith("{")) return JSON.parse(txt);
@@ -30963,7 +31431,7 @@ function doPost(e) {
     } catch (_) {}
     if (!_isPolytronSitesHost()) {
       try {
-        return await _gasJsonpCallBrowser(gasUrl, cleanParams, 22000);
+        return await _gasJsonpCallBrowser(gasUrl, cleanParams, 32000);
       } catch (e) {
         return { ok: false, error: String(e?.message || e) };
       }
@@ -30971,7 +31439,7 @@ function doPost(e) {
     return { ok: false, error: "Gagal mengambil data TSM." };
   }
 
-  function _hydrateTsmOnlineSnapshotSections(secs) {
+  function _hydrateTsmOnlineSnapshotSections(secs, opts = {}) {
     if (!secs || typeof secs !== "object") return 0;
     const parseSec = (k) => {
       const ent = secs[k];
@@ -30991,6 +31459,21 @@ function doPost(e) {
     if (coObj && typeof coObj === "object") {
       mem.cashOpname = _normalizeCashOpnameLocal(coObj);
     }
+    const tagObj = parseSec("TAGIHAN");
+    if (tagObj && typeof tagObj === "object") {
+      if (Array.isArray(tagObj.tagihanRawRows)) mem.tagihanRawRows = tagObj.tagihanRawRows;
+      if (tagObj.tagihanMeta && typeof tagObj.tagihanMeta === "object") mem.tagihanMeta = tagObj.tagihanMeta;
+    }
+    const gotwObj = parseSec("GOTW");
+    if (gotwObj && typeof gotwObj === "object") {
+      if (Array.isArray(gotwObj.gotwHeaders)) mem.gotwHeaders = gotwObj.gotwHeaders;
+      if (Array.isArray(gotwObj.gotwRows)) mem.gotwRows = gotwObj.gotwRows;
+      if (gotwObj.gotwMeta && typeof gotwObj.gotwMeta === "object") mem.gotwMeta = gotwObj.gotwMeta;
+      if (gotwObj.gotwGudangMap && typeof gotwObj.gotwGudangMap === "object") mem.gotwGudangMap = gotwObj.gotwGudangMap;
+      if (gotwObj.gotwGudangMeta && typeof gotwObj.gotwGudangMeta === "object") mem.gotwGudangMeta = gotwObj.gotwGudangMeta;
+      if (gotwObj.rmsKudusMap && typeof gotwObj.rmsKudusMap === "object") mem.rmsKudusMap = gotwObj.rmsKudusMap;
+      if (gotwObj.rmsKudusMeta && typeof gotwObj.rmsKudusMeta === "object") mem.rmsKudusMeta = gotwObj.rmsKudusMeta;
+    }
     const aux = parseSec("AUX_DATA");
     if (aux && typeof aux === "object") {
       if (typeof aux.dataTimestampStr === "string") mem.dataTimestampStr = aux.dataTimestampStr;
@@ -30998,15 +31481,19 @@ function doPost(e) {
       if (aux.prevPendingTotal !== undefined) mem.prevPendingTotal = aux.prevPendingTotal;
       if (typeof aux.pendingDeltaText === "string") mem.pendingDeltaText = aux.pendingDeltaText;
       if (aux.ktpCache && typeof aux.ktpCache === "object") mem.ktpCache = aux.ktpCache;
-      if (Array.isArray(aux.tagihanRawRows)) mem.tagihanRawRows = aux.tagihanRawRows;
-      if (aux.tagihanMeta && typeof aux.tagihanMeta === "object") mem.tagihanMeta = aux.tagihanMeta;
-      if (Array.isArray(aux.gotwHeaders)) mem.gotwHeaders = aux.gotwHeaders;
-      if (Array.isArray(aux.gotwRows)) mem.gotwRows = aux.gotwRows;
-      if (aux.gotwMeta && typeof aux.gotwMeta === "object") mem.gotwMeta = aux.gotwMeta;
-      if (aux.gotwGudangMap && typeof aux.gotwGudangMap === "object") mem.gotwGudangMap = aux.gotwGudangMap;
-      if (aux.gotwGudangMeta && typeof aux.gotwGudangMeta === "object") mem.gotwGudangMeta = aux.gotwGudangMeta;
-      if (aux.rmsKudusMap && typeof aux.rmsKudusMap === "object") mem.rmsKudusMap = aux.rmsKudusMap;
-      if (aux.rmsKudusMeta && typeof aux.rmsKudusMeta === "object") mem.rmsKudusMeta = aux.rmsKudusMeta;
+      if (!tagObj) {
+        if (Array.isArray(aux.tagihanRawRows)) mem.tagihanRawRows = aux.tagihanRawRows;
+        if (aux.tagihanMeta && typeof aux.tagihanMeta === "object") mem.tagihanMeta = aux.tagihanMeta;
+      }
+      if (!gotwObj) {
+        if (Array.isArray(aux.gotwHeaders)) mem.gotwHeaders = aux.gotwHeaders;
+        if (Array.isArray(aux.gotwRows)) mem.gotwRows = aux.gotwRows;
+        if (aux.gotwMeta && typeof aux.gotwMeta === "object") mem.gotwMeta = aux.gotwMeta;
+        if (aux.gotwGudangMap && typeof aux.gotwGudangMap === "object") mem.gotwGudangMap = aux.gotwGudangMap;
+        if (aux.gotwGudangMeta && typeof aux.gotwGudangMeta === "object") mem.gotwGudangMeta = aux.gotwGudangMeta;
+        if (aux.rmsKudusMap && typeof aux.rmsKudusMap === "object") mem.rmsKudusMap = aux.rmsKudusMap;
+        if (aux.rmsKudusMeta && typeof aux.rmsKudusMeta === "object") mem.rmsKudusMeta = aux.rmsKudusMeta;
+      }
       if (aux.outputJobOverrides && typeof aux.outputJobOverrides === "object") mem.outputJobOverrides = aux.outputJobOverrides;
       if (aux.outputQtyOverrides && typeof aux.outputQtyOverrides === "object") mem.outputQtyOverrides = aux.outputQtyOverrides;
       if (aux.outputRowOverrides && typeof aux.outputRowOverrides === "object") mem.outputRowOverrides = aux.outputRowOverrides;
@@ -31038,8 +31525,30 @@ function doPost(e) {
     mem._psrModelSig = "";
     mem._psrModelCache = {};
     mem._model = null;
-    computeDerivedModel(mem);
+    if (!opts || !opts.skipRecompute) computeDerivedModel(mem);
     return (mem.records || []).length;
+  }
+
+  async function loadTsmOnlineSnapshotSectionOnlyLocal(sectionName) {
+    if (!_isOnlineViewer()) return { ok: false, skipped: true };
+    if (!mem.initialized) await loadCoreStateFromIdb();
+    const gc = mem.gsheetConfig || {};
+    const gasUrl = _s(gc.gas_url || gc.wip_comp_gas_url || DEFAULT_REKAP_PDF_GAS_LOCAL).trim();
+    if (!gasUrl) return { ok: false };
+    const targetSec = _u(sectionName);
+    const sr = await _fetchTsmOnlineSnapshotSection(gasUrl, targetSec);
+    if (sr && sr.ok && sr.sections && sr.sections[targetSec]) {
+      _hydrateTsmOnlineSnapshotSections({ [targetSec]: sr.sections[targetSec] }, { skipRecompute: targetSec === "GOTW" || targetSec === "TAGIHAN" });
+      return { ok: true, section: targetSec };
+    }
+    if (targetSec === "GOTW" || targetSec === "TAGIHAN") {
+      const srAux = await _fetchTsmOnlineSnapshotSection(gasUrl, "AUX_DATA");
+      if (srAux && srAux.ok && srAux.sections && srAux.sections.AUX_DATA) {
+        _hydrateTsmOnlineSnapshotSections({ AUX_DATA: srAux.sections.AUX_DATA }, { skipRecompute: true });
+        return { ok: true, section: "AUX_DATA" };
+      }
+    }
+    return { ok: false };
   }
 
   let _tsmOnlineLoadPromise = null;
@@ -31052,24 +31561,24 @@ function doPost(e) {
       const gasUrl = _s(gc.gas_url || gc.wip_comp_gas_url || DEFAULT_REKAP_PDF_GAS_LOCAL).trim();
       if (!gasUrl) return { ok: false, error: "URL Web App Google Apps Script belum diatur." };
       let res = await _fetchTsmOnlineSnapshotSection(gasUrl, "");
-      if (!res || !res.ok || !res.sections) {
-        // Fallback: ambil per bagian secara bertahap jika gabungan terlalu besar
-        const mergedSecs = {};
-        let anyOk = false;
-        let lastUpd = "";
-        for (const secName of TSM_SNAP_ALL_SECTIONS) {
-          const sr = await _fetchTsmOnlineSnapshotSection(gasUrl, secName);
+      const mergedSecs = (res && res.ok && res.sections && typeof res.sections === "object") ? { ...res.sections } : {};
+      let lastUpd = (res && res.updated_at) || "";
+      const missingSecs = TSM_SNAP_ALL_SECTIONS.filter((s) => !mergedSecs[s] || !mergedSecs[s].json_str);
+      if (missingSecs.length) {
+        const fetchedList = await Promise.all(missingSecs.map((secName) => _fetchTsmOnlineSnapshotSection(gasUrl, secName).catch(() => null)));
+        missingSecs.forEach((secName, idx) => {
+          const sr = fetchedList[idx];
           if (sr && sr.ok && sr.sections && sr.sections[secName]) {
             mergedSecs[secName] = sr.sections[secName];
-            anyOk = true;
             if (sr.updated_at && sr.updated_at > lastUpd) lastUpd = sr.updated_at;
           }
-        }
-        if (!anyOk) return { ok: false, error: (res && res.error) || "Data TSM belum tersedia." };
-        res = { ok: true, site: "TSM", updated_at: lastUpd, sections: mergedSecs };
+        });
       }
-      const cnt = _hydrateTsmOnlineSnapshotSections(res.sections || {});
-      return { ok: true, site: "TSM", updated_at: res.updated_at || "", rows: cnt, records_count: cnt };
+      if (!Object.keys(mergedSecs).length) {
+        return { ok: false, error: (res && res.error) || "Data TSM belum tersedia." };
+      }
+      const cnt = _hydrateTsmOnlineSnapshotSections(mergedSecs);
+      return { ok: true, site: "TSM", updated_at: lastUpd || "", rows: cnt, records_count: cnt };
     })();
     try {
       return await _tsmOnlineLoadPromise;
@@ -31133,6 +31642,10 @@ async function ensureAppEngineReady() {
       window.USE_LOCAL_ENGINE = true;
       if (typeof document !== "undefined" && document.body) {
         document.body.dataset.onlineViewer = "1";
+        const pHdr = document.querySelector("#modalProgress .modal-header span");
+        if (pHdr) pHdr.textContent = "Mengambil Data...";
+        const pMsg = document.getElementById("progMsg");
+        if (pMsg) pMsg.textContent = "Mohon Tunggu";
       }
       if (window.LocalEngine) {
         await window.LocalEngine.loadCoreStateFromIdb();
@@ -31435,12 +31948,14 @@ function _getScrollTopFloatTargets() {
     ".rp-scroll",
     ".bk-table-scroll",
     ".table-scroll",
+    ".surat-scroll",
     ".tagihan-scroll",
     ".tagihan-table-wrap",
     ".out-scroll",
     ".sla-scroll",
     ".rb-scroll",
     ".abs-scroll",
+    "#rekapFormMainWrap",
     ".modal-backdrop.open .modal-body",
   ];
   return Array.from(document.querySelectorAll(sels.join(","))).filter((el) => {
@@ -36868,7 +37383,7 @@ async function openSoBarangView(pushHist = true) {
   document.body.dataset.view = "SO_BARANG";
   setPrintOrientation(true);
   document.getElementById("pageTitle").textContent = "SO BARANG (TSM)";
-  document.getElementById("pageSub").textContent = "Rekap SO Barang TSM (Kolom A–I • Baca Saja)";
+  document.getElementById("pageSub").textContent = "Rekap SO Barang TSM";
   _hideAllMainViews();
   const el = document.getElementById("soBarangView");
   if (el) el.style.display = "flex";
@@ -38661,18 +39176,26 @@ function stopProgressCreep() {
   }
 }
 
-function _setProgressModalTitle(title = "Memproses Data...") {
-  const hdr = document.querySelector("#modalProgress .modal-header span");
-  if (hdr) hdr.textContent = title || "Memproses Data...";
+function _defaultProgressTitle() {
+  return window.ONLINE_VIEWER_MODE ? "Mengambil Data..." : "Memproses Data...";
 }
 
-function startProgressModal(initialPct = 5, msg = "Mohon Tunggu...", creepCap = 90, title = "Memproses Data...") {
+function _defaultProgressMsg() {
+  return window.ONLINE_VIEWER_MODE ? "Mohon Tunggu" : "Membaca data...";
+}
+
+function _setProgressModalTitle(title = "") {
+  const hdr = document.querySelector("#modalProgress .modal-header span");
+  if (hdr) hdr.textContent = title || _defaultProgressTitle();
+}
+
+function startProgressModal(initialPct = 5, msg = "", creepCap = 90, title = "") {
   stopProgressCreep();
   state._localProgressActive = true;
   _progPct = 0;
-  _setProgressModalTitle(title);
+  _setProgressModalTitle(title || _defaultProgressTitle());
   openModal("modalProgress");
-  _applyProgressDom(initialPct, msg);
+  _applyProgressDom(initialPct, msg || _defaultProgressMsg());
   if (creepCap > initialPct) {
     _progTimer = setInterval(() => {
       if (_progPct < creepCap) _applyProgressDom(_progPct + 1);
@@ -38684,9 +39207,9 @@ function closeProgressModalNow() {
   stopProgressCreep();
   state._localProgressActive = false;
   closeModal("modalProgress");
-  _setProgressModalTitle("Memproses Data...");
+  _setProgressModalTitle(_defaultProgressTitle());
   const m = document.getElementById("progMsg");
-  if (m) m.textContent = "Mohon Tunggu";
+  if (m) m.textContent = _defaultProgressMsg();
 }
 
 async function finishProgressModal(msg = "Selesai!") {
@@ -38818,7 +39341,7 @@ async function runAction(name, opts = {}) {
     if (state.data) state.data.monitoring = { ...(state.data.monitoring || {}), ...monState };
     refreshAppState(true).catch(() => {});
     if (!(res && res.pending_folder)) {
-      showToast(monOn ? "Auto-Update ASR10: ON (otomatis cek Drive U)" : "Auto-Update ASR10: OFF");
+      showToast(monOn ? "Auto-Update Dashboard & GOTW: ON (otomatis cek Drive U)" : "Auto-Update Dashboard & GOTW: OFF");
     }
     return;
   }
@@ -44823,8 +45346,8 @@ function applyMonitoringToggleUi(m) {
   const isOn = m?.color === "green" || m?.monitoring_on === true || m?.enabled === true;
   btn.className = "status-chip monitor-toggle-btn" + (isOn ? " is-on" : "");
   const lbl = m?.label || (isOn ? "ON" : "OFF");
-  btn.title = `Monitoring: ${lbl} — klik untuk aktifkan / matikan auto-monitoring`;
-  btn.setAttribute("aria-label", `Monitoring ${lbl}`);
+  btn.title = `Auto-Update (Dashboard & GOTW): ${lbl} — klik untuk aktifkan / matikan auto-update Drive U`;
+  btn.setAttribute("aria-label", `Auto-Update ${lbl}`);
   if (!btn.querySelector(".monitor-switch-track")) {
     btn.innerHTML = '<span class="monitor-switch-track"></span>';
   }
@@ -51933,17 +52456,6 @@ function _gotwSiteMatchesCode(rawVal, siteCode) {
 
 function applyGotwAutoToggleUi(isOn) {
   gotwState.auto_on = !!isOn;
-  const btn = document.getElementById("btnGotwAutoToggle");
-  if (!btn) return;
-  btn.className = "status-chip monitor-toggle-btn" + (isOn ? " is-on" : "");
-  const lbl = isOn ? "ON" : "OFF";
-  btn.title = isOn
-    ? "Auto-Update GOTW: ON (cek OutStandingGOTWReport di latar belakang) — klik untuk matikan"
-    : "Auto-Update GOTW: OFF — klik untuk aktifkan update otomatis di latar belakang";
-  btn.setAttribute("aria-label", `Auto Update GOTW ${lbl}`);
-  if (!btn.querySelector(".monitor-switch-track")) {
-    btn.innerHTML = '<span class="monitor-switch-track"></span>';
-  }
 }
 
 function _applyGotwApiResponse(res) {
@@ -51972,7 +52484,9 @@ async function openGotwView(pushHist = true) {
   document.body.dataset.view = "GOTW";
   setPrintOrientation(true);
   document.getElementById("pageTitle").textContent = "GOTW";
-  document.getElementById("pageSub").textContent = `OutStandingGOTWReport Drive U • Site Login: ${state.siteCode || "TSM"}`;
+  document.getElementById("pageSub").textContent = window.ONLINE_VIEWER_MODE
+    ? "OutStandingGOTWReport Drive U"
+    : `OutStandingGOTWReport Drive U • Site Login: ${state.siteCode || "TSM"}`;
   _hideAllMainViews();
   const gv = document.getElementById("gotwView");
   if (gv) gv.style.display = "flex";
@@ -52056,17 +52570,7 @@ async function syncGotwDriveU() {
 }
 
 async function toggleGotwAutoUpdate() {
-  try {
-    const res = await apiPost("/api/gotw/toggle_auto", {});
-    if (!res || !res.ok) {
-      showToast("Gagal mengubah saklar Auto-Update GOTW");
-      return;
-    }
-    applyGotwAutoToggleUi(!!res.auto_on);
-    showToast(res.auto_on ? "Auto-Update GOTW: ON" : "Auto-Update GOTW: OFF");
-  } catch {
-    showToast("Gagal mengubah saklar Auto-Update GOTW");
-  }
+  return runAction("ToggleMonitoring1");
 }
 
 function _getGotwBaseRows() {
@@ -52338,9 +52842,15 @@ function renderGotwView() {
   if (state.activeView === "GOTW") {
     const subEl = document.getElementById("pageSub");
     if (subEl) {
-      subEl.textContent = hasUpd
-        ? `OutStandingGOTWReport Drive U • Site: ${activeSite} • Update: ${gotwState.last_updated}`
-        : `OutStandingGOTWReport Drive U • Site: ${activeSite}`;
+      if (window.ONLINE_VIEWER_MODE) {
+        subEl.textContent = hasUpd
+          ? `OutStandingGOTWReport Drive U • Update: ${gotwState.last_updated}`
+          : "OutStandingGOTWReport Drive U";
+      } else {
+        subEl.textContent = hasUpd
+          ? `OutStandingGOTWReport Drive U • Site: ${activeSite} • Update: ${gotwState.last_updated}`
+          : `OutStandingGOTWReport Drive U • Site: ${activeSite}`;
+      }
     }
   }
   applyGotwAutoToggleUi(gotwState.auto_on);
