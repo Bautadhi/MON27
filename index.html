@@ -47,10 +47,27 @@ html, body {
   color: #e5e7eb;
   display: flex;
   flex-direction: column;
+  position: relative;
   z-index: 50;
 }
 .layout.sidebar-collapsed .sidebar {
   display: none;
+}
+.sidebar-backdrop {
+  display: none;
+}
+.layout:not(.sidebar-collapsed) .sidebar-backdrop {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  background: rgba(15, 23, 42, 0.28);
+  pointer-events: auto;
+  touch-action: none;
+}
+.layout:not(.sidebar-collapsed) .main-area {
+  pointer-events: none;
+  user-select: none;
 }
 @media (max-width: 860px) {
   .sidebar {
@@ -7230,6 +7247,120 @@ body[data-online-viewer="1"] #modalPipoLookup .rs-tbl-wrap {
   overflow: auto !important;
   -webkit-overflow-scrolling: touch;
 }
+body[data-online-viewer="1"] #modalReportStockPriority .rs-prio-add-row {
+  display: none !important;
+}
+body[data-online-viewer="1"] #modalReportStockPriority .modal-header {
+  padding: 7px 9px !important;
+  gap: 6px !important;
+}
+body[data-online-viewer="1"] #modalReportStockPriority .modal-header .btn,
+body[data-online-viewer="1"] #modalReportStockPriority .modal-header .icon-btn {
+  height: 26px !important;
+  min-height: 26px !important;
+  font-size: 11px !important;
+  padding: 0 8px !important;
+}
+body[data-online-viewer="1"] #modalReportStockPriority .rs-prio-body {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  padding: 8px 10px !important;
+  overflow: hidden !important;
+}
+body[data-online-viewer="1"] #modalReportStockPriority .rs-prio-hint,
+body[data-online-viewer="1"] #modalReportStockPriority .rs-prio-sec-title,
+body[data-online-viewer="1"] #modalReportStockPriority .rs-prio-active-list {
+  flex-shrink: 0 !important;
+  margin: 0 !important;
+}
+body[data-online-viewer="1"] #modalReportStockPriority .rs-prio-hint {
+  font-size: 11px !important;
+  line-height: 1.35 !important;
+}
+body[data-online-viewer="1"] #modalReportStockPriority .rs-prio-active-list {
+  max-height: 135px !important;
+  min-height: 44px !important;
+  overflow-y: auto !important;
+}
+body[data-online-viewer="1"] #modalReportStockPriority #prioAvailableSites.rs-prio-sites-grid {
+  flex: 1 1 0 !important;
+  min-height: 120px !important;
+  max-height: none !important;
+  overflow-y: auto !important;
+  align-content: flex-start !important;
+}
+body[data-online-viewer="1"] #modalReportStockPriority .modal-footer {
+  flex-shrink: 0 !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 10px 12px 14px !important;
+  border-top: 1px solid var(--border) !important;
+  background: var(--surface) !important;
+  border-bottom-left-radius: 6px !important;
+  border-bottom-right-radius: 6px !important;
+}
+body[data-online-viewer="1"] #modalReportStockPriority .modal-footer .btn {
+  height: 30px !important;
+  min-height: 30px !important;
+  padding: 0 11px !important;
+  font-size: 11.5px !important;
+  border-radius: 7px !important;
+}
+body[data-online-viewer="1"] #sebaranLoadView > .table-bar #sebaranToolbarFilterHost {
+  order: 3;
+  flex: 1 1 0%;
+  min-width: 0;
+}
+body[data-online-viewer="1"] #sebaranLoadView #sebaranFilterControls {
+  width: 100% !important;
+}
+body[data-online-viewer="1"] #sebaranLoadView #sebaranFilterControls .sb-f-group {
+  width: 100% !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 5px !important;
+}
+body[data-online-viewer="1"] #sebaranLoadView #sebaranFilterControls .sb-f-group > * {
+  order: 0 !important;
+}
+@media (max-width: 1120px) {
+  body[data-online-viewer="1"] #sebaranLoadView > .table-bar #sebaranToolbarFilterHost {
+    flex: 1 0 100% !important;
+    width: 100% !important;
+    margin-top: 2px !important;
+  }
+  body[data-online-viewer="1"] #sebaranLoadView #sebaranFilterControls .sb-f-item {
+    flex: 1 1 calc(33.33% - 5px) !important;
+    min-width: 92px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    height: 26px !important;
+  }
+  body[data-online-viewer="1"] #sebaranLoadView #sebaranFilterControls .sb-f-item select {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: 26px !important;
+    min-height: 26px !important;
+    font-size: 11px !important;
+    padding: 0 5px !important;
+  }
+  body[data-online-viewer="1"] #sebaranLoadView #sebaranFilterControls .sb-f-group > button {
+    flex: 0 0 auto !important;
+    height: 26px !important;
+    min-height: 26px !important;
+    padding: 0 10px !important;
+    font-size: 11px !important;
+  }
+}
 body[data-online-viewer="1"] #btnOnlineRefreshAll {
   height: 29px !important;
   min-height: 29px !important;
@@ -7452,6 +7583,66 @@ body[data-online-viewer="1"] .scroll-top-float-btn.is-visible:active {
   transform: translateY(1.5px);
 }
 
+/* All views (Dashboard + non-Dashboard menus) full screen with 1mm padding on all sides; only inner content/table scrolls (APK Online only) */
+html:has(body[data-online-viewer="1"][data-view="DASHBOARD"]),
+body[data-online-viewer="1"][data-view="DASHBOARD"] {
+  height: 100vh !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  overflow: hidden !important;
+}
+body[data-online-viewer="1"][data-view="DASHBOARD"] .layout {
+  height: 100% !important;
+  max-height: 100% !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+body[data-online-viewer="1"][data-view="DASHBOARD"] .main-area {
+  flex: 1 1 0 !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  min-height: 0 !important;
+  padding: 1mm !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+body[data-online-viewer="1"][data-view="DASHBOARD"] .topbar {
+  flex-shrink: 0 !important;
+}
+body[data-online-viewer="1"][data-view="DASHBOARD"] .content {
+  flex: 1 1 0 !important;
+  height: auto !important;
+  max-height: 100% !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+body[data-online-viewer="1"][data-view="DASHBOARD"] #dashboardView.excel-dash {
+  flex: 1 1 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+body[data-online-viewer="1"][data-view="DASHBOARD"] #dashboardView .dash-overlay {
+  flex: 1 1 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}
+body[data-online-viewer="1"][data-view="DASHBOARD"] #dashboardView .dash-overlay > * {
+  flex-shrink: 0 !important;
+}
+
 /* All non-Dashboard menus full screen with 1mm padding on all sides; only inner table/content scrolls (APK Online only) */
 html:has(body[data-online-viewer="1"]:not([data-view="DASHBOARD"])),
 body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) {
@@ -7513,10 +7704,25 @@ body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) #sebaranLoadView.table
   flex-direction: column !important;
 }
 body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView) > .table-bar,
+body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView) > .wa-topbar,
 body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView) > .wa-subbar,
 body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView) > .table-controls,
 body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView) > .table-foot,
 body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView) > .wa-site-gate-banner {
+  flex-shrink: 0 !important;
+}
+body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView) > #waMainBody {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  padding: 8px !important;
+}
+body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView) > #waMainBody > *,
+body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) #waView > .sla-scroll > * {
   flex-shrink: 0 !important;
 }
 body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView) > .table-scroll,
@@ -7781,26 +7987,34 @@ body[data-online-viewer="1"] #gotwView > .table-bar .gotw-badges-subrow {
    Desktop (>900px) tetap tidak berubah
    ===================================================================== */
 @media (max-width: 900px) {
-  body[data-theme="light"][data-view="DASHBOARD"] .main-area,
-  body[data-theme="dark"][data-view="DASHBOARD"] .main-area,
-  body[data-view="DASHBOARD"] .main-area {
+  html:has(body:not([data-online-viewer="1"])[data-view="DASHBOARD"]),
+  body:not([data-online-viewer="1"])[data-view="DASHBOARD"],
+  body:not([data-online-viewer="1"])[data-view="DASHBOARD"] .layout {
+    height: auto !important;
+    min-height: 100vh !important;
+    overflow-x: hidden !important;
+    overflow-y: visible !important;
+  }
+  body:not([data-online-viewer="1"])[data-theme="light"][data-view="DASHBOARD"] .main-area,
+  body:not([data-online-viewer="1"])[data-theme="dark"][data-view="DASHBOARD"] .main-area,
+  body:not([data-online-viewer="1"])[data-view="DASHBOARD"] .main-area {
     height: auto !important;
     min-height: 100vh !important;
     overflow-x: hidden !important;
     overflow-y: auto !important;
   }
-  body[data-view="DASHBOARD"] .content {
+  body:not([data-online-viewer="1"])[data-view="DASHBOARD"] .content {
     height: auto !important;
     min-height: 0 !important;
     overflow: visible !important;
   }
-  .excel-dash {
+  body:not([data-online-viewer="1"]) .excel-dash {
     flex: none !important;
     height: auto !important;
     min-height: 0 !important;
     overflow: visible !important;
   }
-  .dash-overlay {
+  body:not([data-online-viewer="1"]) .dash-overlay {
     flex: none !important;
     height: auto !important;
     min-height: 0 !important;
@@ -7809,6 +8023,12 @@ body[data-online-viewer="1"] #gotwView > .table-bar .gotw-badges-subrow {
     gap: 10px !important;
     padding: 6px 6px 20px !important;
     overflow: visible !important;
+  }
+  body[data-online-viewer="1"][data-view="DASHBOARD"] .dash-overlay {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    padding: 6px 6px 20px !important;
   }
   .dash-top-wrap {
     flex: none !important;
@@ -7955,6 +8175,11 @@ body[data-online-viewer="1"] #gotwView > .table-bar .gotw-badges-subrow {
       </button>
     </div>
   </aside>
+
+  <div id="sidebarBackdrop" class="sidebar-backdrop no-print" aria-hidden="true"
+       onclick="event.preventDefault();event.stopPropagation();"
+       ontouchstart="event.stopPropagation();"
+       onpointerdown="event.stopPropagation();"></div>
 
   <!-- MAIN CONTENT -->
   <div class="main-area">
@@ -12011,9 +12236,9 @@ window.__EMBEDDED_BON_SALDO_KAS_HTML__ = "PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9Im
     rmsKudusMeta: null,
     reportStockIndex: null,
     reportStockPriority: (() => {
-      if (_isOnlineViewer()) return [];
       try {
-        const raw = localStorage.getItem("tsm_report_stock_priority");
+        const key = _isOnlineViewer() ? "tsm_report_stock_priority_online" : "tsm_report_stock_priority";
+        const raw = localStorage.getItem(key);
         if (raw) {
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed)) return parsed;
@@ -19399,8 +19624,11 @@ function doPost(e) {
   async function savePriorityPdsLocal(items) {
     const plist = normalizePriorityPdsLocal(items);
     mem.reportStockPriority = plist;
-    try { localStorage.setItem("tsm_report_stock_priority", JSON.stringify(plist)); } catch {}
-    await idbSet("kv", "reportStockPriority", plist);
+    const key = _isOnlineViewer() ? "tsm_report_stock_priority_online" : "tsm_report_stock_priority";
+    try { localStorage.setItem(key, JSON.stringify(plist)); } catch {}
+    if (!_isOnlineViewer()) {
+      await idbSet("kv", "reportStockPriority", plist);
+    }
     const meta = getReportStockMetaLocal();
     addLog("ReportStock", `Simpan PDS Prioritas: ${plist.length ? plist.join(", ") : "(kosong)"}`);
     return {
@@ -19505,8 +19733,8 @@ function doPost(e) {
       teknisi_preview: it.teknisi_names.length ? it.teknisi_names.join(", ") : "-",
     }));
     pdsSummary.sort((a, b) => {
-      const pa = a.priority_rank !== null ? a.priority_rank : 999999;
-      const pb = b.priority_rank !== null ? b.priority_rank : 999999;
+      const pa = (a.priority_rank !== null && a.total_available > 0) ? a.priority_rank : 999999;
+      const pb = (b.priority_rank !== null && b.total_available > 0) ? b.priority_rank : 999999;
       if (pa !== pb) return pa - pb;
       if (b.total_available !== a.total_available) return b.total_available - a.total_available;
       if (a.site !== b.site) return a.site.localeCompare(b.site);
@@ -19519,11 +19747,12 @@ function doPost(e) {
     }
 
     const detailRows = matchedRows.map((rec) => {
-      const rank = prioRankMap.has(rec.site) ? prioRankMap.get(rec.site) : null;
+      const hasAvail = rec.available_qty > 0;
+      const rank = (hasAvail && prioRankMap.has(rec.site)) ? prioRankMap.get(rec.site) : null;
       return {
         ...rec,
         priority_rank: rank,
-        is_priority: rank !== null,
+        is_priority: rank !== null && hasAvail,
         qty_display: fmtStockQtyLocal(rec.qty),
         qty_alloc_display: fmtStockQtyLocal(rec.qty_alloc),
         available_qty_display: fmtStockQtyLocal(rec.available_qty),
@@ -19531,8 +19760,8 @@ function doPost(e) {
       };
     });
     detailRows.sort((a, b) => {
-      const pa = a.priority_rank !== null ? a.priority_rank : 999999;
-      const pb = b.priority_rank !== null ? b.priority_rank : 999999;
+      const pa = (a.priority_rank !== null && a.available_qty > 0) ? a.priority_rank : 999999;
+      const pb = (b.priority_rank !== null && b.available_qty > 0) ? b.priority_rank : 999999;
       if (pa !== pb) return pa - pb;
       const sa = siteTotalMap.get(a.site) || 0;
       const sb = siteTotalMap.get(b.site) || 0;
@@ -32345,7 +32574,7 @@ function doPost(e) {
       if (aux.formOverrides && typeof aux.formOverrides === "object") mem.formOverrides = aux.formOverrides;
       if (Array.isArray(aux.daftar)) mem.daftar = aux.daftar;
       if (aux.kwitansi && typeof aux.kwitansi === "object") mem.kwitansi = aux.kwitansi;
-      if (Array.isArray(aux.reportStockPriority)) mem.reportStockPriority = normalizePriorityPdsLocal(aux.reportStockPriority);
+      if (!_isOnlineViewer() && Array.isArray(aux.reportStockPriority)) mem.reportStockPriority = normalizePriorityPdsLocal(aux.reportStockPriority);
       if (aux.reportStockIndex && typeof aux.reportStockIndex === "object" && aux.reportStockIndex.byPart) {
         aux.reportStockIndex.byCompact = buildReportStockCompactMapLocal(aux.reportStockIndex.byPart);
         mem.reportStockIndex = aux.reportStockIndex;
@@ -32787,6 +33016,8 @@ function _getScrollTopFloatTargets() {
   const sels = [
     ".main-area",
     ".content",
+    ".dash-overlay",
+    "#waMainBody",
     ".co-scroll",
     ".rp-scroll",
     ".bk-table-scroll",
@@ -33507,31 +33738,31 @@ try {
 let _onlineDashExitDeadline = 0;
 let _allowOnlinePortalExit = false;
 
+let _appGuardBaseDepth = (typeof window !== "undefined" && window.ONLINE_VIEWER_MODE) ? 1 : 0;
+let _onlineExitGuardActivated = false;
+let _onlinePointerArmDone = false;
+let _pendingHistorySyncTarget = null;
+let _pendingHistorySyncTimer = null;
+let _historyBackMicrotaskQueued = false;
+let _inPopstateDispatch = false;
+
 function _exitOnlineToPortal(fromPopstate = false) {
   _allowOnlinePortalExit = true;
+  _historyBackMicrotaskQueued = false;
   const fallbackUrl = _onlineEntryReferrer
     || (window.location.hostname.endsWith("github.io") ? _ONLINE_PORTAL_URL : "");
+  const curDepth = (history.state && typeof history.state.depth === "number") ? Number(history.state.depth) : 0;
+  const stepsToPortal = Math.max(1, curDepth + 1);
   try {
-    if (fromPopstate) {
-      if (window.history.length > 2) {
-        window.history.back();
-        if (fallbackUrl) {
-          setTimeout(() => {
-            try { window.location.replace(fallbackUrl); } catch {}
-          }, 260);
-        }
-        return;
+    if (window.location.protocol !== "file:" && window.history.length > stepsToPortal) {
+      if (stepsToPortal === 1) window.history.back();
+      else window.history.go(-stepsToPortal);
+      if (fallbackUrl) {
+        setTimeout(() => {
+          try { window.location.replace(fallbackUrl); } catch {}
+        }, 260);
       }
-    } else if (window.location.protocol !== "file:") {
-      if (history.state && history.state.__appGuard && window.history.length > 2) {
-        window.history.go(-2);
-        if (fallbackUrl) {
-          setTimeout(() => {
-            try { window.location.replace(fallbackUrl); } catch {}
-          }, 260);
-        }
-        return;
-      }
+      return;
     }
   } catch {}
   if (fallbackUrl) {
@@ -33541,13 +33772,17 @@ function _exitOnlineToPortal(fromPopstate = false) {
   }
 }
 
-function _getTopOpenBackModal() {
-  if (typeof document === "undefined") return null;
-  const opens = Array.from(document.querySelectorAll(".modal-backdrop.open")).filter((el) => {
+function _getOpenBackModalsList() {
+  if (typeof document === "undefined") return [];
+  return Array.from(document.querySelectorAll(".modal-backdrop.open")).filter((el) => {
     if (!el || el.id === "modalProgress") return false;
     if (el.id === "modalSiteCode" && typeof state !== "undefined" && state._firstSiteSetupRequired) return false;
     return true;
   });
+}
+
+function _getTopOpenBackModal() {
+  const opens = _getOpenBackModalsList();
   if (!opens.length) return null;
   opens.sort((a, b) => {
     const za = parseInt(window.getComputedStyle(a).zIndex, 10) || 1000;
@@ -33571,35 +33806,136 @@ function _hasAppBackTarget() {
   return false;
 }
 
-function _syncAppHistoryGuard() {
+function _getDesiredHistoryDepth(viewOverride = null) {
+  const activeV = (viewOverride && viewOverride.view) ? viewOverride.view : state.activeView;
+  const baseGuard = (window.ONLINE_VIEWER_MODE && !_allowOnlinePortalExit) ? _appGuardBaseDepth : 0;
+  let viewLayers = 0;
+  if (activeV && activeV !== "DASHBOARD") {
+    const hist = Array.isArray(state.navHistory) ? state.navHistory : [];
+    const nonDashHist = hist.filter((h) => h && h.view && h.view !== "DASHBOARD");
+    viewLayers = 1 + nonDashHist.length;
+  }
+  const sidebarLayers = _isMobileSidebarOpen() ? 1 : 0;
+  const modalLayers = _getOpenBackModalsList().length;
+  return baseGuard + viewLayers + sidebarLayers + modalLayers;
+}
+
+function _armOnlineExitGuardOnGesture(ev) {
+  if (!window.ONLINE_VIEWER_MODE || _allowOnlinePortalExit || _onlineExitGuardActivated) return;
+  const hasRealActivation = (typeof navigator === "undefined" || !navigator.userActivation)
+    ? true
+    : !!navigator.userActivation.isActive;
+  const evType = ev && ev.type ? String(ev.type) : "";
+  const isActivatingEvent = evType === "click" || evType === "pointerup" || evType === "touchend" || evType === "keydown" || evType === "mousedown";
+  // On mobile Chrome, pointerdown/touchstart do NOT grant Chrome user activation; only push on pointerdown
+  // for synthetic/non-trusted events or when userActivation is actually active so EXIT_GUARD isn't marked skippable.
+  if (!isActivatingEvent) {
+    if ((ev && ev.isTrusted !== false) && !hasRealActivation) return;
+    if (_onlinePointerArmDone) return;
+    _onlinePointerArmDone = true;
+  } else if (!hasRealActivation && ev && ev.isTrusted !== false) {
+    return;
+  }
+  _onlineExitGuardActivated = true;
+  try {
+    if (window.location.protocol === "file:") return;
+    const curDepth = (history.state && typeof history.state.depth === "number") ? Number(history.state.depth) : 0;
+    if (curDepth <= 1 && (!history.state || !history.state.activated)) {
+      _appGuardBaseDepth = curDepth + 1;
+      history.pushState({
+        __appGuard: true,
+        depth: _appGuardBaseDepth,
+        kind: "EXIT_GUARD",
+        activated: !!hasRealActivation || (ev && ev.isTrusted === false),
+        view: state.activeView || "DASHBOARD",
+        table: state.activeTable || "DASHBOARD",
+      }, "", "#dashboard");
+    }
+  } catch {}
+}
+
+if (typeof document !== "undefined" && typeof document.addEventListener === "function") {
+  ["pointerdown", "pointerup", "click", "touchend", "keydown"].forEach((evt) => {
+    document.addEventListener(evt, _armOnlineExitGuardOnGesture, { capture: true, passive: true });
+  });
+}
+
+function _flushBackwardHistorySync() {
+  if (!_historyBackMicrotaskQueued || _allowOnlinePortalExit || _inPopstateDispatch) return;
+  _historyBackMicrotaskQueued = false;
   try {
     if (typeof window === "undefined" || window.location.protocol === "file:") return;
-    const needGuard = _hasAppBackTarget() || (!!window.ONLINE_VIEWER_MODE && !_allowOnlinePortalExit);
-    const curHash = state.activeView === "DASHBOARD"
+    if (_pendingHistorySyncTarget !== null) {
+      _historyBackMicrotaskQueued = true;
+      setTimeout(_flushBackwardHistorySync, 50);
+      return;
+    }
+    const desiredDepth = _getDesiredHistoryDepth(null);
+    const curDepth = (history.state && typeof history.state.depth === "number")
+      ? Number(history.state.depth)
+      : ((history.state && history.state.__appGuard) ? 1 : 0);
+    if (curDepth > desiredDepth) {
+      const diff = Math.min(curDepth, curDepth - desiredDepth);
+      if (diff <= 0) return;
+      _pendingHistorySyncTarget = curDepth - diff;
+      _skipNextModalPopstate++;
+      clearTimeout(_pendingHistorySyncTimer);
+      _pendingHistorySyncTimer = setTimeout(() => {
+        _pendingHistorySyncTarget = null;
+        if (_skipNextModalPopstate > 0) _skipNextModalPopstate--;
+      }, 450);
+      if (diff === 1) window.history.back();
+      else window.history.go(-diff);
+    }
+  } catch {}
+}
+
+function _syncAppHistoryGuard(viewOverride = null) {
+  try {
+    if (typeof window === "undefined" || window.location.protocol === "file:" || _allowOnlinePortalExit) return;
+    const targetView = (viewOverride && viewOverride.view) ? viewOverride.view : (state.activeView || "DASHBOARD");
+    const targetTable = (viewOverride && viewOverride.table) ? viewOverride.table : (state.activeTable || targetView);
+    const desiredDepth = _getDesiredHistoryDepth(viewOverride);
+    const curDepth = (_pendingHistorySyncTarget !== null)
+      ? _pendingHistorySyncTarget
+      : ((history.state && typeof history.state.depth === "number")
+          ? Number(history.state.depth)
+          : ((history.state && history.state.__appGuard) ? 1 : 0));
+    const curHash = targetView === "DASHBOARD"
       ? "#dashboard"
-      : `#${encodeURIComponent((state.activeView || "DASHBOARD") + ":" + (state.activeTable || "DASHBOARD"))}`;
-    if (needGuard) {
-      const payload = { __appGuard: true, view: state.activeView, table: state.activeTable };
-      if (!(history.state && history.state.__appGuard)) {
-        history.pushState(payload, "", curHash);
-      } else {
-        history.replaceState(payload, "", curHash);
+      : `#${encodeURIComponent(targetView + ":" + targetTable)}`;
+    const makePayload = (d) => ({
+      __appGuard: d > 0,
+      __appRoot: d === 0,
+      depth: d,
+      kind: d === 0 ? "ROOT" : (d <= _appGuardBaseDepth ? "EXIT_GUARD" : "STEP"),
+      activated: !!(history.state && history.state.activated) || _onlineExitGuardActivated,
+      view: targetView,
+      table: targetTable,
+    });
+
+    if (curDepth < desiredDepth) {
+      _historyBackMicrotaskQueued = false;
+      for (let d = curDepth + 1; d <= desiredDepth; d++) {
+        history.pushState(makePayload(d), "", d <= _appGuardBaseDepth ? "#dashboard" : curHash);
+      }
+    } else if (curDepth > desiredDepth) {
+      if (!_historyBackMicrotaskQueued) {
+        _historyBackMicrotaskQueued = true;
+        if (typeof queueMicrotask === "function") queueMicrotask(_flushBackwardHistorySync);
+        else setTimeout(_flushBackwardHistorySync, 0);
       }
     } else {
-      const rootPayload = { __appRoot: true, view: "DASHBOARD", table: "DASHBOARD" };
-      if (history.state && history.state.__appGuard) {
-        _skipNextModalPopstate++;
-        setTimeout(() => { if (_skipNextModalPopstate > 0) _skipNextModalPopstate--; }, 300);
-        window.history.back();
-      } else if (!history.state || !history.state.__appRoot) {
-        history.replaceState(rootPayload, "", "#dashboard");
+      _historyBackMicrotaskQueued = false;
+      if (_pendingHistorySyncTarget === null) {
+        history.replaceState(makePayload(desiredDepth), "", desiredDepth <= _appGuardBaseDepth ? "#dashboard" : curHash);
       }
     }
   } catch {}
 }
 
 function _syncBrowserHistoryState(viewState, replace = false) {
-  _syncAppHistoryGuard();
+  _syncAppHistoryGuard(viewState || null);
 }
 
 function _pushHistory(viewState, pushHist) {
@@ -33607,7 +33943,7 @@ function _pushHistory(viewState, pushHist) {
   _onlineDashExitDeadline = 0;
   if (viewState && viewState.view === "DASHBOARD") {
     state.navHistory = [];
-    _syncAppHistoryGuard();
+    _syncAppHistoryGuard(viewState);
     return;
   }
   const cur = { view: state.activeView, table: state.activeTable };
@@ -33620,7 +33956,7 @@ function _pushHistory(viewState, pushHist) {
       state.navHistory.push(cur);
     }
   }
-  _syncAppHistoryGuard();
+  _syncAppHistoryGuard(viewState);
 }
 
 function _formSiteText(txt) {
@@ -33947,6 +34283,7 @@ function _ensurePsrOffForStandaloneMenu() {}
 
 function switchToDashboard(pushHist = true) {
   if (pushHist) _pushHistory({ view: "DASHBOARD", table: "DASHBOARD" }, true);
+  else state.navHistory = [];
   state.activeView = "DASHBOARD";
   state.activeTable = "DASHBOARD";
   document.body.dataset.view = "DASHBOARD";
@@ -33960,6 +34297,9 @@ function switchToDashboard(pushHist = true) {
   applyDataScopeUi();
   _scheduleMenuScrollLeftReset(dv);
   renderSidebar();
+  if (!pushHist && !_inPopstateDispatch && typeof _syncAppHistoryGuard === "function") {
+    _syncAppHistoryGuard({ view: "DASHBOARD", table: "DASHBOARD" });
+  }
 }
 
 let _viewLoaderDepth = 0;
@@ -34423,20 +34763,38 @@ function goBack(fromPopstate = false) {
   }
 }
 
-window.addEventListener("popstate", () => {
+window.addEventListener("popstate", (ev) => {
+  const stDepth = (ev && ev.state && typeof ev.state.depth === "number") ? Number(ev.state.depth) : null;
+  if (_pendingHistorySyncTarget !== null) {
+    if (stDepth === null || stDepth <= _pendingHistorySyncTarget) {
+      _pendingHistorySyncTarget = null;
+      clearTimeout(_pendingHistorySyncTimer);
+      if (_skipNextModalPopstate > 0) _skipNextModalPopstate--;
+      if (stDepth !== null && stDepth < _getDesiredHistoryDepth(null) && !_allowOnlinePortalExit) {
+        _syncAppHistoryGuard();
+      }
+      return;
+    }
+    return;
+  }
   if (_skipNextModalPopstate > 0) {
     _skipNextModalPopstate--;
     return;
   }
   if (_allowOnlinePortalExit) return;
-  if (_hasAppBackTarget()) {
-    _onlineDashExitDeadline = 0;
-    goBack(true);
-    _syncAppHistoryGuard();
-    return;
-  }
-  if (window.ONLINE_VIEWER_MODE) {
-    goBack(true);
+  _inPopstateDispatch = true;
+  try {
+    if (_hasAppBackTarget()) {
+      _onlineDashExitDeadline = 0;
+      goBack(true);
+      _syncAppHistoryGuard();
+      return;
+    }
+    if (window.ONLINE_VIEWER_MODE) {
+      goBack(true);
+    }
+  } finally {
+    _inPopstateDispatch = false;
   }
 });
 
@@ -34451,7 +34809,7 @@ document.addEventListener("keydown", (ev) => {
 
 try {
   if (window.location.protocol !== "file:") {
-    history.replaceState({ __appRoot: true, view: "DASHBOARD", table: "DASHBOARD" }, "", "#dashboard");
+    history.replaceState({ __appRoot: true, depth: 0, kind: "ROOT", view: "DASHBOARD", table: "DASHBOARD" }, "", "#dashboard");
     if (window.ONLINE_VIEWER_MODE) _syncAppHistoryGuard();
   }
 } catch {}
@@ -54802,10 +55160,12 @@ function openRusakBerulangDetail(rowIdx) {
 const _PART_SEARCH_GLASS_SVG = `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`;
 
 const _RS_PRIO_LS_KEY = "tsm_report_stock_priority";
+function _getPriorityPdsStorageKey() {
+  return window.ONLINE_VIEWER_MODE ? "tsm_report_stock_priority_online" : _RS_PRIO_LS_KEY;
+}
 function _readLocalPriorityPds() {
-  if (window.ONLINE_VIEWER_MODE) return null;
   try {
-    const raw = localStorage.getItem(_RS_PRIO_LS_KEY);
+    const raw = localStorage.getItem(_getPriorityPdsStorageKey());
     if (!raw) return null;
     const arr = JSON.parse(raw);
     return Array.isArray(arr) ? arr.map((s) => String(s || "").trim().toUpperCase()).filter(Boolean) : null;
@@ -54814,10 +55174,9 @@ function _readLocalPriorityPds() {
   }
 }
 function _writeLocalPriorityPds(list) {
-  if (window.ONLINE_VIEWER_MODE) return;
   try {
     const clean = Array.isArray(list) ? list.map((s) => String(s || "").trim().toUpperCase()).filter(Boolean) : [];
-    localStorage.setItem(_RS_PRIO_LS_KEY, JSON.stringify(clean));
+    localStorage.setItem(_getPriorityPdsStorageKey(), JSON.stringify(clean));
   } catch {}
 }
 
@@ -55270,7 +55629,13 @@ async function openReportStockLookup(partQuery, forceSync = false) {
   if (res && res.ok) {
     const serverPrio = Array.isArray(res.priority_pds) ? res.priority_pds : [];
     const localPrio = _readLocalPriorityPds();
-    if (!_didSyncLocalPrioToServer && !serverPrio.length && Array.isArray(localPrio) && localPrio.length) {
+    if (window.ONLINE_VIEWER_MODE) {
+      if (Array.isArray(localPrio) && JSON.stringify(localPrio) !== JSON.stringify(serverPrio)) {
+        await apiPost("/api/report_stock/priority", { priority_pds: localPrio });
+        res = await apiGet(`/api/report_stock/lookup?part=${encodeURIComponent(q)}`);
+      }
+      _didSyncLocalPrioToServer = true;
+    } else if (!_didSyncLocalPrioToServer && !serverPrio.length && Array.isArray(localPrio) && localPrio.length) {
       _didSyncLocalPrioToServer = true;
       await apiPost("/api/report_stock/priority", { priority_pds: localPrio });
       res = await apiGet(`/api/report_stock/lookup?part=${encodeURIComponent(q)}`);
@@ -55329,7 +55694,10 @@ function renderPriorityPdsDraftLists() {
   if (badgeEl) badgeEl.textContent = String(_reportStockPrioDraft.length);
   if (listEl) {
     if (!_reportStockPrioDraft.length) {
-      listEl.innerHTML = `<div style="padding:10px;text-align:center;font-size:12px;color:var(--muted);">Belum ada PDS prioritas. Klik kode PDS di bawah atau ketik manual untuk menambahkan.</div>`;
+      const emptyMsg = window.ONLINE_VIEWER_MODE
+        ? "Belum ada PDS prioritas. Klik kode PDS di bawah untuk menambahkan."
+        : "Belum ada PDS prioritas. Klik kode PDS di bawah atau ketik manual untuk menambahkan.";
+      listEl.innerHTML = `<div style="padding:10px;text-align:center;font-size:12px;color:var(--muted);">${emptyMsg}</div>`;
     } else {
       listEl.innerHTML = _reportStockPrioDraft.map((code, i) => `
         <div class="rs-prio-item">
@@ -55356,7 +55724,10 @@ function renderPriorityPdsPickerGrid() {
   const siteSet = new Set([...(_reportStockState.allSites || []), ..._reportStockPrioDraft]);
   const all = Array.from(siteSet).sort().filter((s) => !q || s.includes(q));
   if (!all.length) {
-    grid.innerHTML = `<span style="font-size:11.5px;color:var(--muted);">Daftar PDS muncul setelah ReportStock dimuat, atau ketik kode PDS di kotak Tambah di atas.</span>`;
+    const gridEmpty = window.ONLINE_VIEWER_MODE
+      ? "Daftar PDS muncul setelah ReportStock dimuat."
+      : "Daftar PDS muncul setelah ReportStock dimuat, atau ketik kode PDS di kotak Tambah di atas.";
+    grid.innerHTML = `<span style="font-size:11.5px;color:var(--muted);">${gridEmpty}</span>`;
     return;
   }
   grid.innerHTML = all.map((code) => {
