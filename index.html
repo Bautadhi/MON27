@@ -7141,6 +7141,132 @@ body[data-online-viewer="1"] #modalRowDetail .row-detail-card .v {
   word-break: break-word !important;
   overflow-wrap: anywhere !important;
 }
+body[data-online-viewer="1"] #modalRowDetail .row-detail-card .scl-copy-wrap {
+  display: flex !important;
+  align-items: flex-start !important;
+  justify-content: space-between !important;
+  gap: 5px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+}
+body[data-online-viewer="1"] #modalRowDetail .row-detail-card .scl-copy-wrap > span:first-child {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+  line-height: 1.3 !important;
+}
+body[data-online-viewer="1"] #modalRowDetail .row-detail-card .part-wip-lookup-wrap {
+  flex-wrap: wrap !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: break-word !important;
+}
+body[data-online-viewer="1"] #modalReportStock .modal-header {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 5px 6px !important;
+  padding: 7px 9px !important;
+}
+body[data-online-viewer="1"] #modalReportStock .modal-header .rs-hdr-main,
+body[data-online-viewer="1"] #modalReportStock .modal-header .rs-hdr-actions {
+  display: contents !important;
+}
+body[data-online-viewer="1"] #modalReportStock .modal-header button,
+body[data-online-viewer="1"] #modalReportStock .modal-header #reportStockModalTitle {
+  order: 1;
+}
+body[data-online-viewer="1"] #modalReportStock .modal-header #reportStockModalTitle,
+body[data-online-viewer="1"] #modalPipoLookup .modal-header #pipoModalTitle {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  font-size: 12.5px !important;
+}
+body[data-online-viewer="1"] #modalReportStock .modal-header .btn,
+body[data-online-viewer="1"] #modalReportStock .modal-header .icon-btn,
+body[data-online-viewer="1"] #modalPipoLookup .modal-header .btn,
+body[data-online-viewer="1"] #modalPipoLookup .modal-header .icon-btn {
+  height: 26px !important;
+  min-height: 26px !important;
+  font-size: 11px !important;
+  padding: 0 8px !important;
+  flex-shrink: 0 !important;
+}
+body[data-online-viewer="1"] #modalReportStock .modal-header #reportStockUpdateBadge {
+  order: 2;
+  flex: 1 0 100%;
+  width: 100%;
+  justify-content: flex-start;
+  white-space: normal;
+  font-size: 10.5px;
+  padding: 2px 7px;
+  line-height: 1.25;
+}
+body[data-online-viewer="1"] #modalReportStock .rs-modal-body,
+body[data-online-viewer="1"] #modalPipoLookup .rs-modal-body {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  padding: 8px !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+body[data-online-viewer="1"] #modalReportStock .rs-modal-body > :not(.rs-tbl-wrap),
+body[data-online-viewer="1"] #modalPipoLookup .rs-modal-body > :not(.rs-tbl-wrap) {
+  flex-shrink: 0 !important;
+}
+body[data-online-viewer="1"] #modalReportStock .rs-tbl-wrap,
+body[data-online-viewer="1"] #modalPipoLookup .rs-tbl-wrap {
+  flex: 1 1 0 !important;
+  min-height: 160px !important;
+  max-height: none !important;
+  overflow: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+body[data-online-viewer="1"] #btnOnlineRefreshAll {
+  height: 29px !important;
+  min-height: 29px !important;
+  min-width: 92px;
+  padding: 0 10px !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.3px;
+  border-width: 1.5px !important;
+  border-radius: 7px !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+}
+@media (max-width: 980px) {
+  body[data-online-viewer="1"] .topbar-right {
+    order: 2;
+    width: 100% !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    gap: 5px !important;
+  }
+  body[data-online-viewer="1"] .topbar-right .topbar-scope-wrap {
+    display: contents !important;
+  }
+  body[data-online-viewer="1"] .topbar-right #btnDataScopeMode,
+  body[data-online-viewer="1"] .topbar-right #btnOnlineRefreshAll {
+    flex: 1 1 0px !important;
+    width: 0px !important;
+    min-width: 0px !important;
+    max-width: none !important;
+    height: 29px !important;
+    min-height: 29px !important;
+    padding: 0 6px !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+  }
+}
 body[data-online-viewer="1"] #modalRowDetail .modal-header .btn,
 body[data-online-viewer="1"] #modalRowDetail .modal-header .icon-btn {
   height: 26px !important;
@@ -9556,11 +9682,11 @@ body[data-online-viewer="1"] #gotwView > .table-bar .gotw-badges-subrow {
 <div id="modalReportStock" class="modal-backdrop" onclick="if(event.target===this) closeModalWithBack('modalReportStock')">
   <div class="modal modal-lg rs-stock-modal">
     <div class="modal-header" style="gap:10px;">
-      <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+      <div class="rs-hdr-main" style="display:flex;align-items:center;gap:10px;min-width:0;">
         <button class="btn btn-soft btn-sm" onclick="closeModalWithBack('modalReportStock')">← Kembali</button>
         <span id="reportStockModalTitle" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Stok PDS</span>
       </div>
-      <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+      <div class="rs-hdr-actions" style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
         <span id="reportStockUpdateBadge" class="rs-update-pill" style="display:none;" title="Tanggal update file ReportStock"></span>
         <button type="button" id="btnReportStockPriority" class="btn btn-sm rs-star-btn" onclick="openReportStockPriorityModal()" title="Atur urutan PDS Prioritas">★ Prioritas</button>
         <button class="icon-btn" style="color:var(--text)" onclick="closeModalWithBack('modalReportStock')">✕</button>
@@ -12499,6 +12625,7 @@ window.__EMBEDDED_BON_SALDO_KAS_HTML__ = "PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9Im
     if (!mem.umNasBySite || typeof mem.umNasBySite !== "object") mem.umNasBySite = {};
     try { localStorage.setItem(UM_NAS_LS_KEY, JSON.stringify(mem.umNasBySite)); } catch {}
     await idbSet("kv", "umNasBySite", mem.umNasBySite).catch(() => {});
+    mem._auxLocalEditAtMs = Date.now();
     if (_u(mem.siteCode || "TSM") === "TSM") _scheduleTsmOnlineSnapshotPush(["AUX_DATA"], 1200);
   }
 
@@ -13021,6 +13148,120 @@ function doGet(e) {
   }
   return _out({ ok: true, liburnas: _readRows("LIBURNAS"), wip_comp: _readRows("WIP_COMP_UPDTE"), wip_comp_cabang: _readRows("WIP_COMP_CABANG"), absensi: _readRows("M ABSEN"), no_surat: _readRows("NO_SURAT"), wa_config: _readRows("WA_CONFIG"), wa_rules: _readRows("WA_KETENTUAN_USIA"), wa_logs: _readRows("WA_LOG").slice(-200), rekap_pdf: _readRows("REKAP PDF SURAT").slice(-200), edit_asa1: _readRows("EDIT_ASA1").slice(-200), fin_tsn_nr: _readRows("FIN_TSN_NR").slice(-300), bon_kas: _readRows("BON KAS").slice(-300), so_part: _readRows("SO PART").slice(-300) });
 }
+function _tsmCoordGet(scopeKey) {
+  try {
+    var raw = PropertiesService.getScriptProperties().getProperty("TSM_COORD_" + String(scopeKey || ""));
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) {
+    return null;
+  }
+}
+function _tsmCoordSet(scopeKey, obj) {
+  try {
+    PropertiesService.getScriptProperties().setProperty("TSM_COORD_" + String(scopeKey || ""), JSON.stringify(obj));
+  } catch (e) {}
+}
+function _tsmCoordEvaluate(scopeKey, opts) {
+  opts = opts || {};
+  var inTs = Number(opts.data_ts || 0);
+  if (!isFinite(inTs) || inTs < 0) inTs = 0;
+  var inSig = String(opts.content_sig || "").trim();
+  var inDev = String(opts.device_id || "").trim() || "UNKNOWN";
+  var inSid = String(opts.sync_id || "").trim();
+  var mode = String(opts.mode || "claim").toLowerCase();
+  var forceClaim = (opts.force_claim === true);
+  var leaseMs = 90000;
+  var nowMs = Date.now();
+  var cur = _tsmCoordGet(scopeKey);
+  if (!forceClaim && cur) {
+    var curTs = Number(cur.ts || 0);
+    var curDev = String(cur.dev || "");
+    var curSid = String(cur.sid || "");
+    var curSt = String(cur.st || "");
+    var curSig = String(cur.sig || "");
+    var curAt = Number(cur.at || 0);
+    if (inTs > 0 && curTs > 0 && inTs < curTs) {
+      return { ok: true, allowed: false, skipped: true, reason: "stale_older", winner_ts: curTs, winner_device: curDev, winner_state: curSt };
+    }
+    if (inSid && curSid && inSid === curSid) {
+      if (mode !== "check") {
+        cur.at = nowMs;
+        if (inSig) cur.sig = inSig;
+        if (mode === "finish") { cur.st = "DONE"; cur.done = nowMs; }
+        _tsmCoordSet(scopeKey, cur);
+      }
+      return { ok: true, allowed: true, skipped: false, reason: "same_session", winner_ts: curTs, winner_device: curDev };
+    }
+    if (inTs === curTs) {
+      if (curSt === "CLAIMED" && curDev && curDev !== inDev && (nowMs - curAt) < leaseMs) {
+        return { ok: true, allowed: false, skipped: true, reason: "in_flight_other_pc", winner_ts: curTs, winner_device: curDev, winner_state: curSt };
+      }
+      if (curSt === "DONE") {
+        if (inTs > 0 && curDev && curDev !== inDev) {
+          return { ok: true, allowed: false, skipped: true, reason: "duplicate_same_ts", winner_ts: curTs, winner_device: curDev, winner_state: curSt };
+        }
+        if (inSig && curSig && inSig === curSig) {
+          return { ok: true, allowed: false, skipped: true, reason: (curDev === inDev ? "duplicate_same_device" : "duplicate_same_sig"), winner_ts: curTs, winner_device: curDev, winner_state: curSt };
+        }
+      }
+    }
+  }
+  if (mode === "check") {
+    return { ok: true, allowed: true, skipped: false, winner_ts: inTs, winner_device: inDev };
+  }
+  var nextObj = {
+    ts: inTs,
+    sig: inSig,
+    dev: inDev,
+    sid: inSid,
+    st: (mode === "finish" ? "DONE" : "CLAIMED"),
+    at: nowMs,
+    done: (mode === "finish" ? nowMs : 0)
+  };
+  _tsmCoordSet(scopeKey, nextObj);
+  return { ok: true, allowed: true, skipped: false, claimed: true, winner_ts: inTs, winner_device: inDev };
+}
+function _handleClaimTsmSync(body) {
+  body = body || {};
+  var siteReq = String(body.site || "TSM").trim().toUpperCase() || "TSM";
+  if (siteReq !== "TSM") return { ok: false, error: "Koordinasi sync khusus site TSM" };
+  var lockC = LockService.getScriptLock();
+  lockC.waitLock(20000);
+  try {
+    var baseDev = String(body.device_id || "").trim() || "UNKNOWN";
+    var forceC = (body.force_claim === true);
+    var defMode = String(body.mode || "claim").toLowerCase();
+    if (Array.isArray(body.sections)) {
+      var resMap = {};
+      for (var i = 0; i < body.sections.length; i++) {
+        var it = body.sections[i] || {};
+        var secU = String(it.section || "").trim().toUpperCase();
+        var scopeK = String(it.scope || (secU ? ("SNAP_" + siteReq + "_" + secU) : "")).trim().toUpperCase();
+        if (!scopeK) continue;
+        resMap[secU || scopeK] = _tsmCoordEvaluate(scopeK, {
+          data_ts: it.data_ts,
+          content_sig: it.content_sig,
+          device_id: it.device_id || baseDev,
+          sync_id: it.sync_id || body.sync_id || "",
+          mode: it.mode || defMode,
+          force_claim: forceC || (it.force_claim === true)
+        });
+      }
+      return { ok: true, site: siteReq, results: resMap };
+    }
+    var singleScope = String(body.scope || "").trim().toUpperCase();
+    if (!singleScope && body.section) singleScope = "SNAP_" + siteReq + "_" + String(body.section || "").trim().toUpperCase();
+    if (!singleScope) return { ok: false, error: "scope wajib diisi" };
+    return _tsmCoordEvaluate(singleScope, {
+      data_ts: body.data_ts,
+      content_sig: body.content_sig,
+      device_id: baseDev,
+      sync_id: body.sync_id || "",
+      mode: defMode,
+      force_claim: forceC
+    });
+  } finally { lockC.releaseLock(); }
+}
 function _handleTsmOnlineSnapshotAction(act, body) {
   body = body || {};
   var hdrs = ["SITE", "SECTION", "CHUNK_IDX", "TOTAL_CHUNKS", "SYNC_ID", "UPDATED_AT", "PAYLOAD_JSON"];
@@ -13096,7 +13337,28 @@ function _handleTsmOnlineSnapshotAction(act, body) {
   var lockS = LockService.getScriptLock();
   lockS.waitLock(20000);
   try {
+    var forceClaim = (body.force_claim === true);
+    var inDev = String(body.device_id || "").trim() || "UNKNOWN";
+    var inTs = Number(body.data_ts || 0);
+    if (!isFinite(inTs) || inTs < 0) inTs = 0;
+    var inSig = String(body.content_sig || "").trim();
     if (act === "clear_tsm_online_snapshot_all") {
+      if (!forceClaim) {
+        var allSecs = ["MASTER_RECORDS", "PSR_RECORDS", "ASA_ACTIVE", "CASH_OPNAME", "TAGIHAN", "GOTW", "AUX_DATA"];
+        var nowMsClr = Date.now();
+        for (var isc = 0; isc < allSecs.length; isc++) {
+          var curMeta = _tsmCoordGet("SNAP_" + siteReq + "_" + allSecs[isc]);
+          if (!curMeta) continue;
+          var mTs = Number(curMeta.ts || 0);
+          var mDev = String(curMeta.dev || "");
+          if (inTs > 0 && mTs > inTs) {
+            return { ok: true, site: siteReq, skipped: true, allowed: false, reason: "stale_older", winner_section: allSecs[isc], winner_ts: mTs, winner_device: mDev };
+          }
+          if (curMeta.st === "CLAIMED" && mDev && mDev !== inDev && (nowMsClr - Number(curMeta.at || 0)) < 90000) {
+            return { ok: true, site: siteReq, skipped: true, allowed: false, reason: "in_flight_other_pc", winner_section: allSecs[isc], winner_ts: mTs, winner_device: mDev };
+          }
+        }
+      }
       var vClearAll = sh.getDataRange().getValues();
       var keptOther = [];
       for (var rca = 1; rca < vClearAll.length; rca++) {
@@ -13110,6 +13372,17 @@ function _handleTsmOnlineSnapshotAction(act, body) {
     var sec = String(body.section || "").trim().toUpperCase();
     if (!sec) return { ok: false, error: "section wajib diisi" };
     if (act === "clear_tsm_online_snapshot_section") {
+      var chkClr = _tsmCoordEvaluate("SNAP_" + siteReq + "_" + sec, {
+        data_ts: inTs,
+        content_sig: inSig,
+        device_id: inDev,
+        sync_id: String(body.sync_id || "").trim(),
+        mode: "claim",
+        force_claim: forceClaim
+      });
+      if (!chkClr.allowed) {
+        return { ok: true, site: siteReq, section: sec, skipped: true, allowed: false, reason: chkClr.reason, winner_ts: chkClr.winner_ts, winner_device: chkClr.winner_device };
+      }
       var vClear = sh.getDataRange().getValues();
       var keptClear = [];
       for (var rc = 1; rc < vClear.length; rc++) {
@@ -13128,6 +13401,18 @@ function _handleTsmOnlineSnapshotAction(act, body) {
     var updAt = String(body.updated_at || "").trim() || Utilities.formatDate(new Date(), _bonTz(), "dd/MM/yyyy HH:mm:ss");
     var payStr = String(body.payload_json || "");
     if (!sId || isNaN(cIdx) || isNaN(cTot) || cTot < 1) return { ok: false, error: "Parameter chunk snapshot tidak lengkap" };
+    var isFinalChunk = (cIdx >= cTot - 1 || body.finalize === true);
+    var chkChunk = _tsmCoordEvaluate("SNAP_" + siteReq + "_" + sec, {
+      data_ts: inTs,
+      content_sig: inSig,
+      device_id: inDev,
+      sync_id: sId,
+      mode: isFinalChunk ? "finish" : "chunk",
+      force_claim: forceClaim && cIdx === 0
+    });
+    if (!chkChunk.allowed) {
+      return { ok: true, site: siteReq, section: sec, skipped: true, allowed: false, reason: chkChunk.reason, winner_ts: chkChunk.winner_ts, winner_device: chkChunk.winner_device };
+    }
     var replaceAll = (body.replace_all === true && cIdx === 0);
     var replaceSec = (cIdx === 0 || body.replace_section === true);
     var vAll = sh.getDataRange().getValues();
@@ -14391,6 +14676,17 @@ function doPost(e) {
       var hdrsSwp = ["SITE", "PART", "DESKRIPSI", "SITE_PDS", "TIPE_LOKASI", "LOKASI", "NIK", "NAMA_TEKNISI", "UOM", "QTY", "QTY_ALLOC", "AVAILABLE_QTY", "UPDATED_AT", "SOURCE"];
       var shSwp = _ensureSheet("STOK_WIP_PART", hdrsSwp);
       var siteSwp = String(body.site || "TSM").trim().toUpperCase() || "TSM";
+      var chkSwp = _tsmCoordEvaluate("STOK_WIP_PART_" + siteSwp, {
+        data_ts: body.data_ts,
+        content_sig: body.content_sig,
+        device_id: body.device_id,
+        sync_id: body.sync_id || ("SWP_" + Date.now()),
+        mode: "finish",
+        force_claim: body.force_claim === true
+      });
+      if (!chkSwp.allowed) {
+        return _jsonOut({ ok: true, sheet: "STOK_WIP_PART", site: siteSwp, skipped: true, allowed: false, reason: chkSwp.reason, winner_ts: chkSwp.winner_ts, winner_device: chkSwp.winner_device });
+      }
       var incSwp = Array.isArray(body.rows) ? body.rows : [];
       var outSwp = [];
       for (var isw = 0; isw < incSwp.length; isw++) {
@@ -14424,6 +14720,9 @@ function doPost(e) {
       }
       return _jsonOut({ ok: true, sheet: "STOK_WIP_PART", site: siteSwp, rows: outSwp.length });
     } finally { lockSwp.releaseLock(); }
+  }
+  if (action === "claim_tsm_sync") {
+    return _jsonOut(_handleClaimTsmSync(body));
   }
   if (action === "get_tsm_online_snapshot" || action === "save_tsm_online_snapshot_chunk" || action === "clear_tsm_online_snapshot_section" || action === "clear_tsm_online_snapshot_all") {
     return _jsonOut(_handleTsmOnlineSnapshotAction(action, body));
@@ -27325,6 +27624,7 @@ function doPost(e) {
         if (checked) mem.checkboxes[sh][String(row)] = true;
         else delete mem.checkboxes[sh][String(row)];
         await idbSet("kv", "checkboxes", mem.checkboxes);
+        mem._auxLocalEditAtMs = Date.now();
         _scheduleTsmOnlineSnapshotPush(["AUX_DATA"], 1500);
         return { ok: true };
       }
@@ -27336,6 +27636,7 @@ function doPost(e) {
         for (const drc of nsMeta.dispRcs) mem.formOverrides[sh][drc] = val;
       }
       await idbSet("kv", "formOverrides", _stripNoSuratFromOverridesLocal(mem.formOverrides));
+      mem._auxLocalEditAtMs = Date.now();
       _scheduleTsmOnlineSnapshotPush(["AUX_DATA"], 1500);
       return { ok: true };
     }
@@ -27601,7 +27902,9 @@ function doPost(e) {
     if (p === "/api/cash_opname") {
       const rawData = (body && body.data && typeof body.data === "object") ? body.data : (body || {});
       const norm = _normalizeCashOpnameLocal(rawData);
-      norm.updated_at = fmtDateTimeSec(Date.now());
+      const nowCo = Date.now();
+      norm.updated_at = fmtDateTimeSec(nowCo);
+      norm.updated_at_ms = nowCo;
       mem.cashOpname = norm;
       if (!_isOnlineViewer()) {
         try { localStorage.setItem(CASH_OPNAME_LS_KEY, JSON.stringify(norm)); } catch {}
@@ -31243,7 +31546,27 @@ function doPost(e) {
     return [];
   }
 
-  async function sendMacroGasLocal(endpointKey = "ALL") {
+  function _getTsmSectionDataTsMs(secName) {
+    const sec = _u(secName);
+    const m = mem.lastFileMtimes || {};
+    const asr10Ts = Math.max(Number(m.pending || 0), Number(m.beres || 0), Number(m.manualUpdatedAtMs || 0));
+    const asa11Ts = Number(mem.asa11UpdateInfo?.epoch || 0);
+    const stockTs = Number(mem.reportStockIndex?.lastModified || 0);
+    const gotwTs = Math.max(Number(mem.gotwMeta?.lastModified || 0), Number(mem.rmsKudusMeta?.lastModified || 0));
+    const tagTs = Number(mem.tagihanMeta?.lastModified || 0);
+    const coTs = Number(mem.cashOpname?.updated_at_ms || 0);
+    const auxEditTs = Number(mem._auxLocalEditAtMs || 0);
+    if (sec === "MASTER_RECORDS" || sec === "PSR_RECORDS") return asr10Ts;
+    if (sec === "ASA_ACTIVE" || sec === "MACRO_SYNC") return Math.max(asr10Ts, asa11Ts);
+    if (sec === "STOK_WIP_PART") return Math.max(stockTs, asr10Ts, asa11Ts);
+    if (sec === "GOTW") return gotwTs;
+    if (sec === "TAGIHAN") return tagTs;
+    if (sec === "CASH_OPNAME") return coTs;
+    if (sec === "AUX_DATA") return Math.max(asr10Ts, asa11Ts, stockTs, auxEditTs);
+    return Math.max(asr10Ts, asa11Ts, stockTs, gotwTs, tagTs, coTs, auxEditTs);
+  }
+
+  async function sendMacroGasLocal(endpointKey = "ALL", opts = {}) {
     const ek = _u(endpointKey || "ALL") || "ALL";
     const targets = ek === "ALL" ? ["DATAA", "APK", "DATAAPK", "WIP_NR", "SCANIN"] : [ek];
     const curSite = _u(mem.siteCode || "TSM") || "TSM";
@@ -31253,6 +31576,38 @@ function doPost(e) {
     const results = {};
     let okCnt = 0;
     const sharedCtx = _prepareMacroSharedCtxLocal();
+    const builtPayloads = {};
+    const sigParts = [];
+    for (const name of targets) {
+      if (MACRO_GAS_URLS_LOCAL[name]) {
+        const pl = buildMacroExportPayloadLocal(name, sharedCtx);
+        builtPayloads[name] = pl;
+        sigParts.push(`${name}:${Array.isArray(pl) ? pl.length : 0}:${_fastStrSig(JSON.stringify(pl || []))}`);
+      }
+    }
+    if (opts && opts.auto && ek === "ALL" && !opts.force_claim) {
+      const gc = mem.gsheetConfig || {};
+      const coordUrl = _s(gc.gas_url || gc.wip_comp_gas_url || DEFAULT_REKAP_PDF_GAS_LOCAL).trim();
+      if (coordUrl) {
+        try {
+          const claimRes = await postGasBrowser(coordUrl, {
+            key: "VBA_ONLY_1234567",
+            action: "claim_tsm_sync",
+            scope: "MACRO_SYNC_TSM",
+            site: "TSM",
+            data_ts: _getTsmSectionDataTsMs("MACRO_SYNC"),
+            content_sig: _fastStrSig(sigParts.join("|")),
+            device_id: _getLocalWaDeviceId(),
+            sync_id: `M${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+            mode: "finish",
+          });
+          if (claimRes && claimRes.ok && claimRes.response && (claimRes.response.allowed === false || claimRes.response.skipped === true)) {
+            addLog("Sync-Macro", `Kirim Data Macro dilewati (${claimRes.response.reason || "sudah diproses PC lain"}: ${claimRes.response.winner_device || "-"})`);
+            return { ok: true, skipped: true, reason: claimRes.response.reason || "duplicate_pc", winner_device: claimRes.response.winner_device || "", sent_count: 0, total: targets.length };
+          }
+        } catch {}
+      }
+    }
     for (const name of targets) {
       await sleepMs(0);
       const url = MACRO_GAS_URLS_LOCAL[name];
@@ -31260,7 +31615,7 @@ function doPost(e) {
         results[name] = { ok: false, error: `Endpoint ${name} tidak dikenal` };
         continue;
       }
-      const payload = buildMacroExportPayloadLocal(name, sharedCtx);
+      const payload = builtPayloads[name] !== undefined ? builtPayloads[name] : buildMacroExportPayloadLocal(name, sharedCtx);
       if (Array.isArray(payload) && !payload.length) {
         results[name] = { ok: true, skipped: true, reason: "Data kosong" };
         continue;
@@ -31290,7 +31645,7 @@ function doPost(e) {
       if (!force && _macroLastSyncAtMs && (nowMs - _macroLastSyncAtMs) < 20000) return;
       _macroLastSyncAtMs = nowMs;
       setTimeout(() => {
-        sendMacroGasLocal("ALL").catch(() => {});
+        sendMacroGasLocal("ALL", { auto: true }).catch(() => {});
       }, 900);
     } catch {}
   }
@@ -31481,12 +31836,21 @@ function doPost(e) {
         action: "sync_stok_wip_part",
         sheet: "STOK_WIP_PART",
         site: "TSM",
+        data_ts: _getTsmSectionDataTsMs("STOK_WIP_PART"),
+        content_sig: sig,
+        device_id: _getLocalWaDeviceId(),
+        sync_id: `SWP${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        force_claim: !!force,
         updated_at: rows[0]?.updated_at || fmtDateTimeSec(Date.now()),
         source: rows[0]?.source || "ReportStock TSM (WIP COMP)",
         rows,
       });
       if (res && res.ok) {
         _lastStokWipPartSig = sig;
+        if (res.response && (res.response.skipped || res.response.allowed === false)) {
+          addLog("ReportStock", `Rekap Stok WIP Part dilewati (${res.response.reason || "sudah diproses PC lain"}: ${res.response.winner_device || "-"})`);
+          return { ok: true, skipped: true, reason: res.response.reason || "duplicate_pc", winner_device: res.response.winner_device || "", rows: rows.length, response: res };
+        }
         addLog("ReportStock", `Rekap Stok WIP Part TSM dikirim ke Google Sheet (${rows.length} baris stok ada)`);
       }
       return { ok: !!(res && res.ok), rows: rows.length, response: res };
@@ -31668,26 +32032,17 @@ function doPost(e) {
     return null;
   }
 
-  async function _pushSingleTsmSnapshotSection(secName, gasUrl, runEpoch, forceReplaceAll = false) {
-    const payloadObj = _buildTsmSnapshotSectionData(secName);
-    const jsonStr = JSON.stringify(payloadObj);
-    const sig = _fastStrSig(jsonStr);
-    if (!forceReplaceAll && _tsmSnapLastSentSig[secName] === sig) {
-      return { ok: true, skipped: true, reason: "unchanged" };
-    }
+  async function _pushSingleTsmSnapshotSection(prepared, gasUrl, runEpoch, forceClaim = false) {
+    const secName = prepared.secName;
+    const jsonStr = prepared.jsonStr;
+    const sig = prepared.sig;
+    const dataTs = prepared.dataTs;
+    const syncId = prepared.syncId;
     if (_isOnlineViewer() || _u(mem.siteCode || "TSM") !== "TSM" || runEpoch !== _tsmSnapEpoch) {
       return { ok: false, aborted: true };
     }
-    // Hapus data lama section ini lebih dulu agar tidak pernah menumpuk ke bawah
-    await postGasBrowser(gasUrl, {
-      key: "VBA_ONLY_1234567",
-      action: "clear_tsm_online_snapshot_section",
-      site: "TSM",
-      section: secName,
-    }).catch(() => {});
-    await sleepMs(120);
+    const devId = _getLocalWaDeviceId();
     const totalChunks = Math.max(1, Math.ceil(jsonStr.length / TSM_SNAP_CHUNK_SIZE));
-    const syncId = `S${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
     const updAt = fmtDateTimeSec(Date.now());
     for (let ci = 0; ci < totalChunks; ci++) {
       if (_isOnlineViewer() || _u(mem.siteCode || "TSM") !== "TSM" || runEpoch !== _tsmSnapEpoch) {
@@ -31695,6 +32050,7 @@ function doPost(e) {
       }
       const sliceStr = jsonStr.slice(ci * TSM_SNAP_CHUNK_SIZE, (ci + 1) * TSM_SNAP_CHUNK_SIZE);
       let chunkOk = false;
+      let skippedResp = null;
       let lastErr = "";
       for (let att = 1; att <= 3; att++) {
         const res = await postGasBrowser(gasUrl, {
@@ -31705,18 +32061,30 @@ function doPost(e) {
           chunk_idx: ci,
           total_chunks: totalChunks,
           sync_id: syncId,
+          device_id: devId,
+          data_ts: dataTs,
+          content_sig: sig,
+          force_claim: !!(forceClaim && ci === 0),
           updated_at: updAt,
           payload_json: sliceStr,
           replace_section: ci === 0,
-          replace_all: !!(forceReplaceAll && ci === 0),
+          replace_all: false,
           finalize: ci === totalChunks - 1,
         });
         if (res && res.ok) {
+          if (res.response && (res.response.allowed === false || res.response.skipped === true)) {
+            skippedResp = res.response;
+          }
           chunkOk = true;
           break;
         }
         lastErr = (res && res.error) || "Gagal kirim chunk snapshot";
         await sleepMs(900 * att);
+      }
+      if (skippedResp) {
+        _tsmSnapLastSentSig[secName] = sig;
+        addLog("OnlineSync", `Snapshot ${secName} dilewati (${skippedResp.reason || "sudah diproses PC lain"}: ${skippedResp.winner_device || "-"})`);
+        return { ok: true, skipped: true, reason: skippedResp.reason || "duplicate_pc", winner_device: skippedResp.winner_device || "" };
       }
       if (!chunkOk) {
         return { ok: false, error: lastErr || `Gagal kirim ${secName} chunk ${ci + 1}/${totalChunks}` };
@@ -31728,6 +32096,7 @@ function doPost(e) {
   }
 
   let _tsmSnapReplaceAllPending = false;
+  let _tsmSnapForceClaimPending = false;
   let _tsmSnapActivePromise = null;
 
   async function _drainTsmOnlineSnapshotPushQueue() {
@@ -31743,41 +32112,88 @@ function doPost(e) {
     if (!gasUrl) return;
     _tsmSnapBusy = true;
     const myEpoch = ++_tsmSnapEpoch;
-    let firstReplaceAll = _tsmSnapReplaceAllPending;
+    const firstReplaceAll = _tsmSnapReplaceAllPending;
+    const forceClaim = _tsmSnapForceClaimPending;
     _tsmSnapReplaceAllPending = false;
+    _tsmSnapForceClaimPending = false;
     let resolveActive = null;
     _tsmSnapActivePromise = new Promise((r) => { resolveActive = r; });
     try {
-      if (firstReplaceAll) {
-        await postGasBrowser(gasUrl, {
-          key: "VBA_ONLY_1234567",
-          action: "clear_tsm_online_snapshot_all",
-          site: "TSM",
-        }).catch(() => {});
-        await sleepMs(120);
-      }
-      let okSecs = 0, failSecs = 0, totalChunks = 0;
+      let okSecs = 0, skippedSecs = 0, failSecs = 0, totalChunks = 0;
       while (_tsmSnapDirty.size > 0) {
         if (_isOnlineViewer() || _u(mem.siteCode || "TSM") !== "TSM") break;
         const order = TSM_SNAP_ALL_SECTIONS.filter((s) => _tsmSnapDirty.has(s));
-        const nextSec = order[0] || Array.from(_tsmSnapDirty)[0];
-        _tsmSnapDirty.delete(nextSec);
-        const r = await _pushSingleTsmSnapshotSection(nextSec, gasUrl, myEpoch, firstReplaceAll);
-        firstReplaceAll = false;
-        if (r && r.aborted) break;
-        if (r && r.ok) {
-          if (!r.skipped) { okSecs++; totalChunks += Number(r.chunks || 0); }
-        } else {
-          failSecs++;
-          addLog("OnlineSync", `Gagal kirim snapshot ${nextSec}: ${(r && r.error) || "unknown"}`);
+        const extra = Array.from(_tsmSnapDirty).filter((s) => !order.includes(s));
+        const batchSecs = order.concat(extra);
+        batchSecs.forEach((s) => _tsmSnapDirty.delete(s));
+
+        const preparedList = [];
+        for (const secName of batchSecs) {
+          const payloadObj = _buildTsmSnapshotSectionData(secName);
+          const jsonStr = JSON.stringify(payloadObj);
+          const sig = _fastStrSig(jsonStr);
+          if (!firstReplaceAll && !forceClaim && _tsmSnapLastSentSig[secName] === sig) {
+            continue;
+          }
+          preparedList.push({
+            secName,
+            jsonStr,
+            sig,
+            dataTs: _getTsmSectionDataTsMs(secName),
+            syncId: `S${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          });
         }
-        if (_tsmSnapDirty.size > 0) await sleepMs(160);
+
+        const coordMap = {};
+        if (preparedList.length) {
+          try {
+            const cRes = await postGasBrowser(gasUrl, {
+              key: "VBA_ONLY_1234567",
+              action: "claim_tsm_sync",
+              site: "TSM",
+              device_id: _getLocalWaDeviceId(),
+              force_claim: !!forceClaim,
+              sections: preparedList.map((b) => ({
+                section: b.secName,
+                data_ts: b.dataTs,
+                content_sig: b.sig,
+                sync_id: b.syncId,
+                mode: "claim",
+              })),
+            });
+            if (cRes && cRes.ok && cRes.response && cRes.response.results && typeof cRes.response.results === "object") {
+              Object.assign(coordMap, cRes.response.results);
+            }
+          } catch {}
+        }
+
+        for (let bi = 0; bi < preparedList.length; bi++) {
+          if (_isOnlineViewer() || _u(mem.siteCode || "TSM") !== "TSM") break;
+          const b = preparedList[bi];
+          const cInfo = coordMap[b.secName];
+          if (cInfo && (cInfo.allowed === false || cInfo.skipped === true)) {
+            _tsmSnapLastSentSig[b.secName] = b.sig;
+            skippedSecs++;
+            addLog("OnlineSync", `Snapshot ${b.secName} dilewati (${cInfo.reason || "sudah diproses PC lain"}: ${cInfo.winner_device || "-"})`);
+            continue;
+          }
+          const r = await _pushSingleTsmSnapshotSection(b, gasUrl, myEpoch, forceClaim);
+          if (r && r.aborted) break;
+          if (r && r.ok) {
+            if (r.skipped) { skippedSecs++; }
+            else { okSecs++; totalChunks += Number(r.chunks || 0); }
+          } else {
+            failSecs++;
+            addLog("OnlineSync", `Gagal kirim snapshot ${b.secName}: ${(r && r.error) || "unknown"}`);
+          }
+          if (bi < preparedList.length - 1) await sleepMs(120);
+        }
       }
       if (okSecs > 0) {
-        addLog("OnlineSync", `Snapshot TSM dikirim ke server (${okSecs} bagian, ${totalChunks} chunk)`);
+        addLog("OnlineSync", `Snapshot TSM dikirim ke server (${okSecs} bagian, ${totalChunks} chunk${skippedSecs ? `, ${skippedSecs} dilewati` : ""})`);
       }
       if (!_isOnlineViewer() && _u(mem.siteCode || "TSM") === "TSM") {
-        await _pushStokWipPartSheetIfReady(false).catch(() => {});
+        await _pushStokWipPartSheetIfReady(forceClaim).catch(() => {});
       }
     } finally {
       _tsmSnapBusy = false;
@@ -31804,21 +32220,23 @@ function doPost(e) {
         delete _tsmSnapLastSentSig[uSec];
         _tsmSnapDirty.add(uSec);
       }
+      const jitter = Math.floor(Math.random() * 850);
       if (_tsmSnapTimer) clearTimeout(_tsmSnapTimer);
       _tsmSnapTimer = setTimeout(() => {
         _tsmSnapTimer = null;
         _drainTsmOnlineSnapshotPushQueue().catch(() => {});
-      }, Math.max(100, Number(delayMs) || 700));
+      }, Math.max(100, (Number(delayMs) || 700) + jitter));
     } catch {}
   }
 
-  async function pushTsmOnlineSnapshotNow(sections = null, forceAll = true) {
+  async function pushTsmOnlineSnapshotNow(sections = null, forceAll = true, forceClaim = false) {
     if (_isOnlineViewer()) return { ok: false, skipped: true, error: "Mode Viewer Online tidak mengirim snapshot" };
     if (_u(mem.siteCode || "TSM") !== "TSM") return { ok: false, blocked_non_tsm: true, error: "Khusus site TSM" };
     if (forceAll) {
       Object.keys(_tsmSnapLastSentSig).forEach((k) => { delete _tsmSnapLastSentSig[k]; });
       _tsmSnapReplaceAllPending = true;
     }
+    if (forceClaim) _tsmSnapForceClaimPending = true;
     const list = Array.isArray(sections) && sections.length ? sections : TSM_SNAP_ALL_SECTIONS;
     for (const s of list) {
       const uSec = _u(s);
@@ -32343,6 +32761,7 @@ function escapeHtml(s) {
 }
 
 function toggleSidebar() {
+  if (typeof _onlineDashExitDeadline !== "undefined") _onlineDashExitDeadline = 0;
   document.getElementById("appLayout").classList.toggle("sidebar-collapsed");
   if (typeof _syncAppHistoryGuard === "function") _syncAppHistoryGuard();
   if (typeof _refitAllTableWatermarks === "function") {
@@ -33077,6 +33496,50 @@ function _findHistoryIdx(navArr, target) {
 }
 
 let _skipNextModalPopstate = 0;
+const _ONLINE_PORTAL_URL = "https://bautadhi.github.io/";
+let _onlineEntryReferrer = "";
+try {
+  const _refRaw = String(document.referrer || "").trim();
+  if (_refRaw && /^https?:\/\//i.test(_refRaw) && _refRaw.split("#")[0] !== window.location.href.split("#")[0]) {
+    _onlineEntryReferrer = _refRaw;
+  }
+} catch {}
+let _onlineDashExitDeadline = 0;
+let _allowOnlinePortalExit = false;
+
+function _exitOnlineToPortal(fromPopstate = false) {
+  _allowOnlinePortalExit = true;
+  const fallbackUrl = _onlineEntryReferrer
+    || (window.location.hostname.endsWith("github.io") ? _ONLINE_PORTAL_URL : "");
+  try {
+    if (fromPopstate) {
+      if (window.history.length > 2) {
+        window.history.back();
+        if (fallbackUrl) {
+          setTimeout(() => {
+            try { window.location.replace(fallbackUrl); } catch {}
+          }, 260);
+        }
+        return;
+      }
+    } else if (window.location.protocol !== "file:") {
+      if (history.state && history.state.__appGuard && window.history.length > 2) {
+        window.history.go(-2);
+        if (fallbackUrl) {
+          setTimeout(() => {
+            try { window.location.replace(fallbackUrl); } catch {}
+          }, 260);
+        }
+        return;
+      }
+    }
+  } catch {}
+  if (fallbackUrl) {
+    window.location.href = fallbackUrl;
+  } else if (window.history.length > 1) {
+    window.history.back();
+  }
+}
 
 function _getTopOpenBackModal() {
   if (typeof document === "undefined") return null;
@@ -33111,7 +33574,7 @@ function _hasAppBackTarget() {
 function _syncAppHistoryGuard() {
   try {
     if (typeof window === "undefined" || window.location.protocol === "file:") return;
-    const needGuard = _hasAppBackTarget();
+    const needGuard = _hasAppBackTarget() || (!!window.ONLINE_VIEWER_MODE && !_allowOnlinePortalExit);
     const curHash = state.activeView === "DASHBOARD"
       ? "#dashboard"
       : `#${encodeURIComponent((state.activeView || "DASHBOARD") + ":" + (state.activeTable || "DASHBOARD"))}`;
@@ -33141,6 +33604,7 @@ function _syncBrowserHistoryState(viewState, replace = false) {
 
 function _pushHistory(viewState, pushHist) {
   if (!pushHist) return;
+  _onlineDashExitDeadline = 0;
   if (viewState && viewState.view === "DASHBOARD") {
     state.navHistory = [];
     _syncAppHistoryGuard();
@@ -33819,6 +34283,7 @@ function _syncPopupsWithHistoryState(st, isProgrammaticClose = false) {
 }
 
 function openModalWithBack(id, replace = false) {
+  _onlineDashExitDeadline = 0;
   openModal(id);
   _syncGlobalSearchHighlight();
   _syncAppHistoryGuard();
@@ -33838,6 +34303,7 @@ function closeModalWithBack(id, skipHistoryBack = false) {
 }
 
 function _openNavTarget(view, table, pushHist = false) {
+  _onlineDashExitDeadline = 0;
   if (view === "TABLE") { openTable(table, pushHist); return; }
   if (view === "SURAT") { openSuratSheet(table, pushHist); return; }
   if (view === "SLA") { openSlaView(pushHist, table || "SLA"); return; }
@@ -33891,22 +34357,26 @@ function navigateBackTo(view, table) {
 function goBack(fromPopstate = false) {
   const topModal = _getTopOpenBackModal();
   if (topModal) {
+    _onlineDashExitDeadline = 0;
     closeModal(topModal.id);
     if (!fromPopstate) _syncAppHistoryGuard();
     return;
   }
   if (_isMobileSidebarOpen()) {
+    _onlineDashExitDeadline = 0;
     closeSidebar();
     if (!fromPopstate) _syncAppHistoryGuard();
     return;
   }
   if (state.activeView === "GOTW") {
+    _onlineDashExitDeadline = 0;
     state.navHistory = [];
     switchToDashboard(false);
-    if (!fromPopstate) _syncAppHistoryGuard();
+    _syncAppHistoryGuard();
     return;
   }
   if (state.navHistory && state.navHistory.length) {
+    _onlineDashExitDeadline = 0;
     const topHist = state.navHistory[state.navHistory.length - 1];
     if (state.activeView === "CASH_OPNAME" && typeof cashOpnameState !== "undefined" && cashOpnameState.tab !== "nota" && (!topHist || topHist.view !== "CASH_OPNAME")) {
       switchCashOpnameTab("nota", false);
@@ -33917,7 +34387,7 @@ function goBack(fromPopstate = false) {
     if (!prev || prev.view === "DASHBOARD") {
       state.navHistory = [];
       switchToDashboard(false);
-      if (!fromPopstate) _syncAppHistoryGuard();
+      _syncAppHistoryGuard();
       return;
     }
     _openNavTarget(prev.view, prev.table, false);
@@ -33925,13 +34395,27 @@ function goBack(fromPopstate = false) {
     return;
   }
   if (state.activeView === "CASH_OPNAME" && typeof cashOpnameState !== "undefined" && cashOpnameState.tab !== "nota") {
+    _onlineDashExitDeadline = 0;
     switchCashOpnameTab("nota", false);
     if (!fromPopstate) _syncAppHistoryGuard();
     return;
   }
   if (state.activeView !== "DASHBOARD") {
+    _onlineDashExitDeadline = 0;
     switchToDashboard(false);
-    if (!fromPopstate) _syncAppHistoryGuard();
+    _syncAppHistoryGuard();
+    return;
+  }
+  if (window.ONLINE_VIEWER_MODE) {
+    const nowMs = Date.now();
+    if (nowMs <= _onlineDashExitDeadline) {
+      _onlineDashExitDeadline = 0;
+      _exitOnlineToPortal(fromPopstate);
+      return;
+    }
+    _onlineDashExitDeadline = nowMs + 2800;
+    showToast("Klik 1x lagi untuk keluar", 2800);
+    _syncAppHistoryGuard();
     return;
   }
   if (!fromPopstate && window.history.length > 1 && window.location.protocol !== "file:") {
@@ -33944,9 +34428,15 @@ window.addEventListener("popstate", () => {
     _skipNextModalPopstate--;
     return;
   }
+  if (_allowOnlinePortalExit) return;
   if (_hasAppBackTarget()) {
+    _onlineDashExitDeadline = 0;
     goBack(true);
     _syncAppHistoryGuard();
+    return;
+  }
+  if (window.ONLINE_VIEWER_MODE) {
+    goBack(true);
   }
 });
 
@@ -33962,6 +34452,7 @@ document.addEventListener("keydown", (ev) => {
 try {
   if (window.location.protocol !== "file:") {
     history.replaceState({ __appRoot: true, view: "DASHBOARD", table: "DASHBOARD" }, "", "#dashboard");
+    if (window.ONLINE_VIEWER_MODE) _syncAppHistoryGuard();
   }
 } catch {}
 
