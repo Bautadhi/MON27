@@ -13016,6 +13016,9 @@ function doGet(e) {
   if (action === "get_tsm_online_snapshot" || sheet === "TSM_ONLINE_SNAPSHOT") {
     return _out(_handleTsmOnlineSnapshotAction("get_tsm_online_snapshot", p));
   }
+  if (action === "get_stok_wip_part" || sheet === "STOK_WIP_PART") {
+    return _out({ ok: true, sheet: "STOK_WIP_PART", rows: _readRows("STOK_WIP_PART") });
+  }
   return _out({ ok: true, liburnas: _readRows("LIBURNAS"), wip_comp: _readRows("WIP_COMP_UPDTE"), wip_comp_cabang: _readRows("WIP_COMP_CABANG"), absensi: _readRows("M ABSEN"), no_surat: _readRows("NO_SURAT"), wa_config: _readRows("WA_CONFIG"), wa_rules: _readRows("WA_KETENTUAN_USIA"), wa_logs: _readRows("WA_LOG").slice(-200), rekap_pdf: _readRows("REKAP PDF SURAT").slice(-200), edit_asa1: _readRows("EDIT_ASA1").slice(-200), fin_tsn_nr: _readRows("FIN_TSN_NR").slice(-300), bon_kas: _readRows("BON KAS").slice(-300), so_part: _readRows("SO PART").slice(-300) });
 }
 function _handleTsmOnlineSnapshotAction(act, body) {
@@ -14178,14 +14181,18 @@ function doPost(e) {
     } finally { lockS.releaseLock(); }
   }
   if (action === "upsert_wip_comp" || body.no_scl !== undefined) {
-    var shW = _ensureSheet("WIP_COMP_UPDTE", ["NO SCL", "TYPE", "SERI", "UPDTE", "UPDATED_BY", "UPDATED_AT", "SITE", "PART_READY", "WIP PART", "NO_SURAT_JALAN"]);
-    var sclKey = String(body.no_scl || "").trim().toUpperCase(), rows = shW.getDataRange().getValues(), targetRow = -1;
-    for (var i = 1; i < rows.length; i++) if (String(rows[i][0] || "").trim().toUpperCase() === sclKey && sclKey) { targetRow = i + 1; break; }
-    var prevSjl = targetRow > 0 && rows[targetRow - 1].length >= 10 ? String(rows[targetRow - 1][9] || "") : "";
-    var sjlOut = (body.no_surat_jalan !== undefined || body.no_sjl !== undefined) ? String(body.no_surat_jalan !== undefined ? body.no_surat_jalan : body.no_sjl) : prevSjl;
-    var vals = [body.no_scl || "", body.type || "", body.seri || "", body.updte || "", body.updated_by || "", body.updated_at || new Date().toISOString(), body.site || "TSM", body.part_ready || "", body.wip_part || body.part_wip || "", sjlOut];
-    if (targetRow > 0) shW.getRange(targetRow, 1, 1, 10).setValues([vals]); else shW.appendRow(vals);
-    return _jsonOut({ ok: true, sheet: "WIP_COMP_UPDTE", no_scl: body.no_scl });
+    var lockWip = LockService.getScriptLock();
+    lockWip.waitLock(15000);
+    try {
+      var shW = _ensureSheet("WIP_COMP_UPDTE", ["NO SCL", "TYPE", "SERI", "UPDTE", "UPDATED_BY", "UPDATED_AT", "SITE", "PART_READY", "WIP PART", "NO_SURAT_JALAN"]);
+      var sclKey = String(body.no_scl || "").replace(/^'+/, "").trim().toUpperCase(), rows = shW.getDataRange().getValues(), targetRow = -1;
+      for (var i = 1; i < rows.length; i++) if (String(rows[i][0] || "").replace(/^'+/, "").trim().toUpperCase() === sclKey && sclKey) { targetRow = i + 1; break; }
+      var prevSjl = targetRow > 0 && rows[targetRow - 1].length >= 10 ? String(rows[targetRow - 1][9] || "") : "";
+      var sjlOut = (body.no_surat_jalan !== undefined || body.no_sjl !== undefined) ? String(body.no_surat_jalan !== undefined ? body.no_surat_jalan : body.no_sjl) : prevSjl;
+      var vals = [body.no_scl || "", body.type || "", body.seri || "", body.updte || "", body.updated_by || "", body.updated_at || new Date().toISOString(), body.site || "TSM", body.part_ready || "", body.wip_part || body.part_wip || "", sjlOut];
+      if (targetRow > 0) shW.getRange(targetRow, 1, 1, 10).setValues([vals]); else shW.appendRow(vals);
+      return _jsonOut({ ok: true, sheet: "WIP_COMP_UPDTE", no_scl: body.no_scl });
+    } finally { lockWip.releaseLock(); }
   }
   if (action === "sync_wa_config" || String(body.sheet || "").toUpperCase() === "WA_CONFIG") {
     var shWa = _ensureSheet("WA_CONFIG", ["CONFIG_KEY", "VALUE_JSON", "UPDATED_AT", "SITE"]);
@@ -14377,6 +14384,47 @@ function doPost(e) {
     }
     return _jsonOut({ ok: true, sheet: sName, rows: dataA.length, append: isAppend });
   }
+  if (action === "sync_stok_wip_part" || String(body.sheet || "").toUpperCase() === "STOK_WIP_PART") {
+    var lockSwp = LockService.getScriptLock();
+    lockSwp.waitLock(15000);
+    try {
+      var hdrsSwp = ["SITE", "PART", "DESKRIPSI", "SITE_PDS", "TIPE_LOKASI", "LOKASI", "NIK", "NAMA_TEKNISI", "UOM", "QTY", "QTY_ALLOC", "AVAILABLE_QTY", "UPDATED_AT", "SOURCE"];
+      var shSwp = _ensureSheet("STOK_WIP_PART", hdrsSwp);
+      var siteSwp = String(body.site || "TSM").trim().toUpperCase() || "TSM";
+      var incSwp = Array.isArray(body.rows) ? body.rows : [];
+      var outSwp = [];
+      for (var isw = 0; isw < incSwp.length; isw++) {
+        var rSw = incSwp[isw] || {};
+        var partS = String(rSw.part || "").replace(/^'+/, "").trim().toUpperCase();
+        var pdsS = String(rSw.site_pds || rSw.site || "").trim().toUpperCase();
+        if (!partS || !pdsS) continue;
+        outSwp.push([
+          siteSwp,
+          partS,
+          String(rSw.deskripsi || "-"),
+          pdsS,
+          String(rSw.tipe_lokasi || "SPAREPART BAIK"),
+          String(rSw.lokasi || "-"),
+          String(rSw.nik || "").replace(/^'+/, "").trim(),
+          String(rSw.nama_teknisi || rSw.nama || "-"),
+          String(rSw.uom || rSw.stok_um || "EA"),
+          Number(rSw.qty || 0),
+          Number(rSw.qty_alloc || 0),
+          Number(rSw.available_qty || 0),
+          String(rSw.updated_at || body.updated_at || ""),
+          String(rSw.source || body.source || "ReportStock TSM")
+        ]);
+      }
+      var lastRowSwp = shSwp.getLastRow();
+      if (lastRowSwp > 1) shSwp.getRange(2, 1, lastRowSwp - 1, hdrsSwp.length).clearContent();
+      if (outSwp.length) {
+        shSwp.getRange(2, 2, outSwp.length, 1).setNumberFormat("@");
+        shSwp.getRange(2, 7, outSwp.length, 1).setNumberFormat("@");
+        shSwp.getRange(2, 1, outSwp.length, hdrsSwp.length).setValues(outSwp);
+      }
+      return _jsonOut({ ok: true, sheet: "STOK_WIP_PART", site: siteSwp, rows: outSwp.length });
+    } finally { lockSwp.releaseLock(); }
+  }
   if (action === "get_tsm_online_snapshot" || action === "save_tsm_online_snapshot_chunk" || action === "clear_tsm_online_snapshot_section" || action === "clear_tsm_online_snapshot_all") {
     return _jsonOut(_handleTsmOnlineSnapshotAction(action, body));
   }
@@ -14505,9 +14553,17 @@ function doPost(e) {
   }
 
   let _polySiteKeyCache = { ts: 0, keys: null, pending: null };
+  let _polySiteFailCooldownUntil = 0;
+
+  function _canReachPolySiteNow() {
+    if (!_hasPolySiteData()) return false;
+    try { if (typeof navigator !== "undefined" && navigator.onLine === false) return false; } catch {}
+    if (Date.now() < _polySiteFailCooldownUntil) return false;
+    return true;
+  }
 
   async function _getPolySiteExistingKeys(forceRefresh = false) {
-    if (!_hasPolySiteData()) return null;
+    if (!_canReachPolySiteNow()) return null;
     if (typeof window.polySiteData.keys !== "function") return null;
     const now = Date.now();
     if (!forceRefresh && _polySiteKeyCache.keys && (now - _polySiteKeyCache.ts) < 3000) {
@@ -14524,9 +14580,11 @@ function doPost(e) {
           if (k) s.add(k);
         }
         _polySiteKeyCache = { ts: Date.now(), keys: s, pending: null };
+        _polySiteFailCooldownUntil = 0;
         return s;
       } catch {
         _polySiteKeyCache.pending = null;
+        _polySiteFailCooldownUntil = Date.now() + 60 * 1000;
         return null;
       }
     })();
@@ -14534,28 +14592,33 @@ function doPost(e) {
   }
 
   async function _polySiteGet(key, fallback = null, forceKeys = false) {
-    if (!_hasPolySiteData()) return fallback;
+    if (!_canReachPolySiteNow()) return fallback;
     const fullKey = `tsm_${key}`;
     try {
       const existing = await _getPolySiteExistingKeys(forceKeys);
+      if (Date.now() < _polySiteFailCooldownUntil) return fallback;
       if (existing && !existing.has(fullKey)) {
         return fallback;
       }
       const v = await window.polySiteData.get(fullKey);
+      _polySiteFailCooldownUntil = 0;
       return (v === undefined || v === null) ? fallback : v;
     } catch {
+      _polySiteFailCooldownUntil = Date.now() + 60 * 1000;
       return fallback;
     }
   }
 
   async function _polySiteSet(key, val) {
-    if (!_hasPolySiteData()) return false;
+    if (!_canReachPolySiteNow()) return false;
     const fullKey = `tsm_${key}`;
     try {
       await window.polySiteData.set(fullKey, val);
+      _polySiteFailCooldownUntil = 0;
       if (_polySiteKeyCache.keys) _polySiteKeyCache.keys.add(fullKey);
       return true;
     } catch {
+      _polySiteFailCooldownUntil = Date.now() + 60 * 1000;
       return false;
     }
   }
@@ -14667,15 +14730,18 @@ function doPost(e) {
           return await _extBridgeFetch(url, cleanOpts, timeoutMs || 15000);
         } catch (_) {}
       }
+      const isWritePost = String(cleanOpts.method || "GET").toUpperCase() === "POST";
+      const bypassCooldown = !!cleanOpts.bypassCooldown || isWritePost;
+      delete cleanOpts.bypassCooldown;
       const mkCooldownResp = () => ({
         ok: false,
         status: 502,
         text: async () => JSON.stringify({ status: "FAILED", message: "Proxy Polytron Sites sedang timeout (cooldown)" }),
       });
-      if (Date.now() < _polyProxyCooldownUntil) {
+      if (!bypassCooldown && Date.now() < _polyProxyCooldownUntil) {
         return mkCooldownResp();
       }
-      while (_polyProxyProbePromise) {
+      while (!bypassCooldown && _polyProxyProbePromise) {
         await _polyProxyProbePromise.catch(() => {});
         if (Date.now() < _polyProxyCooldownUntil) {
           return mkCooldownResp();
@@ -14686,23 +14752,23 @@ function doPost(e) {
       // and avoid passing AbortSignal across the iframe fetch wrapper.
       delete cleanOpts.signal;
       let resolveProbe = null;
-      _polyProxyProbePromise = new Promise((r) => { resolveProbe = r; });
+      if (!isWritePost) _polyProxyProbePromise = new Promise((r) => { resolveProbe = r; });
       try {
-        const effTimeout = Math.min(timeoutMs || 8000, 8000);
+        const effTimeout = isWritePost ? Math.max(timeoutMs || 0, 18000) : Math.min(timeoutMs || 8000, 8000);
         const p = fetch(url, cleanOpts);
         const resp = await Promise.race([
           p,
           new Promise((_, rej) => setTimeout(() => rej(new Error("Timeout menghubungi proxy Polytron Sites")), effTimeout)),
         ]);
-        if (resp && (resp.status === 502 || resp.status === 504)) {
+        if (!isWritePost && resp && (resp.status === 502 || resp.status === 504)) {
           _polyProxyCooldownUntil = Date.now() + 3 * 60 * 1000;
         }
         return resp;
       } catch (err) {
-        _polyProxyCooldownUntil = Date.now() + 3 * 60 * 1000;
+        if (!isWritePost) _polyProxyCooldownUntil = Date.now() + 3 * 60 * 1000;
         throw err;
       } finally {
-        _polyProxyProbePromise = null;
+        if (!isWritePost) _polyProxyProbePromise = null;
         if (resolveProbe) resolveProbe();
       }
     }
@@ -14899,11 +14965,13 @@ function doPost(e) {
     const candidates = [];
     const seenUrls = new Set();
     const jsonpSids = [];
-    const pushCand = (kind, u) => {
+    const gasJsonpCands = [];
+    const pushCand = (kind, u, gasMeta = null) => {
       const clean = String(u || "").trim();
       if (!clean || seenUrls.has(clean)) return;
       seenUrls.add(clean);
       candidates.push({ kind, url: clean });
+      if (gasMeta) gasJsonpCands.push(gasMeta);
     };
     const canCrossFetchGoogle = (typeof window === "undefined") || window.location.protocol === "file:" || _isPolytronSitesHost();
     for (const src of [readUrl, masterUrl, gasFallback]) {
@@ -14911,8 +14979,10 @@ function doPost(e) {
       if (!s) continue;
       if (s.includes("script.google.com")) {
         const wireAction = (actLow === "get_wa_config_fin_tsn" || actLow === "get_wa_config_artemis_access" || actLow === "get_wa_config_artemis_settings") ? "get_wa_config" : action;
+        const extraParams = { action: wireAction, sheet: sheetName };
+        if (actLow === "get_fin_tsn_nr") extraParams.site = curSite;
         const extraSite = actLow === "get_fin_tsn_nr" ? `&site=${encodeURIComponent(curSite)}` : "";
-        pushCand("gas", `${s}${s.includes("?") ? "&" : "?"}action=${encodeURIComponent(wireAction)}${extraSite}&sheet=${encodeURIComponent(sheetName)}`);
+        pushCand("gas", `${s}${s.includes("?") ? "&" : "?"}action=${encodeURIComponent(wireAction)}${extraSite}&sheet=${encodeURIComponent(sheetName)}`, { url: s, params: extraParams });
         continue;
       }
       const sid = _extractSheetIdBrowser(s);
@@ -14955,6 +15025,21 @@ function doPost(e) {
       }
     }
     if (typeof document !== "undefined") {
+      if (!_isPolytronSitesHost()) {
+        for (const gj of gasJsonpCands) {
+          try {
+            const js = await _gasJsonpCallBrowser(gj.url, gj.params, 14000);
+            if (Array.isArray(js)) return { ok: true, rows: js, source: `${gj.url}#jsonp` };
+            if (js && js.ok !== false) {
+              const arr = js.rows || js.data || js.items || js.wip_comp || js.liburnas || js.m_absen || [];
+              return { ok: true, rows: Array.isArray(arr) ? arr : [], payload: js, source: `${gj.url}#jsonp` };
+            }
+            if (js && js.error) lastErr = js.error;
+          } catch (e) {
+            lastErr = String(e?.message || e);
+          }
+        }
+      }
       for (const sid of jsonpSids) {
         try {
           const js = await _fetchGvizJsonpBrowser(sid, `headers=1&sheet=${encodeURIComponent(sheetName)}`, 7000);
@@ -19511,6 +19596,9 @@ function doPost(e) {
   }
 
   function _resolveWipAutoRsvUpdteNote(uRec, r) {
+    if (_isOnlineViewer()) {
+      return _s(uRec?.updte);
+    }
     const hasNoRsv = !!String(r?.noRsv ?? "").replace(/[\s,-]+/g, "").trim();
     const siteRsvClean = _cleanSiteRsvTextLocal(r?.siteRsv || r?.siteFrom);
     const manual = _s(uRec?.updte);
@@ -23709,6 +23797,13 @@ function doPost(e) {
     }
 
     if (p === "/api/report_stock/lookup") {
+      if (_isOnlineViewer()) {
+        const forceOnlineSync = ["1", "true", "yes"].includes(String(u.searchParams.get("sync") || "").toLowerCase());
+        if (forceOnlineSync || !mem.reportStockIndex || !Number(mem.reportStockIndex.rowCount || 0)) {
+          await _pullStokWipPartOnlineLocal(forceOnlineSync).catch(() => {});
+        }
+        return lookupReportStockLocal(u.searchParams.get("part") || "");
+      }
       if (["1", "true", "yes"].includes(String(u.searchParams.get("sync") || "").toLowerCase()) && mem.driveUHandle) {
         try {
           const perm = await mem.driveUHandle.queryPermission({ mode: "read" });
@@ -24833,7 +24928,7 @@ function doPost(e) {
 
   async function _pullWipCompBrowser() {
     const gc = mem.gsheetConfig || {};
-    const f = await fetchSheetRowsBrowser(gc.wip_comp_read_url || gc.gas_url, gc.master_spreadsheet_url || gc.gas_url, "WIP_COMP_UPDTE", "get_wip_comp", gc.wip_comp_gas_url || gc.gas_url);
+    const f = await fetchSheetRowsBrowser(gc.wip_comp_read_url || gc.gas_url, gc.rekap_pdf_sheet_id || gc.master_spreadsheet_url || gc.gas_url, "WIP_COMP_UPDTE", "get_wip_comp", gc.wip_comp_gas_url || gc.gas_url);
     if (!f.ok) {
       addLog("WIP-COMP", `Gagal tarik WIP_COMP_UPDTE: ${f.error || "unknown"}`);
       if (_hasPolySiteData()) {
@@ -24910,15 +25005,17 @@ function doPost(e) {
       merged++;
     }
     // Pertahankan entri yang sedang berada dalam antrian kirim ke Google Sheet agar tidak tertimpa sebelum push selesai
-    for (const qItem of (_gsheetPushQueue || [])) {
-      if (qItem && qItem.kind === "upsert_wip_comp") {
-        const qKey = _u(qItem.payload?.no_scl);
-        if (qKey && prevMap[qKey]) nextMap[qKey] = prevMap[qKey];
-      } else if (qItem && qItem.kind === "sync_wip_comp_sjl") {
-        for (const qr of (qItem.payload?.rows || [])) {
-          const qKey = _u(qr?.no_scl);
-          if (qKey && prevMap[qKey]) {
-            nextMap[qKey] = { ...(nextMap[qKey] || prevMap[qKey]), no_surat_jalan: _s(prevMap[qKey].no_surat_jalan) };
+    if (!_isOnlineViewer()) {
+      for (const qItem of (_gsheetPushQueue || [])) {
+        if (qItem && qItem.kind === "upsert_wip_comp") {
+          const qKey = _u(qItem.payload?.no_scl);
+          if (qKey && prevMap[qKey]) nextMap[qKey] = prevMap[qKey];
+        } else if (qItem && qItem.kind === "sync_wip_comp_sjl") {
+          for (const qr of (qItem.payload?.rows || [])) {
+            const qKey = _u(qr?.no_scl);
+            if (qKey && prevMap[qKey]) {
+              nextMap[qKey] = { ...(nextMap[qKey] || prevMap[qKey]), no_surat_jalan: _s(prevMap[qKey].no_surat_jalan) };
+            }
           }
         }
       }
@@ -24928,7 +25025,9 @@ function doPost(e) {
     const changed = prevJson !== nextJson;
     const removed = Object.keys(prevMap).filter((k) => !(k in nextMap)).length;
     mem.wipCompUpdte = nextMap;
-    await idbSet("kv", "wipCompUpdte", mem.wipCompUpdte);
+    if (!_isOnlineViewer()) {
+      await idbSet("kv", "wipCompUpdte", mem.wipCompUpdte);
+    }
     if (_hasPolySiteData()) {
       _polySiteSet("wip_comp_updte", mem.wipCompUpdte).catch(() => {});
     }
@@ -28315,13 +28414,15 @@ function doPost(e) {
       };
       if (!mem.wipCompUpdte) mem.wipCompUpdte = {};
       mem.wipCompUpdte[sclUp] = entry;
-      await idbSet("kv", "wipCompUpdte", mem.wipCompUpdte);
+      if (!_isOnlineViewer()) {
+        await idbSet("kv", "wipCompUpdte", mem.wipCompUpdte);
+      }
       const runSyncAndWa = async () => {
         if (_hasPolySiteData() && _u(mem.siteCode || "TSM") === "TSM") {
           _polySiteSet("wip_comp_updte", mem.wipCompUpdte).catch(() => {});
         }
         const gc = mem.gsheetConfig || {};
-        const wcGas = _s(gc.wip_comp_gas_url) || _s(gc.gas_url);
+        const wcGas = _s(gc.wip_comp_gas_url) || _s(gc.gas_url) || DEFAULT_REKAP_PDF_GAS_LOCAL;
         const curSiteWc = _u(mem.siteCode || "TSM") || "TSM";
         const gsPromise = (wcGas && !body.skip_gsheet)
           ? enqueueGsheetPushLocal("upsert_wip_comp", wcGas, {
@@ -28397,9 +28498,9 @@ function doPost(e) {
           };
         })();
         const [gsRes, waRes] = await Promise.all([gsPromise, waPromise]);
-        if (body.defer_sync && part_ready && !body.skip_wa && typeof window !== "undefined" && typeof window.dispatchEvent === "function") {
+        if (body.defer_sync && typeof window !== "undefined" && typeof window.dispatchEvent === "function") {
           try {
-            window.dispatchEvent(new CustomEvent("tsm:wip-ready-wa-result", { detail: { no_scl, wa: waRes } }));
+            window.dispatchEvent(new CustomEvent("tsm:wip-ready-wa-result", { detail: { no_scl, gs: gsRes, wa: (!part_ready || body.skip_wa) ? null : waRes } }));
           } catch {}
         }
         return { gsRes, waRes };
@@ -31227,45 +31328,252 @@ function doPost(e) {
     return `${str.length}:${h >>> 0}`;
   }
 
-  function _collectCompactTsmReportStock() {
-    const idx = mem.reportStockIndex;
-    if (!idx || !idx.byPart || typeof idx.byPart !== "object") return null;
+  function _collectTsmWipCompPartCodesLocal() {
     const wantedParts = new Set();
-    const collectFromRec = (r) => {
+    const wantedCompact = new Set();
+    const addFromRec = (r) => {
       if (!r || typeof r !== "object") return;
-      for (const p of splitStockPartCodesLocal(r.partWip || "")) wantedParts.add(p);
-      for (const p of splitStockPartCodesLocal(r.partWipAll || "")) wantedParts.add(p);
-      for (const p of splitStockPartCodesLocal(r.extDemand || "")) wantedParts.add(p);
+      for (const rawField of [r.partWipAll, r.partWip, r.partDemand, r.extDemand]) {
+        for (const p of splitStockPartCodesLocal(rawField || "")) {
+          const uP = _u(p);
+          if (!uP) continue;
+          wantedParts.add(uP);
+          const ck = compactStockPartLocal(uP);
+          if (ck) wantedCompact.add(ck);
+        }
+      }
       for (const dp of (Array.isArray(r.diagParts) ? r.diagParts : [])) {
         if (dp && dp.code) {
-          for (const p of splitStockPartCodesLocal(dp.code)) wantedParts.add(p);
+          for (const p of splitStockPartCodesLocal(dp.code)) {
+            const uP = _u(p);
+            if (!uP) continue;
+            wantedParts.add(uP);
+            const ck = compactStockPartLocal(uP);
+            if (ck) wantedCompact.add(ck);
+          }
         }
       }
     };
-    for (const r of (mem.records || [])) collectFromRec(r);
-    for (const r of (mem.psrRecords || [])) collectFromRec(r);
-    const outByPart = {};
-    let keptCnt = 0;
-    for (const [partKey, bucket] of Object.entries(idx.byPart)) {
-      if (!bucket || !Array.isArray(bucket.r)) continue;
-      const hasTsm = bucket.r.some((it) => Array.isArray(it) && _u(it[0]) === "TSM");
-      if (hasTsm || wantedParts.has(_u(partKey))) {
-        outByPart[partKey] = bucket;
-        keptCnt++;
-        if (keptCnt >= 2500) break;
+    const mdl = mem._model || ((Array.isArray(mem.records) && mem.records.length) ? computeDerivedModel(mem) : null);
+    const masterRows = Array.isArray(mdl?.masterRows) ? mdl.masterRows : [];
+    for (const x of masterRows) {
+      if (!x || x.arUp !== "WIP COMP") continue;
+      if (x.rec && !rowMatchesSiteLocal(x.rec, "TSM")) continue;
+      addFromRec(x.rec);
+    }
+    if (!wantedParts.size) {
+      for (const r of (mem.records || [])) {
+        if (!r || _u(r.workStatus) !== "WIP COMP" || !rowMatchesSiteLocal(r, "TSM")) continue;
+        addFromRec(r);
+      }
+      for (const r of (mem.asaActive?.masterRecs || [])) {
+        if (!r || _u(r.workStatus) !== "WIP COMP" || !rowMatchesSiteLocal(r, "TSM")) continue;
+        addFromRec(r);
       }
     }
+    return { wantedParts, wantedCompact };
+  }
+
+  function _collectCompactTsmReportStock() {
+    const idx = mem.reportStockIndex;
+    if (!idx || !idx.byPart || typeof idx.byPart !== "object") return null;
+    const { wantedParts, wantedCompact } = _collectTsmWipCompPartCodesLocal();
+    if (!wantedParts.size && !wantedCompact.size) return null;
+
+    const byCompact = idx.byCompact || buildReportStockCompactMapLocal(idx.byPart);
+    const matchedKeys = new Set();
+    for (const req of wantedParts) {
+      if (idx.byPart[req]) matchedKeys.add(req);
+    }
+    for (const ck of wantedCompact) {
+      for (const cand of (byCompact[ck] || [])) {
+        if (idx.byPart[cand]) matchedKeys.add(cand);
+      }
+    }
+
+    const outByPart = {};
+    const keptSites = new Set();
+    let keptRows = 0;
+    for (const partKey of matchedKeys) {
+      const bucket = idx.byPart[partKey];
+      if (!bucket || !Array.isArray(bucket.r)) continue;
+      // Cukup baris PDS yang benar-benar ada stok (> 0)
+      const nonZeroRows = bucket.r.filter((it) => Array.isArray(it) && (Number(it[7] || 0) > 0 || Number(it[5] || 0) > 0));
+      if (!nonZeroRows.length) continue;
+      outByPart[partKey] = {
+        d: bucket.d || "-",
+        u: bucket.u || "EA",
+        r: nonZeroRows,
+      };
+      for (const it of nonZeroRows) {
+        const st = _u(it[0]);
+        if (st) keptSites.add(st);
+      }
+      keptRows += nonZeroRows.length;
+    }
+    const allSites = Array.from(new Set([...(Array.isArray(idx.sites) ? idx.sites : []), ...keptSites])).sort();
     return {
-      source: idx.source || "ReportStock",
+      source: idx.source || "ReportStock TSM (WIP COMP)",
       lastModified: Number(idx.lastModified || 0),
       fileSize: Number(idx.fileSize || 0),
       last_updated: idx.last_updated || "-",
       fileName: idx.fileName || "",
-      sites: Array.isArray(idx.sites) ? idx.sites : [],
-      partCount: Number(idx.partCount || Object.keys(outByPart).length),
-      rowCount: Number(idx.rowCount || 0),
+      sites: allSites,
+      partCount: Object.keys(outByPart).length,
+      rowCount: keptRows,
       byPart: outByPart,
     };
+  }
+
+  function _buildStokWipPartSheetRowsLocal() {
+    const compact = _collectCompactTsmReportStock();
+    if (!compact || !compact.byPart) return [];
+    const updAt = _s(compact.last_updated || fmtDateTimeSec(Date.now()));
+    const srcLbl = _s(compact.source || "ReportStock TSM (WIP COMP)");
+    const out = [];
+    const partsSorted = Object.keys(compact.byPart).sort();
+    for (const partKey of partsSorted) {
+      const b = compact.byPart[partKey];
+      if (!b || !Array.isArray(b.r)) continue;
+      const desc = _s(b.d || "-");
+      const uom = _s(b.u || "EA");
+      for (const it of b.r) {
+        if (!Array.isArray(it) || it.length < 8) continue;
+        const qty = Number(it[5] || 0);
+        const alloc = Number(it[6] || 0);
+        const avail = Number(it[7] || 0);
+        if (qty <= 0 && avail <= 0) continue;
+        out.push({
+          site: "TSM",
+          part: partKey,
+          deskripsi: desc,
+          site_pds: _u(it[0]),
+          tipe_lokasi: Number(it[1] || 0) === 0 ? "SPAREPART BAIK" : "SPAREPART TEKNISI",
+          lokasi: _s(it[2] || "-"),
+          nik: _s(it[3]),
+          nama_teknisi: _s(it[4] || "-"),
+          uom,
+          qty,
+          qty_alloc: alloc,
+          available_qty: avail,
+          updated_at: updAt,
+          source: srcLbl,
+        });
+      }
+    }
+    return out;
+  }
+
+  let _lastStokWipPartSig = "";
+  async function _pushStokWipPartSheetIfReady(force = false) {
+    try {
+      if (_isOnlineViewer() || _u(mem.siteCode || "TSM") !== "TSM") return { ok: false, skipped: true };
+      if (typeof window !== "undefined" && window.__DISABLE_TSM_SNAPSHOT_PUSH__) return { ok: false, skipped: true };
+      const rows = _buildStokWipPartSheetRowsLocal();
+      if (!rows.length) return { ok: true, skipped: true, empty: true, rows: 0 };
+      const sig = _fastStrSig(JSON.stringify(rows));
+      if (!force && sig === _lastStokWipPartSig) return { ok: true, skipped: true, unchanged: true, rows: rows.length };
+      const gc = mem.gsheetConfig || {};
+      const gasUrl = _s(gc.gas_url || gc.wip_comp_gas_url || DEFAULT_REKAP_PDF_GAS_LOCAL).trim();
+      if (!gasUrl) return { ok: false, skipped: true };
+      const res = await postGasBrowser(gasUrl, {
+        key: "VBA_ONLY_1234567",
+        action: "sync_stok_wip_part",
+        sheet: "STOK_WIP_PART",
+        site: "TSM",
+        updated_at: rows[0]?.updated_at || fmtDateTimeSec(Date.now()),
+        source: rows[0]?.source || "ReportStock TSM (WIP COMP)",
+        rows,
+      });
+      if (res && res.ok) {
+        _lastStokWipPartSig = sig;
+        addLog("ReportStock", `Rekap Stok WIP Part TSM dikirim ke Google Sheet (${rows.length} baris stok ada)`);
+      }
+      return { ok: !!(res && res.ok), rows: rows.length, response: res };
+    } catch (e) {
+      return { ok: false, error: String(e?.message || e) };
+    }
+  }
+
+  async function _pullStokWipPartOnlineLocal(force = false) {
+    if (!_isOnlineViewer()) return { ok: false, skipped: true };
+    const gc = mem.gsheetConfig || {};
+    const f = await fetchSheetRowsBrowser(
+      gc.wip_comp_read_url || gc.gas_url,
+      gc.rekap_pdf_sheet_id || gc.master_spreadsheet_url || gc.gas_url,
+      "STOK_WIP_PART",
+      "get_stok_wip_part",
+      gc.wip_comp_gas_url || gc.gas_url
+    );
+    const hasSheetRows = !!(f && f.ok && _isAuthSheetRespLocal(f, "STOK_WIP_PART", ["stok_wip_part"]) && Array.isArray(f.rows) && f.rows.length > 0);
+    if (hasSheetRows) {
+      const byPart = {};
+      const sitesSet = new Set();
+      let kept = 0;
+      let latestUpd = "";
+      let latestSrc = "Google Sheet STOK_WIP_PART";
+      const pick = (obj, keys) => {
+        if (!obj || typeof obj !== "object") return "";
+        for (const k of keys) {
+          if (obj[k] !== undefined && obj[k] !== null && _s(obj[k]) !== "") return _s(obj[k]);
+        }
+        const keySet = new Set(keys.map((k) => _u(k).replace(/[\s_.]+/g, "")));
+        for (const [ok, ov] of Object.entries(obj)) {
+          if (keySet.has(_u(ok).replace(/[\s_.]+/g, "")) && ov !== undefined && ov !== null && _s(ov) !== "") return _s(ov);
+        }
+        return "";
+      };
+      for (const row of f.rows) {
+        if (!row || typeof row !== "object") continue;
+        const rSite = Array.isArray(row) ? _u(row[0]) : _u(pick(row, ["SITE", "site"]));
+        if (rSite && rSite !== "TSM") continue;
+        const part = (Array.isArray(row) ? _s(row[1]) : pick(row, ["PART", "part"])).replace(/^'+/, "").trim().toUpperCase();
+        const pds = (Array.isArray(row) ? _s(row[3]) : pick(row, ["SITE_PDS", "site_pds", "PDS", "SITE"])).trim().toUpperCase();
+        if (!part || !pds || part === "PART") continue;
+        const desc = (Array.isArray(row) ? _s(row[2]) : pick(row, ["DESKRIPSI", "deskripsi"])) || "-";
+        const tipeStr = _u(Array.isArray(row) ? row[4] : pick(row, ["TIPE_LOKASI", "tipe_lokasi"]));
+        const tipeFlag = tipeStr.includes("TEKNISI") ? 1 : 0;
+        const lokasi = (Array.isArray(row) ? _s(row[5]) : pick(row, ["LOKASI", "lokasi"])) || "-";
+        const nik = (Array.isArray(row) ? _s(row[6]) : pick(row, ["NIK", "nik"])).replace(/^'+/, "").trim();
+        const nama = (Array.isArray(row) ? _s(row[7]) : pick(row, ["NAMA_TEKNISI", "nama_teknisi", "NAMA", "nama"])) || "-";
+        const uom = (Array.isArray(row) ? _s(row[8]) : pick(row, ["UOM", "uom", "STOK_UM"])) || "EA";
+        const qty = Number(Array.isArray(row) ? row[9] : pick(row, ["QTY", "qty"])) || 0;
+        const alloc = Number(Array.isArray(row) ? row[10] : pick(row, ["QTY_ALLOC", "qty_alloc"])) || 0;
+        const avail = Number(Array.isArray(row) ? row[11] : pick(row, ["AVAILABLE_QTY", "available_qty"])) || 0;
+        if (qty <= 0 && avail <= 0) continue;
+        const rUpd = Array.isArray(row) ? _s(row[12]) : pick(row, ["UPDATED_AT", "updated_at"]);
+        const rSrc = Array.isArray(row) ? _s(row[13]) : pick(row, ["SOURCE", "source"]);
+        if (rUpd && !latestUpd) latestUpd = rUpd;
+        if (rSrc) latestSrc = rSrc;
+        if (!byPart[part]) byPart[part] = { d: desc, u: uom, r: [] };
+        byPart[part].r.push([pds, tipeFlag, lokasi, nik, nama, qty, alloc, avail, ""]);
+        sitesSet.add(pds);
+        kept++;
+      }
+      if (kept > 0) {
+        mem.reportStockIndex = {
+          source: latestSrc,
+          lastModified: Date.now(),
+          fileSize: 0,
+          last_updated: latestUpd || "-",
+          fileName: "STOK_WIP_PART",
+          sites: Array.from(sitesSet).sort(),
+          partCount: Object.keys(byPart).length,
+          rowCount: kept,
+          byPart,
+          byCompact: buildReportStockCompactMapLocal(byPart),
+        };
+        return { ok: true, source: "STOK_WIP_PART", rows: kept, parts: Object.keys(byPart).length };
+      }
+    }
+    if (!force && mem.reportStockIndex && Number(mem.reportStockIndex.rowCount || 0) > 0) {
+      return { ok: true, source: mem.reportStockIndex.source || "AUX_DATA", rows: Number(mem.reportStockIndex.rowCount || 0) };
+    }
+    const auxRes = await loadTsmOnlineSnapshotSectionOnlyLocal("AUX_DATA").catch(() => null);
+    if (mem.reportStockIndex && Number(mem.reportStockIndex.rowCount || 0) > 0) {
+      return { ok: true, source: "AUX_DATA", rows: Number(mem.reportStockIndex.rowCount || 0) };
+    }
+    return { ok: false, error: (f && f.error) || (auxRes && auxRes.error) || "Data Stok WIP Part TSM belum tersedia di Google Sheet" };
   }
 
   function _buildTsmSnapshotSectionData(secName) {
@@ -31420,9 +31728,14 @@ function doPost(e) {
   }
 
   let _tsmSnapReplaceAllPending = false;
+  let _tsmSnapActivePromise = null;
 
   async function _drainTsmOnlineSnapshotPushQueue() {
-    if (_isOnlineViewer() || _tsmSnapBusy) return;
+    if (_isOnlineViewer()) return;
+    if (_tsmSnapBusy && _tsmSnapActivePromise) {
+      try { await _tsmSnapActivePromise; } catch {}
+    }
+    if (_tsmSnapBusy) return;
     if (_u(mem.siteCode || "TSM") !== "TSM") { _tsmSnapDirty.clear(); return; }
     if (typeof window !== "undefined" && window.__DISABLE_TSM_SNAPSHOT_PUSH__) return;
     const gc = mem.gsheetConfig || {};
@@ -31432,6 +31745,8 @@ function doPost(e) {
     const myEpoch = ++_tsmSnapEpoch;
     let firstReplaceAll = _tsmSnapReplaceAllPending;
     _tsmSnapReplaceAllPending = false;
+    let resolveActive = null;
+    _tsmSnapActivePromise = new Promise((r) => { resolveActive = r; });
     try {
       if (firstReplaceAll) {
         await postGasBrowser(gasUrl, {
@@ -31461,8 +31776,13 @@ function doPost(e) {
       if (okSecs > 0) {
         addLog("OnlineSync", `Snapshot TSM dikirim ke server (${okSecs} bagian, ${totalChunks} chunk)`);
       }
+      if (!_isOnlineViewer() && _u(mem.siteCode || "TSM") === "TSM") {
+        await _pushStokWipPartSheetIfReady(false).catch(() => {});
+      }
     } finally {
       _tsmSnapBusy = false;
+      _tsmSnapActivePromise = null;
+      if (resolveActive) resolveActive();
       if (_tsmSnapDirty.size > 0 && !_isOnlineViewer() && _u(mem.siteCode || "TSM") === "TSM") {
         _scheduleTsmOnlineSnapshotPush(null, 1200);
       }
@@ -31782,6 +32102,8 @@ async function refreshOnlineSnapshotClick(silent = false) {
       _applyProgressDom(68, "Mohon Tunggu");
     }
     await Promise.all([
+      apiGet("/api/wip_comp/updte?sync=1").catch(() => {}),
+      apiGet("/api/report_stock/lookup?part=&sync=1").catch(() => {}),
       typeof _silentPeriodicSheetSync === "function" ? _silentPeriodicSheetSync(true).catch(() => {}) : Promise.resolve(),
       typeof refreshBonKasState === "function" ? refreshBonKasState(true, true).catch(() => {}) : Promise.resolve(),
       typeof refreshRekapNoSuratCount === "function" ? refreshRekapNoSuratCount(true).catch(() => {}) : Promise.resolve(),
@@ -33486,7 +33808,10 @@ function _syncPopupsWithHistoryState(st, isProgrammaticClose = false) {
       || (id === "modalReportStock" && modalId === "modalReportStockPriority" && isOpenNow)
       || (id === "modalPipoLookup" && (modalId === "modalReportStock" || modalId === "modalReportStockPriority") && isOpenNow);
     el.classList.toggle("open", keepOpen);
-    if (!keepOpen) el.style.zIndex = "";
+    if (!keepOpen) {
+      el.style.zIndex = "";
+      if (id === "modalWipCompUpdte" && isOpenNow) _clearWipUpdateHighlight();
+    }
   }
   _syncGlobalSearchHighlight();
   closeColMenu();
@@ -33506,6 +33831,7 @@ function closeModalWithBack(id, skipHistoryBack = false) {
     el.classList.remove("open");
     el.style.zIndex = "";
   }
+  if (id === "modalWipCompUpdte") _clearWipUpdateHighlight();
   _syncGlobalSearchHighlight();
   _syncMainModalScrollLock();
   if (!skipHistoryBack) _syncAppHistoryGuard();
@@ -45522,6 +45848,16 @@ async function syncWipCompUpdteSheet(showNotice = true) {
   }
 }
 
+function _clearWipUpdateHighlight() {
+  state.wipUpdateColHighlighted = false;
+  state.wipCompDblMarked = {};
+  const tbl = document.getElementById("dataTable");
+  if (tbl) {
+    tbl.classList.remove("wip-update-col-hl");
+    tbl.querySelectorAll("td.wip-updte-cell.is-upd-dbl").forEach((el) => el.classList.remove("is-upd-dbl"));
+  }
+}
+
 function toggleWipUpdateColHighlight(forceVal) {
   state.wipUpdateColHighlighted = forceVal !== undefined ? !!forceVal : !state.wipUpdateColHighlighted;
   const tbl = document.getElementById("dataTable");
@@ -45537,7 +45873,6 @@ function _ensureWipCompUpdteModal() {
     if (ev.target !== wrap) return;
     const openedAt = Number(wrap.dataset.openedAt || 0);
     if (Date.now() - openedAt < 450) {
-      toggleWipUpdateColHighlight(true);
       return;
     }
     closeModalWithBack("modalWipCompUpdte");
@@ -45585,7 +45920,7 @@ function _ensureWipCompUpdteModal() {
 
 function editWipUpdteFromRowDetail(rowIdx) {
   closeModalWithBack("modalRowDetail", true);
-  openWipCompUpdteCell(rowIdx, true, { replaceHistory: true });
+  openWipCompUpdteCell(rowIdx, false, { replaceHistory: true });
 }
 
 function openWipCompUpdteCell(rowIdx, isDblClick = false, opts = {}) {
@@ -45593,14 +45928,7 @@ function openWipCompUpdteCell(rowIdx, isDblClick = false, opts = {}) {
   const rObj = d?.rows?.[rowIdx];
   if (!rObj) return;
   const eu = rObj.cells?.["9003"]?.editable_updte || {};
-  const sclKey = String(eu.no_scl || rObj.cells?.["4"]?.display || "").trim().toUpperCase();
-  if (isDblClick) {
-    if (!state.wipCompDblMarked) state.wipCompDblMarked = {};
-    if (sclKey) state.wipCompDblMarked[sclKey] = true;
-    toggleWipUpdateColHighlight(true);
-    const tdEl = sclKey ? document.querySelector(`td.wip-updte-cell[data-scl="${CSS.escape(sclKey)}"]`) : null;
-    if (tdEl) tdEl.classList.add("is-upd-dbl");
-  }
+  _clearWipUpdateHighlight();
   _ensureWipCompUpdteModal();
   const wrap = document.getElementById("modalWipCompUpdte");
   if (wrap) wrap.dataset.openedAt = String(Date.now());
@@ -45671,7 +45999,7 @@ async function saveWipCompUpdte() {
     }
     closeModalWithBack("modalWipCompUpdte");
     loadTableData().catch(() => {});
-    showToast("Update WIP COMP disimpan");
+    showToast("Data berhasil Di simpan");
   } catch (err) {
     showToast("Gagal menghubungi server saat menyimpan update");
   }
@@ -54335,6 +54663,20 @@ function renderReportStockModalContent() {
   const hasData = !!res.has_data;
 
   if (!hasData) {
+    if (window.ONLINE_VIEWER_MODE) {
+      body.innerHTML = `
+        <div style="padding:24px 18px;border:1px dashed var(--border);border-radius:8px;text-align:center;background:var(--soft);">
+          <div style="font-weight:700;font-size:13.5px;margin-bottom:6px;">Stok Part WIP COMP TSM belum tersedia di Google Sheet</div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:14px;">
+            Rekap stok part nasional (khusus daftar WIP COMP TSM yang ada stok) dikirim otomatis dari APK Utama TSM. Klik tombol di bawah untuk mengambil data terbaru.
+          </div>
+          <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="openReportStockLookup(_reportStockState.query, true)">🔄 Ambil Data dari Google Sheet</button>
+          </div>
+        </div>
+      `;
+      return;
+    }
     body.innerHTML = `
       <div style="padding:24px 18px;border:1px dashed var(--border);border-radius:8px;text-align:center;background:var(--soft);">
         <div style="font-weight:700;font-size:13.5px;margin-bottom:6px;">Data ReportStock belum tersedia</div>
