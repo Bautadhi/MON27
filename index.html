@@ -12764,6 +12764,8 @@ window.__EMBEDDED_BON_SALDO_KAS_HTML__ = "PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9Im
     rmsKudusMap: {},
     rmsKudusMeta: null,
     reportStockIndex: null,
+    absenPsrRows: [],
+    absenPsrGasUrl: (() => { try { return String(localStorage.getItem("absen_psr_gas_url_v1") || "").trim() || "https://script.google.com/macros/s/AKfycbyBhDgykCywVLz0bkKZfnFGiDKmdeYcCZ8rng5eDnkpCJwPdFduZi9eGCEsv_iRCZHs/exec"; } catch { return "https://script.google.com/macros/s/AKfycbyBhDgykCywVLz0bkKZfnFGiDKmdeYcCZ8rng5eDnkpCJwPdFduZi9eGCEsv_iRCZHs/exec"; } })(),
     reportStockPriority: (() => {
       try {
         const key = _isOnlineViewer() ? "tsm_report_stock_priority_online" : "tsm_report_stock_priority";
@@ -18772,6 +18774,9 @@ function nonaktifkanTriggerAsr10SatuJam() {
       mem.reportStockPriority = normalizePriorityPdsLocal(mem.reportStockPriority || []);
     }
     mem.driveUActive = !!(await idbGet("kv", "driveUActive", false));
+    mem.absenPsrRows = await idbGet("kv", "absenPsrRows", []);
+    const savedAbsPsrUrl = await idbGet("kv", "absenPsrGasUrl", "");
+    if (savedAbsPsrUrl && !mem.absenPsrGasUrl) mem.absenPsrGasUrl = _s(savedAbsPsrUrl);
     const savedPrev = await idbGet("kv", "prevPendingTotal", null);
     mem.prevPendingTotal = (typeof savedPrev === "number" && Number.isFinite(savedPrev)) ? savedPrev : null;
     mem.pendingDeltaText = await idbGet("kv", "pendingDeltaText", "");
@@ -26215,6 +26220,23 @@ function nonaktifkanTriggerAsr10SatuJam() {
       return { ok: true, updates: mem.wipCompUpdte || {}, gsheet_sync: syncRes, gsheet_config: gc };
     }
 
+    if (p === "/api/absen_psr") {
+      if (_u(mem.siteCode || "TSM") !== "TSM") {
+        return { ok: false, blocked_non_tsm: true, rows: [], error: "Data Absen PSR khusus untuk login/site TSM." };
+      }
+      const wantSync = u.searchParams.get("sync") === "1";
+      let syncRes = null;
+      if (wantSync) {
+        syncRes = await _pullAbsenPsrRowsLocal(u.searchParams.get("gas_url") || "");
+      }
+      return {
+        ok: true,
+        rows: Array.isArray(mem.absenPsrRows) ? mem.absenPsrRows : [],
+        gas_url: mem.absenPsrGasUrl || "",
+        gsheet_sync: syncRes,
+      };
+    }
+
     if (p === "/api/absensi") {
       const ab = ensureLocalAbsensiState();
       const sh = _s(u.searchParams.get("sheet") || "M ABSEN");
@@ -27903,6 +27925,128 @@ function nonaktifkanTriggerAsr10SatuJam() {
     const res = await postGasBrowser(gc.absensi_gas_url || gc.gas_url, { key: "VBA_ONLY_123456", action: "sync_absensi", sheet: sheetName, data: rows });
     res.pushed_rows = rows.length;
     return res;
+  }
+
+  const ABSEN_PSR_SHEET_URL_LOCAL = "https://docs.google.com/spreadsheets/d/1_qNUeV5wJZEokJ5Wcz5uDWT2VPZqi3vPBuoC-0SuZRs/edit";
+  const DEFAULT_ABSEN_PSR_GAS_URL_LOCAL = "https://script.google.com/macros/s/AKfycbyBhDgykCywVLz0bkKZfnFGiDKmdeYcCZ8rng5eDnkpCJwPdFduZi9eGCEsv_iRCZHs/exec";
+
+  function _normalizeAbsenPsrRowLocal(raw) {
+    if (!raw || typeof raw !== "object") return null;
+    const g = (k, idx) => Array.isArray(raw) ? _s(raw[idx]) : _s(raw[k] ?? raw[k.toLowerCase()]);
+    const id = g("ID", 0);
+    const tanggal = g("TANGGAL", 2);
+    const jam = g("JAM", 3);
+    const nama = _u(g("NAMA_PSR", 5));
+    if (!nama && !tanggal && !id) return null;
+    let fileId = g("FILE_ID", 15);
+    const linkFoto = g("LINK_FOTO", 14);
+    if (!fileId && linkFoto) {
+      const m = linkFoto.match(/\/d\/([a-zA-Z0-9_-]+)/) || linkFoto.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (m) fileId = m[1];
+    }
+    let thumbUrl = Array.isArray(raw) ? "" : _s(raw.THUMB_URL || raw.thumb_url);
+    if (!thumbUrl && fileId) {
+      thumbUrl = `https://drive.google.com/thumbnail?id=${encodeURIComponent(fileId)}&sz=w900`;
+    }
+    const lat = g("LATITUDE", 9);
+    const lng = g("LONGITUDE", 10);
+    const linkMaps = g("LINK_MAPS", 13) || ((lat && lng) ? `https://maps.google.com/?q=${encodeURIComponent(`${lat},${lng}`)}` : "");
+    return {
+      ID: id,
+      WAKTU_SERVER: g("WAKTU_SERVER", 1),
+      TANGGAL: tanggal,
+      JAM: jam,
+      NIK: g("NIK", 4),
+      NAMA_PSR: nama,
+      SITE: _u(g("SITE", 6)) || "TSM",
+      JENIS_ABSEN: _u(g("JENIS_ABSEN", 7)) || "MASUK",
+      LOKASI_TUJUAN: g("LOKASI_TUJUAN", 8),
+      LATITUDE: lat,
+      LONGITUDE: lng,
+      AKURASI_M: g("AKURASI_M", 11),
+      ALAMAT: g("ALAMAT", 12),
+      LINK_MAPS: linkMaps,
+      LINK_FOTO: linkFoto,
+      FILE_ID: fileId,
+      THUMB_URL: thumbUrl,
+      CATATAN: g("CATATAN", 16),
+    };
+  }
+
+  async function _pullAbsenPsrRowsLocal(overrideUrl = "") {
+    const curSite = _u(mem.siteCode || "TSM") || "TSM";
+    if (curSite !== "TSM") {
+      return { ok: false, blocked_non_tsm: true, error: `Khusus login/site TSM (site aktif: ${curSite})` };
+    }
+    let gasUrl = _s(overrideUrl || mem.absenPsrGasUrl || "").trim();
+    if (overrideUrl) {
+      mem.absenPsrGasUrl = gasUrl;
+      try { localStorage.setItem("absen_psr_gas_url_v1", gasUrl); } catch {}
+    }
+    const gc = mem.gsheetConfig || {};
+    const mainGas = _s(gc.wa_read_url || gc.gas_url || gc.wa_gas_url || DEFAULT_REKAP_PDF_GAS_LOCAL).trim();
+    if (!gasUrl && mainGas) {
+      try {
+        const fw = await fetchSheetRowsBrowser(mainGas, gc.master_spreadsheet_url || mainGas, "WA_CONFIG", "get_wa_config_um_nas_data", mainGas, { bypassCooldown: true });
+        const waRows = (fw && fw.payload && Array.isArray(fw.payload.wa_config)) ? fw.payload.wa_config : (Array.isArray(fw?.rows) ? fw.rows : []);
+        for (const wr of waRows) {
+          if (_u(wr?.CONFIG_KEY || wr?.config_key) === "ABSEN_PSR_WEBAPP_URL") {
+            const parsed = JSON.parse(String(wr.VALUE_JSON || wr.value_json || "{}"));
+            if (parsed && parsed.gas_url) {
+              gasUrl = _s(parsed.gas_url).trim();
+              mem.absenPsrGasUrl = gasUrl;
+              try { localStorage.setItem("absen_psr_gas_url_v1", gasUrl); } catch {}
+              break;
+            }
+          }
+        }
+      } catch {}
+    }
+    if (!gasUrl) gasUrl = DEFAULT_ABSEN_PSR_GAS_URL_LOCAL;
+
+    let rawList = null;
+    let sourceUsed = "";
+    let lastErr = "";
+    if (gasUrl) {
+      try {
+        const sep = gasUrl.includes("?") ? "&" : "?";
+        const resp = await _gasFetchBrowser(`${gasUrl}${sep}action=list&key=ABSEN_PSR_2026&_ts=${Date.now()}`, { method: "GET", timeoutMs: 12000, bypassCooldown: true });
+        const text = resp && typeof resp.text === "function" ? await resp.text() : "";
+        const parsed = text ? JSON.parse(text) : null;
+        if (parsed && parsed.ok && Array.isArray(parsed.rows)) {
+          rawList = parsed.rows;
+          sourceUsed = "webapp";
+        } else if (parsed && parsed.error) {
+          lastErr = String(parsed.error);
+        }
+      } catch (e) {
+        lastErr = String(e?.message || e);
+      }
+    }
+
+    if (!rawList) {
+      try {
+        const f = await fetchSheetRowsBrowser(ABSEN_PSR_SHEET_URL_LOCAL, ABSEN_PSR_SHEET_URL_LOCAL, "ABSEN_PSR", "get_absen_psr", "");
+        if (f && f.ok && Array.isArray(f.rows)) {
+          rawList = f.rows;
+          sourceUsed = "sheet_direct";
+        } else if (f && f.error) {
+          lastErr = lastErr || String(f.error);
+        }
+      } catch (e) {
+        lastErr = lastErr || String(e?.message || e);
+      }
+    }
+
+    if (!Array.isArray(rawList)) {
+      return { ok: false, rows: mem.absenPsrRows || [], error: lastErr || "Belum terhubung ke server Absen PSR" };
+    }
+    const norm = rawList.map(_normalizeAbsenPsrRowLocal).filter(Boolean);
+    // Urutkan terbaru di atas jika datang dari pembacaan sheet langsung
+    if (sourceUsed === "sheet_direct") norm.reverse();
+    mem.absenPsrRows = norm;
+    if (!_isOnlineViewer()) await idbSet("kv", "absenPsrRows", norm.slice(0, 500));
+    return { ok: true, count: norm.length, source: sourceUsed, gas_url: gasUrl };
   }
 
   async function _pullAbsensiBrowser(sheetName) {
@@ -31400,6 +31544,31 @@ function nonaktifkanTriggerAsr10SatuJam() {
       return { ok: !!res.ok, updates: mem.wipCompUpdte || {}, gsheet_sync: res };
     }
 
+    if (p === "/api/absen_psr/config") {
+      if (_u(mem.siteCode || "TSM") !== "TSM") {
+        return { ok: false, blocked_non_tsm: true, error: "Khusus login/site TSM" };
+      }
+      const gasUrl = _s(body.gas_url).trim();
+      mem.absenPsrGasUrl = gasUrl;
+      try { localStorage.setItem("absen_psr_gas_url_v1", gasUrl); } catch {}
+      if (!_isOnlineViewer()) await idbSet("kv", "absenPsrGasUrl", gasUrl);
+      let gsPush = null;
+      const gc = mem.gsheetConfig || {};
+      const mainGas = _s(gc.gas_url || gc.wa_gas_url || DEFAULT_REKAP_PDF_GAS_LOCAL).trim();
+      if (mainGas && gasUrl) {
+        gsPush = await postGasBrowser(mainGas, {
+          key: "VBA_ONLY_1234567",
+          action: "sync_wa_config",
+          sheet: "WA_CONFIG",
+          config_key: "ABSEN_PSR_WEBAPP_URL",
+          site: "TSM",
+          updated_at: fmtDateTimeSec(Date.now()),
+          value_json: JSON.stringify({ gas_url: gasUrl, updated_at_ms: Date.now() }),
+        }).catch(() => null);
+      }
+      return { ok: true, gas_url: gasUrl, gsheet_sync: gsPush };
+    }
+
     if (p === "/api/absensi") {
       const ab = ensureLocalAbsensiState();
       const sh = _s(body.sheet || "M ABSEN");
@@ -32724,6 +32893,13 @@ function nonaktifkanTriggerAsr10SatuJam() {
         headerRow1: true,
         rows: mkRows(["No", "NIK", "Nama", "Bagian", "Status"], ab.employees, (e, no) => [
           no, _s(e?.nik), _s(e?.nama), _s(e?.bagian), _s(e?.status),
+        ]),
+      },
+      "ABSEN PSR": {
+        name: "ABSEN PSR",
+        headerRow1: true,
+        rows: mkRows(["No", "Tanggal", "Jam", "NIK", "Nama PSR", "Site", "Jenis", "Keterangan", "Latitude", "Longitude", "Alamat", "Link Maps", "Link Foto"], mem.absenPsrRows, (r, no) => [
+          no, _s(r?.TANGGAL), _s(r?.JAM), _s(r?.NIK), _s(r?.NAMA_PSR), _s(r?.SITE), _s(r?.JENIS_ABSEN), _s(r?.LOKASI_TUJUAN || r?.CATATAN), _s(r?.LATITUDE), _s(r?.LONGITUDE), _s(r?.ALAMAT), _s(r?.LINK_MAPS), _s(r?.LINK_FOTO),
         ]),
       },
     };
@@ -37770,7 +37946,7 @@ async function openWaView(pushHist = true, bypassPsw = false) {
   await _runWithLoader("Memuat MENU WA...", () => loadWaView(), pushHist ? 150 : 0);
 }
 
-const _POPUP_BACK_IDS = ["modalRowDetail", "modalSlaBreakdown", "modalSlaDetail", "modalWipCompUpdte", "modalTableFormMenu", "modalGsheetConfig", "modalPrintConfirm", "modalPswGate", "modalOutputHarian", "modalOutputHarianDetail", "modalOutputEvRules", "modalOutputQtyEdit", "modalOutputDriver", "modalUmNasAddMember", "modalSigPad", "modalDocTempEdit", "modalRekapPdfView", "modalShutdown", "modalGlobalSearch", "modalRusakBerulang", "modalReportStock", "modalReportStockPriority", "modalPipoLookup", "modalAsr10PendingNotif", "modalArtemisAccessReq", "modalArtemisAccessReview", "modalBonKasReview", "modalBonKasUsers", "modalBonKasUserForm"];
+const _POPUP_BACK_IDS = ["modalRowDetail", "modalSlaBreakdown", "modalSlaDetail", "modalWipCompUpdte", "modalTableFormMenu", "modalGsheetConfig", "modalPrintConfirm", "modalPswGate", "modalOutputHarian", "modalOutputHarianDetail", "modalOutputEvRules", "modalOutputQtyEdit", "modalOutputDriver", "modalUmNasAddMember", "modalSigPad", "modalDocTempEdit", "modalRekapPdfView", "modalShutdown", "modalGlobalSearch", "modalRusakBerulang", "modalReportStock", "modalReportStockPriority", "modalPipoLookup", "modalAsr10PendingNotif", "modalArtemisAccessReq", "modalArtemisAccessReview", "modalBonKasReview", "modalBonKasUsers", "modalBonKasUserForm", "modalAbsenPsrPhoto"];
 
 function _syncGlobalSearchHighlight() {
   const m = document.getElementById("modalGlobalSearch");
@@ -50278,7 +50454,8 @@ const _ABSENSI_KODE_MAP = {
 const absensiState = {
   tab: "M ABSEN",
   employees: [],
-  items: { "M ABSEN": [], "ABSEN INDOOR": [], "MASTER LK": [] },
+  items: { "M ABSEN": [], "ABSEN INDOOR": [], "MASTER LK": [], "ABSEN PSR": [] },
+  absenPsrGasUrl: "",
   periode: { start: "", end: "" },
   gsheet_config: null,
 };
@@ -50726,6 +50903,7 @@ function _ensureAbsensiViewDom() {
         <button type="button" class="sla-tab-btn" data-abstab="ABSEN INDOOR" onclick="switchAbsensiTab('ABSEN INDOOR')">Absen Indoor</button>
         <button type="button" class="sla-tab-btn" data-abstab="MASTER LK" onclick="switchAbsensiTab('MASTER LK')">LK / Inap / Lembur</button>
         <button type="button" class="sla-tab-btn" data-abstab="KARYAWAN" onclick="switchAbsensiTab('KARYAWAN')">Data Karyawan</button>
+        <button type="button" class="sla-tab-btn" data-abstab="ABSEN PSR" onclick="switchAbsensiTab('ABSEN PSR')">📸 Absen PSR</button>
       </div>
       <div class="wa-btn-row">
         <button type="button" class="btn btn-sm btn-excel-soft" onclick="downloadAbsensiXlsx()">⬇ Unduh Excel (.xlsx)</button>
@@ -50788,12 +50966,17 @@ function switchAbsensiTab(tabName) {
   });
   if (tabName === "KARYAWAN") {
     renderKaryawanTab();
+  } else if (tabName === "ABSEN PSR") {
+    loadAbsenPsrTab(true);
   } else {
     loadAbsensiData(false);
   }
 }
 
 async function loadAbsensiData(pullOnline = true) {
+  if (absensiState.tab === "ABSEN PSR") {
+    return await loadAbsenPsrTab(pullOnline);
+  }
   const sh = absensiState.tab === "KARYAWAN" ? "M ABSEN" : absensiState.tab;
   const cachedRes = await apiGet(`/api/absensi?sheet=${encodeURIComponent(sh)}`);
   if (cachedRes && cachedRes.ok) {
@@ -50906,6 +51089,7 @@ function onAbsensiKetChange() {
 function renderAbsensiTable() {
   const sh = absensiState.tab;
   if (sh === "KARYAWAN") return;
+  if (sh === "ABSEN PSR") { renderAbsenPsrTableOnly(); return; }
   const tbl = document.getElementById("tblAbsensi");
   if (!tbl) return;
   const q = (document.getElementById("absSearchInp")?.value || "").trim().toLowerCase();
@@ -51053,6 +51237,153 @@ function renderKaryawanTab() {
   `).join("");
   _resetModalPopupTableStates("absensiView");
   _attachModalPopupTables("absensiView");
+}
+
+async function loadAbsenPsrTab(pullOnline = true) {
+  if (String(state.siteCode || "TSM").trim().toUpperCase() !== "TSM") {
+    showToast("Data Absen PSR khusus untuk login TSM.");
+    return;
+  }
+  const cached = await apiGet("/api/absen_psr");
+  if (cached && cached.ok) {
+    absensiState.items["ABSEN PSR"] = cached.rows || [];
+    absensiState.absenPsrGasUrl = cached.gas_url || "";
+  }
+  renderAbsenPsrTab();
+  if (pullOnline) {
+    const syncRes = await apiGet("/api/absen_psr?sync=1");
+    if (syncRes && syncRes.ok) {
+      absensiState.items["ABSEN PSR"] = syncRes.rows || [];
+      absensiState.absenPsrGasUrl = syncRes.gas_url || absensiState.absenPsrGasUrl || "";
+      const gsDot = document.getElementById("absGsheetDot");
+      const gsTxt = document.getElementById("absGsheetText");
+      const okSync = !!(syncRes.gsheet_sync && syncRes.gsheet_sync.ok);
+      if (gsDot) gsDot.className = `gsheet-dot ${okSync ? "ok" : ""}`;
+      if (gsTxt) {
+        gsTxt.textContent = okSync
+          ? `☁ Online Database Absen PSR (${absensiState.items["ABSEN PSR"].length} data)`
+          : `Data Absen PSR (${(syncRes.gsheet_sync && syncRes.gsheet_sync.error) || "Atur URL Web App Absen PSR jika data privat"})`;
+      }
+      renderAbsenPsrTab();
+    }
+  }
+}
+
+async function saveAbsenPsrGasConfig() {
+  const url = String(document.getElementById("absPsrGasUrlInp")?.value || "").trim();
+  const res = await apiPost("/api/absen_psr/config", { gas_url: url });
+  if (res && res.ok) {
+    absensiState.absenPsrGasUrl = res.gas_url || url;
+    showToast("URL Web App Absen PSR disimpan");
+    await loadAbsenPsrTab(true);
+  } else {
+    showToast((res && res.error) || "Gagal menyimpan URL Absen PSR");
+  }
+}
+
+function renderAbsenPsrTab() {
+  const hdr = document.getElementById("absFormHeader");
+  const box = document.getElementById("absFormInputs");
+  const tblTitle = document.getElementById("absTableTitle");
+  const tbl = document.getElementById("tblAbsensi");
+  if (!box || !tbl) return;
+  const rowsAll = Array.isArray(absensiState.items["ABSEN PSR"]) ? absensiState.items["ABSEN PSR"] : [];
+  const prevMonth = document.getElementById("absPsrMonthInp")?.value || "";
+  const prevJenis = document.getElementById("absPsrJenisSel")?.value || "ALL";
+  hdr.textContent = "Data Foto & Lokasi Absen PSR (Khusus TSM)";
+  box.innerHTML = `
+    <div class="form-field"><label>URL Web App Absen PSR (/exec)</label><input id="absPsrGasUrlInp" type="url" value="${escapeHtml(absensiState.absenPsrGasUrl || "")}" placeholder="https://script.google.com/macros/s/.../exec" /></div>
+    <div class="form-field"><label>Bulan</label><input id="absPsrMonthInp" type="month" value="${escapeHtml(prevMonth)}" onchange="renderAbsenPsrTableOnly()" /></div>
+    <div class="form-field"><label>Jenis</label><select id="absPsrJenisSel" onchange="renderAbsenPsrTableOnly()"><option value="ALL"${prevJenis === "ALL" ? " selected" : ""}>Semua</option><option value="MASUK"${prevJenis === "MASUK" ? " selected" : ""}>MASUK</option><option value="PULANG"${prevJenis === "PULANG" ? " selected" : ""}>PULANG</option></select></div>
+    <div style="display:flex;gap:6px;align-items:flex-end;flex-wrap:wrap;">
+      <button type="button" class="btn btn-soft btn-sm" onclick="saveAbsenPsrGasConfig()">💾 Simpan URL</button>
+      <button type="button" class="btn btn-primary btn-sm" onclick="loadAbsenPsrTab(true)">🔄 Ambil Data Absen PSR</button>
+    </div>
+  `;
+  if (tblTitle) tblTitle.textContent = `Riwayat & Foto Absen PSR (${rowsAll.length})`;
+  renderAbsenPsrTableOnly();
+}
+
+function renderAbsenPsrTableOnly() {
+  const tbl = document.getElementById("tblAbsensi");
+  if (!tbl) return;
+  const rowsAll = Array.isArray(absensiState.items["ABSEN PSR"]) ? absensiState.items["ABSEN PSR"] : [];
+  const mFilter = String(document.getElementById("absPsrMonthInp")?.value || "").trim();
+  const jFilter = String(document.getElementById("absPsrJenisSel")?.value || "ALL").trim().toUpperCase();
+  const q = (document.getElementById("absSearchInp")?.value || "").trim().toLowerCase();
+  const filtered = rowsAll.filter((r) => {
+    if (mFilter && !String(r.TANGGAL || "").startsWith(mFilter)) return false;
+    if (jFilter !== "ALL" && String(r.JENIS_ABSEN || "").toUpperCase() !== jFilter) return false;
+    if (q) {
+      const hay = `${r.NAMA_PSR || ""} ${r.NIK || ""} ${r.TANGGAL || ""} ${r.ALAMAT || ""} ${r.LOKASI_TUJUAN || ""}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  window.__absenPsrFilteredRows = filtered;
+  tbl.querySelector("thead").innerHTML = `<tr class="hdr-titles"><th class="col-no" data-pop-no-filter="1">No</th><th>Foto</th><th>Tanggal</th><th>Jam</th><th>Nama PSR</th><th>Site</th><th>Jenis</th><th>Lokasi / Alamat</th><th>Aksi</th></tr>`;
+  tbl.querySelector("tbody").innerHTML = filtered.length
+    ? filtered.map((r, i) => {
+        const thumb = r.THUMB_URL || (r.FILE_ID ? `https://drive.google.com/thumbnail?id=${encodeURIComponent(r.FILE_ID)}&sz=w300` : "");
+        return `
+          <tr style="cursor:pointer;" onclick="openAbsenPsrDetailModal(${i})">
+            <td class="col-no">${i + 1}</td>
+            <td onclick="event.stopPropagation(); openAbsenPsrDetailModal(${i})">${thumb ? `<img src="${escapeHtml(thumb)}" alt="Foto" loading="lazy" style="width:44px;height:44px;object-fit:cover;border-radius:6px;border:1px solid var(--border);vertical-align:middle;" />` : "-"}</td>
+            <td>${escapeHtml(r.TANGGAL || "-")}</td>
+            <td>${escapeHtml(r.JAM || "-")}</td>
+            <td><b>${escapeHtml(r.NAMA_PSR || "-")}</b>${r.NIK ? `<br><small style="color:var(--muted);">${escapeHtml(r.NIK)}</small>` : ""}</td>
+            <td>${escapeHtml(r.SITE || "TSM")}</td>
+            <td><span class="badge-jenis" style="padding:2px 6px;border-radius:999px;font-size:10px;font-weight:800;background:${r.JENIS_ABSEN === "PULANG" ? "#fef3c7" : "#dcfce7"};color:${r.JENIS_ABSEN === "PULANG" ? "#b45309" : "#15803d"};">${escapeHtml(r.JENIS_ABSEN || "-")}</span></td>
+            <td style="max-width:220px;white-space:normal;">${r.LOKASI_TUJUAN ? `<b>${escapeHtml(r.LOKASI_TUJUAN)}</b> • ` : ""}${escapeHtml(r.ALAMAT || `${r.LATITUDE || ""}, ${r.LONGITUDE || ""}`)}</td>
+            <td onclick="event.stopPropagation()" style="white-space:nowrap;">
+              ${r.LINK_MAPS ? `<a class="btn btn-xs btn-soft" href="${escapeHtml(r.LINK_MAPS)}" target="_blank" rel="noopener">🗺 Maps</a> ` : ""}
+              ${r.LINK_FOTO ? `<a class="btn btn-xs btn-soft" href="${escapeHtml(r.LINK_FOTO)}" target="_blank" rel="noopener">🖼 Drive</a>` : ""}
+            </td>
+          </tr>
+        `;
+      }).join("")
+    : `<tr><td colspan="9" style="text-align:center;padding:24px;color:var(--muted);">Belum ada data Absen PSR</td></tr>`;
+  _resetModalPopupTableStates("absensiView");
+  _attachModalPopupTables("absensiView");
+}
+
+function openAbsenPsrDetailModal(idx) {
+  const r = (window.__absenPsrFilteredRows || [])[idx];
+  if (!r) return;
+  let wrap = document.getElementById("modalAbsenPsrPhoto");
+  if (!wrap) {
+    wrap = document.createElement("div");
+    wrap.id = "modalAbsenPsrPhoto";
+    wrap.className = "modal-backdrop";
+    wrap.onclick = (ev) => { if (ev.target === wrap) closeModalWithBack("modalAbsenPsrPhoto"); };
+    wrap.innerHTML = `
+      <div class="modal" style="max-width:540px;">
+        <div class="modal-header">
+          <span id="absPsrModalTitle">Detail Foto Absen PSR</span>
+          <button type="button" class="icon-btn" style="color:var(--text)" onclick="closeModalWithBack('modalAbsenPsrPhoto')">✕</button>
+        </div>
+        <div class="modal-body" id="absPsrModalBody"></div>
+      </div>
+    `;
+    document.body.appendChild(wrap);
+  }
+  const thumb = r.THUMB_URL || (r.FILE_ID ? `https://drive.google.com/thumbnail?id=${encodeURIComponent(r.FILE_ID)}&sz=w1000` : "");
+  document.getElementById("absPsrModalTitle").textContent = `${r.NAMA_PSR || "-"} • ${r.JENIS_ABSEN || "-"}`;
+  document.getElementById("absPsrModalBody").innerHTML = `
+    ${thumb ? `<img src="${escapeHtml(thumb)}" alt="Foto Absen PSR" style="width:100%;max-height:360px;object-fit:contain;background:#0f172a;border-radius:10px;margin-bottom:10px;" />` : ""}
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;margin-bottom:8px;">
+      <div><b>Tanggal / Jam:</b><br>${escapeHtml(r.TANGGAL || "-")} ${escapeHtml(r.JAM || "-")}</div>
+      <div><b>NIK / Site:</b><br>${escapeHtml(r.NIK || "-")} / ${escapeHtml(r.SITE || "-")}</div>
+      <div><b>Keterangan:</b><br>${escapeHtml(r.LOKASI_TUJUAN || r.CATATAN || "-")}</div>
+      <div><b>Koordinat:</b><br>${escapeHtml(r.LATITUDE || "-")}, ${escapeHtml(r.LONGITUDE || "-")} (±${escapeHtml(r.AKURASI_M || "-")}m)</div>
+    </div>
+    <div style="font-size:12px;margin-bottom:10px;"><b>Alamat:</b><br>${escapeHtml(r.ALAMAT || "-")}</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      ${r.LINK_MAPS ? `<a class="btn btn-sm btn-soft" href="${escapeHtml(r.LINK_MAPS)}" target="_blank" rel="noopener">🗺 Buka Maps</a>` : ""}
+      ${r.LINK_FOTO ? `<a class="btn btn-sm btn-primary" href="${escapeHtml(r.LINK_FOTO)}" target="_blank" rel="noopener">🖼 Buka Foto di Drive</a>` : ""}
+    </div>
+  `;
+  openModalWithBack("modalAbsenPsrPhoto");
 }
 
 async function submitKaryawanEntry() {
