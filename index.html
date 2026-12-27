@@ -253,12 +253,15 @@ body[data-online-viewer="1"] .layout:not(.sidebar-collapsed) .main-area {
 .topbar {
   background: var(--surface);
   border-bottom: 1px solid var(--border);
-  padding: 5px 10px;
+  padding: 6px 10px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
   min-height: 36px;
+  overflow: visible !important;
+  position: relative;
+  z-index: 20;
 }
 body:not([data-view="DASHBOARD"]) .topbar {
   display: none !important;
@@ -312,12 +315,110 @@ body:not([data-view="DASHBOARD"]) .rb-view {
 .page-title { font-size: 14px; font-weight: 700; letter-spacing: -0.2px; line-height: 1.2; }
 .page-sub { font-size: 11px; color: var(--muted); line-height: 1.2; }
 
-.topbar-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.topbar-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; overflow: visible !important; }
 .topbar-right > * { order: 1; }
 .topbar-right .theme-toggle-btn { order: 4; }
 .topbar-right .monitor-toggle-btn { order: 5; }
 .topbar-right .drive-u-dot-btn { order: 6; }
-.topbar-right .shutdown-toggle-btn { order: 7; }
+.topbar-right .notif-bell-btn.is-local-bell { order: 7; }
+.topbar-right .shutdown-toggle-btn { order: 8; }
+.topbar .notif-bell-btn.is-online-bell {
+  display: none;
+  position: relative;
+  overflow: visible;
+  width: 32px;
+  min-width: 32px;
+  height: 29px;
+  min-height: 29px;
+  padding: 0;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8px;
+  box-sizing: border-box;
+  outline: 1px solid #111827;
+  outline-offset: 0;
+  box-shadow: inset 0 1px 0 #ffffff, 0 1.5px 0 #111827, 0 2px 4px rgba(15, 23, 42, 0.12);
+  flex-shrink: 0;
+}
+.notif-bell-btn {
+  position: relative !important;
+  overflow: visible !important;
+  color: #f97316 !important;
+}
+.notif-bell-btn svg {
+  display: block;
+  flex-shrink: 0;
+}
+.notif-qty-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 14px;
+  height: 14px;
+  padding: 0 3px;
+  border-radius: 999px;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 11px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.3);
+  pointer-events: none;
+  z-index: 3;
+}
+body[data-theme="dark"] .notif-bell-btn {
+  color: #fb923c !important;
+}
+.notif-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.notif-history-item {
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 9px 11px;
+  background: var(--surface-soft, #f8fafc);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.notif-history-item.is-unread {
+  border-color: rgba(13, 148, 136, 0.45);
+  background: rgba(13, 148, 136, 0.06);
+}
+.notif-history-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 10.5px;
+  color: var(--muted);
+  font-weight: 700;
+}
+.notif-history-msg {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.35;
+  word-break: break-word;
+}
+.notif-history-sub {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.3;
+}
+.notif-history-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 3px;
+}
 .topbar .btn { padding: 4px 10px; font-size: 12px; height: 29px; }
 
 .btn {
@@ -663,6 +764,7 @@ td.col-vis-hidden {
 .dot.green { background: var(--green); box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2); }
 .dot.yellow { background: var(--amber); box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.2); }
 .topbar-right .status-chip.drive-u-dot-btn,
+.topbar-right .status-chip.notif-bell-btn,
 .topbar-right .status-chip.theme-toggle-btn,
 .topbar-right .status-chip.monitor-toggle-btn,
 .topbar-right .status-chip.shutdown-toggle-btn,
@@ -7172,6 +7274,7 @@ body[data-online-viewer="1"] [onclick="openModal('modalInput')"],
 body[data-online-viewer="1"] [onclick="runAction('JABOTO')"],
 body[data-online-viewer="1"] #btnMonitoringToggle,
 body[data-online-viewer="1"] #btnDriveUConnect,
+body[data-online-viewer="1"] #btnNotifBellLocal,
 body[data-online-viewer="1"] #localEmptyBanner,
 body[data-online-viewer="1"] #btnGotwRmsConnect,
 body[data-online-viewer="1"] #btnGotwUpdate,
@@ -7199,6 +7302,7 @@ body[data-online-viewer="1"] #modalOutput.modal-backdrop,
 body[data-online-viewer="1"] #modalBonKasUsers.modal-backdrop,
 body[data-online-viewer="1"] #modalSoPartUsers.modal-backdrop,
 body[data-online-viewer="1"] #modalWipCompUpdte.modal-backdrop,
+body[data-online-viewer="1"] #modalNotifHistory.modal-backdrop,
 body[data-online-viewer="1"] #modalTableFormMenu.modal-backdrop {
   padding: 1mm !important;
   align-items: stretch !important;
@@ -7227,6 +7331,7 @@ body[data-online-viewer="1"] #modalOutput > .modal,
 body[data-online-viewer="1"] #modalBonKasUsers > .modal,
 body[data-online-viewer="1"] #modalSoPartUsers > .modal,
 body[data-online-viewer="1"] #modalWipCompUpdte > .modal,
+body[data-online-viewer="1"] #modalNotifHistory > .modal,
 body[data-online-viewer="1"] #modalTableFormMenu > .modal {
   width: 100% !important;
   min-width: 0 !important;
@@ -7245,27 +7350,35 @@ body[data-online-viewer="1"] #modalGlobalSearch .modal-header {
   gap: 6px;
   padding: 8px 10px;
 }
-body[data-online-viewer="1"] #modalRowDetail .modal-body {
-  padding: 6px !important;
+body[data-online-viewer="1"] #modalRowDetail .modal-body,
+body[data-online-viewer="1"] #modalSlaDetail .modal-body {
+  padding: 5px 1mm !important;
   flex: 1 1 auto !important;
   min-height: 0 !important;
   overflow-x: hidden !important;
   overflow-y: auto !important;
 }
 body[data-online-viewer="1"] #modalRowDetail .row-detail-grid,
-body[data-online-viewer="1"] #modalRowDetail .row-detail-grid.is-rows-6 {
+body[data-online-viewer="1"] #modalRowDetail .row-detail-grid.is-rows-6,
+body[data-online-viewer="1"] #modalSlaDetail .sla-detail-grid {
   width: 100% !important;
   max-width: 100% !important;
   margin: 0 !important;
   grid-template-rows: none !important;
   grid-auto-flow: row !important;
   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 6px !important;
+  align-items: stretch !important;
+  gap: 5px !important;
   box-sizing: border-box !important;
 }
-body[data-online-viewer="1"] #modalRowDetail .row-detail-card {
+body[data-online-viewer="1"] #modalRowDetail .row-detail-card,
+body[data-online-viewer="1"] #modalSlaDetail .sla-kv-item {
   width: 100% !important;
   min-width: 0 !important;
+  height: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
   padding: 7px 9px !important;
   gap: 3px !important;
   border-radius: 7px !important;
@@ -7273,8 +7386,43 @@ body[data-online-viewer="1"] #modalRowDetail .row-detail-card {
   overflow: hidden;
 }
 body[data-online-viewer="1"] #modalRowDetail .row-detail-card.span-2,
-body[data-online-viewer="1"] #modalRowDetail .row-detail-card.span-all {
+body[data-online-viewer="1"] #modalRowDetail .row-detail-card.span-all,
+body[data-online-viewer="1"] #modalRowDetail .row-detail-card.rd-online-wide,
+body[data-online-viewer="1"] #modalSlaDetail .sla-kv-item.rd-online-wide {
   grid-column: 1 / -1 !important;
+}
+body[data-online-viewer="1"] #modalBonKasUsers > .modal,
+body[data-online-viewer="1"] #modalSoPartUsers > .modal {
+  display: flex !important;
+  flex-direction: column !important;
+}
+body[data-online-viewer="1"] #modalBonKasUsers .modal-header,
+body[data-online-viewer="1"] #modalSoPartUsers .modal-header {
+  flex-shrink: 0 !important;
+  padding: 8px 10px !important;
+}
+body[data-online-viewer="1"] #modalBonKasUsers .modal-body,
+body[data-online-viewer="1"] #modalSoPartUsers .modal-body {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  padding: 8px 10px !important;
+}
+body[data-online-viewer="1"] #modalBonKasUsers .modal-body > :not(.table-scroll),
+body[data-online-viewer="1"] #modalSoPartUsers .modal-body > :not(.table-scroll) {
+  flex-shrink: 0 !important;
+}
+body[data-online-viewer="1"] #modalBonKasUsers .table-scroll,
+body[data-online-viewer="1"] #modalSoPartUsers .table-scroll {
+  flex: 1 1 0 !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  height: auto !important;
+  overflow: auto !important;
+  -webkit-overflow-scrolling: touch;
 }
 body[data-online-viewer="1"] #modalRowDetail .row-detail-card .k {
   font-size: 9.5px !important;
@@ -7502,7 +7650,27 @@ body[data-online-viewer="1"] #btnOnlineRefreshAll {
   justify-content: center !important;
   box-sizing: border-box !important;
 }
+body[data-online-viewer="1"] .topbar .notif-bell-btn.is-online-bell {
+  display: inline-flex !important;
+  order: 4;
+  margin-left: 4px;
+}
 @media (max-width: 980px) {
+  body[data-online-viewer="1"] .topbar {
+    padding: 7px 10px !important;
+    overflow: visible !important;
+  }
+  body[data-online-viewer="1"] .topbar-left {
+    order: 0;
+    flex: 1 1 0 !important;
+    width: auto !important;
+    min-width: 0 !important;
+  }
+  body[data-online-viewer="1"] .topbar .notif-bell-btn.is-online-bell {
+    order: 1 !important;
+    margin-left: auto !important;
+    flex-shrink: 0 !important;
+  }
   body[data-online-viewer="1"] .topbar-right {
     order: 2;
     width: 100% !important;
@@ -7925,7 +8093,7 @@ body[data-online-viewer="1"] #gotwView > .table-bar .gotw-badges-subrow {
 
 /* Keep buttons on Row 1 beside the menu title whenever they fit across all menus */
 @media (max-width: 1120px) {
-  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView) > .table-bar,
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView):not(#absensiView) > .table-bar,
   body[data-online-viewer="1"] .co-view > .table-bar {
     display: flex !important;
     flex-wrap: wrap !important;
@@ -7934,19 +8102,23 @@ body[data-online-viewer="1"] #gotwView > .table-bar .gotw-badges-subrow {
     gap: 4px 5px !important;
     padding: 5px 8px !important;
   }
-  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView):not(#gotwView) > .table-bar > .bar-group,
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView):not(#gotwView):not(#absensiView) > .table-bar > .bar-group:not([style*="display: none"]):not([style*="display:none"]),
   body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) #tableActionBtns,
   body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) #suratActionBtns {
     display: contents !important;
   }
-  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView):not(#gotwView) > .table-bar .burger-btn,
-  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView):not(#gotwView) > .table-bar .btn[onclick="goBack()"],
-  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView):not(#gotwView) > .table-bar .view-bar-title,
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView):not(#gotwView):not(#absensiView) > .table-bar > .bar-group[style*="display: none"],
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView):not(#gotwView):not(#absensiView) > .table-bar > .bar-group[style*="display:none"] {
+    display: none !important;
+  }
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView):not(#gotwView):not(#absensiView) > .table-bar .burger-btn,
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView):not(#gotwView):not(#absensiView) > .table-bar .btn[onclick="goBack()"],
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView):not(#gotwView):not(#absensiView) > .table-bar .view-bar-title,
   body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) #btnTableCaseNew {
     order: 1;
   }
-  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView):not(#gotwView) > .table-bar .btn:not([onclick="goBack()"]):not(#btnTableCaseNew):not(#tableResetFilterBtn):not(#tagihanResetFilterBtn):not(#rbResetBtn),
-  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView):not(#gotwView) > .table-bar .wa-topbar-actions {
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView):not(#gotwView):not(#absensiView) > .table-bar .btn:not([onclick="goBack()"]):not(#btnTableCaseNew):not(#tableResetFilterBtn):not(#tagihanResetFilterBtn):not(#rbResetBtn),
+  body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView):not(#gotwView):not(#absensiView) > .table-bar .wa-topbar-actions {
     order: 2;
   }
   body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) #tagihanView > .table-bar > .bar-group:last-child,
@@ -8026,6 +8198,88 @@ body[data-online-viewer="1"] #gotwView > .table-bar .gotw-badges-subrow {
     margin-right: auto !important;
     padding-right: 4px;
   }
+  body[data-online-viewer="1"] #absensiView > .table-bar {
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    gap: 4px !important;
+    overflow-x: auto !important;
+    scrollbar-width: none;
+    padding: 5px 8px !important;
+  }
+  body[data-online-viewer="1"] #absensiView > .table-bar > .bar-group {
+    display: inline-flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 4px !important;
+    flex-shrink: 0 !important;
+  }
+  body[data-online-viewer="1"] #absensiView > .table-bar .view-bar-title {
+    margin-right: 4px !important;
+    padding-right: 2px !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+  body[data-online-viewer="1"] #absensiView > .table-bar .sla-tab-group {
+    order: 2 !important;
+    display: inline-flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    flex-shrink: 0 !important;
+    margin-left: auto !important;
+  }
+  body[data-online-viewer="1"] #absensiView > .table-bar .sla-tab-btn {
+    height: 26px !important;
+    min-height: 26px !important;
+    padding: 0 7px !important;
+    font-size: 10.5px !important;
+    white-space: nowrap !important;
+    flex: 0 0 auto !important;
+  }
+  body[data-online-viewer="1"] #absensiView > .table-bar .wa-btn-row {
+    order: 3 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    flex-shrink: 0 !important;
+  }
+}
+
+body[data-online-viewer="1"] #absensiView > .table-bar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 5px 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+body[data-online-viewer="1"] #absensiView > .table-bar > .bar-group {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+body[data-online-viewer="1"] #absensiView > .table-bar .sla-tab-group {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+body[data-online-viewer="1"] #absensiView > .table-bar .sla-tab-btn {
+  height: 28px;
+  min-height: 28px;
+  padding: 0 9px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+body[data-online-viewer="1"] #absensiView > .table-bar .wa-btn-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
 }
 
 /* Mobile Cash Opname inner layout fix (APK Online only, frame stays 100% locked with .co-scroll scrolling inside) */
@@ -8361,9 +8615,24 @@ body[data-theme="dark"] .um-nas-lock-badge {
   padding: 3px 7px;
   white-space: nowrap;
 }
+#umNasView > .table-bar .um-nas-tab-group {
+  display: inline-flex;
+  align-items: stretch;
+  flex-wrap: nowrap;
+}
+#umNasView > .table-bar .um-nas-tab-group .sla-tab-btn,
 #umNasView > .table-bar .sla-tab-btn {
-  padding: 3px 7px;
+  flex: 1 1 0;
+  min-width: 72px;
+  width: 72px;
+  height: 28px;
+  min-height: 28px;
+  padding: 0 8px;
   font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  justify-content: center;
+  text-align: center;
   white-space: nowrap;
 }
 @media (min-width: 1024px) {
@@ -8437,6 +8706,174 @@ body[data-theme="dark"] .um-data-lock-note {
 .um-rolling-status {
   font-size: 11.5px;
   color: var(--text);
+}
+
+/* Interactive Photo Viewer (Zoom, Rotate, Pan) */
+.pv-wrap {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+.pv-stage {
+  position: relative;
+  width: 100%;
+  height: 340px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #020617;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: default;
+}
+.pv-stage.is-zoomed { cursor: grab; }
+.pv-stage.is-dragging { cursor: grabbing; }
+.pv-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transform-origin: center center;
+  transition: transform 0.12s ease-out;
+  pointer-events: none;
+  will-change: transform;
+}
+.pv-stage.is-dragging .pv-img { transition: none; }
+.pv-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 8px;
+  background: rgba(15, 23, 42, 0.96);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.pv-btn-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.pv-btn {
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.1);
+  color: #f8fafc;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pv-btn:hover { background: rgba(255, 255, 255, 0.2); }
+.pv-btn:active { transform: scale(0.96); }
+.pv-badge {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 800;
+  color: #67e8f9;
+  min-width: 78px;
+  text-align: center;
+}
+.abs-detail-thumb {
+  width: 100%;
+  max-height: clamp(210px, 44dvh, 400px);
+  object-fit: contain;
+  background: #0f172a;
+  border-radius: 10px;
+  margin-bottom: 8px;
+  cursor: zoom-in;
+  display: block;
+}
+#modalAbsenPsrPhoto .modal {
+  max-width: min(820px, 95vw);
+  width: 100%;
+  max-height: calc(100dvh - 18px);
+}
+#modalAbsenPsrPhoto .modal-body {
+  padding: 10px 14px;
+}
+#modalPhotoLightbox .modal {
+  max-width: min(1100px, 96vw);
+  width: 96vw;
+  height: min(92dvh, 860px);
+  max-height: 94dvh;
+  background: #020617;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+#modalPhotoLightbox .modal-body {
+  padding: 0;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.pv-wrap.pv-lightbox {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+}
+.pv-wrap.pv-lightbox .pv-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
+}
+.pv-close-float {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 6;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(15, 23, 42, 0.78);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.um-indoor-row {
+  cursor: pointer;
+}
+.um-indoor-row:hover {
+  background: rgba(37, 99, 235, 0.06);
+}
+.um-indoor-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e40af;
+  font-size: 11px;
+  font-weight: 700;
+}
+.um-indoor-chip-del {
+  border: none;
+  background: transparent;
+  color: #dc2626;
+  font-weight: 800;
+  font-size: 11px;
+  cursor: pointer;
+  padding: 0 2px;
+  line-height: 1;
 }
 
 
@@ -8523,6 +8960,11 @@ body[data-theme="dark"] .um-data-lock-note {
         </div>
       </div>
 
+      <button id="btnNotifBellOnline" type="button" class="status-chip notif-bell-btn is-online-bell" onclick="openNotifHistoryModal()" title="Riwayat Notifikasi" aria-label="Riwayat Notifikasi">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="#fb923c" stroke="#ea580c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0" fill="none"/></svg>
+        <span class="notif-qty-badge" style="display:none;">0</span>
+      </button>
+
       <div id="topbarGlobalSearchWrap" class="topbar-search-wrap" title="Cari semua kata kunci (No Case, No SCL, Nama, HP, Alamat, Seri, Teknisi, Invoice)">
         <svg class="topbar-search-ico" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         <input id="globalSearchInput" type="search" class="topbar-search-input" placeholder="" autocomplete="off"
@@ -8534,6 +8976,10 @@ body[data-theme="dark"] .um-data-lock-note {
       <div class="topbar-right">
         <button id="btnThemeToggle" class="status-chip theme-toggle-btn" onclick="toggleTheme()" title="Ganti ke Tema Terang" aria-label="Ganti Tema"></button>
         <button id="btnDriveUConnect" type="button" class="status-chip drive-u-dot-btn" onclick="connectDriveUClick()" title="Belum konek Drive U — klik untuk hubungkan"><span id="driveUDot" class="dot red"></span></button>
+        <button id="btnNotifBellLocal" type="button" class="status-chip notif-bell-btn is-local-bell" onclick="openNotifHistoryModal()" title="Riwayat Notifikasi" aria-label="Riwayat Notifikasi">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="#fb923c" stroke="#ea580c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0" fill="none"/></svg>
+          <span class="notif-qty-badge" style="display:none;">0</span>
+        </button>
         <select id="psrBtSelect" class="select-sm topbar-psr-select" style="display:none;" onchange="changePsrBtFilter(this.value)" title="Pilih Kode PSR"></select>
         <div class="status-chip topbar-filter-chip">
           <span id="lblFilterBulan" ondblclick="openSiteCodeModal()" style="cursor:pointer;" title="Klik 2x untuk pilih Site Drive U (Aktif: TSM)">Bulan:</span>
@@ -9670,9 +10116,10 @@ body[data-theme="dark"] .um-data-lock-note {
             <span id="umNasMovingPeriodBadge" class="um-nas-period-badge" style="display:none;" title="Periode berjalan UM & LK: tgl 16 bulan lalu s/d tgl 15 bulan berjalan"></span>
             <span id="umNasLockBadge" class="um-nas-lock-badge" style="display:none;" title="Periode sudah lewat dan terkunci (tidak dapat diedit)">🔒 Terkunci</span>
             <span id="umNasGrandTotalBadge" class="um-nas-pink-total" title="Grand Total Keseluruhan UM NAS">Rp 0</span>
-            <div id="umNasTsmTabWrap" class="sla-tab-group" style="display:none;margin-left:2px;">
-              <button type="button" id="btnUmNasTabTable" class="sla-tab-btn active" onclick="switchUmNasSubTab('TABLE')">📋 UM</button>
-              <button type="button" id="btnUmNasTabData" class="sla-tab-btn" onclick="switchUmNasSubTab('DATA')">👥 Data</button>
+            <div id="umNasTsmTabWrap" class="sla-tab-group um-nas-tab-group" style="display:none;margin-left:2px;">
+              <button type="button" id="btnUmNasTabTable" class="sla-tab-btn active" onclick="switchUmNasSubTab('TABLE')">UM</button>
+              <button type="button" id="btnUmNasTabData" class="sla-tab-btn" onclick="switchUmNasSubTab('DATA')">DATA</button>
+              <button type="button" id="btnUmNasTabIndoor" class="sla-tab-btn" onclick="switchUmNasSubTab('INDOOR')">INDOOR</button>
             </div>
           </div>
           <div id="umNasTableActions" class="bar-group">
@@ -9691,9 +10138,14 @@ body[data-theme="dark"] .um-data-lock-note {
             <button type="button" id="btnUmNasDataAdd" class="btn btn-blue btn-sm btn-icon-only" onclick="openUmNasDataEditModal('')" title="Tambah Karyawan" aria-label="Tambah Karyawan"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></button>
             <button type="button" id="btnUmNasDataExport" class="btn btn-soft btn-sm btn-icon-only" onclick="exportUmNasXlsx()" title="Download Excel UM NAS" aria-label="Download Excel">📥</button>
           </div>
+          <div id="umNasIndoorActions" class="bar-group" style="display:none;">
+            <input id="umNasIndoorSearch" type="text" class="search-input" placeholder="Cari NIK / Nama / Tanggal..." oninput="renderUmNasIndoorTable()" />
+            <button type="button" id="btnUmNasIndoorSync" class="btn btn-soft btn-sm btn-icon-only" onclick="syncUmNasNow(true)" title="Sinkronisasi Absen INDOOR" aria-label="Sinkronisasi Absen INDOOR">🔄</button>
+            <button type="button" id="btnUmNasIndoorExport" class="btn btn-soft btn-sm btn-icon-only" onclick="exportUmNasXlsx()" title="Download Excel UM NAS" aria-label="Download Excel">📥</button>
+          </div>
         </div>
         <div id="umNasTablePane" class="table-scroll" style="flex:1;min-height:0;overflow:auto;">
-          <table id="tblUmNas" class="clean-table um-nas-table">
+          <table id="tblUmNas" data-pop-tbl-key="tblUmNas" class="clean-table um-nas-table">
             <thead>
               <tr>
                 <th style="width:62px;">SITE</th>
@@ -9710,7 +10162,7 @@ body[data-theme="dark"] .um-data-lock-note {
                 <th style="min-width:95px;text-align:center;">INSENTIVE</th>
                 <th style="min-width:115px;text-align:center;">TUNJ. PENEMPATAN</th>
                 <th class="um-hdr-grand" style="min-width:115px;text-align:center;">GRAND TOTAL</th>
-                <th id="umNasActTh" class="no-print" style="display:none;width:90px;text-align:center;">Aksi</th>
+                <th id="umNasActTh" data-pop-no-filter="1" class="no-print" style="display:none;width:90px;text-align:center;">Aksi</th>
               </tr>
             </thead>
             <tbody id="umNasTbody"></tbody>
@@ -9718,10 +10170,10 @@ body[data-theme="dark"] .um-data-lock-note {
         </div>
         <div id="umNasDataPane" class="table-scroll" style="display:none;flex:1;min-height:0;overflow:auto;">
           <div id="umNasDataBanner" class="um-data-banner"></div>
-          <table id="tblUmNasData" class="clean-table um-nas-table">
+          <table id="tblUmNasData" data-pop-tbl-key="tblUmNasData" class="clean-table um-nas-table">
             <thead>
               <tr>
-                <th style="width:42px;text-align:center;">No</th>
+                <th class="col-no" data-pop-no-filter="1" style="width:42px;text-align:center;">No</th>
                 <th style="width:95px;">NIK</th>
                 <th style="min-width:165px;">Nama Karyawan</th>
                 <th style="width:105px;">Bagian</th>
@@ -9730,10 +10182,27 @@ body[data-theme="dark"] .um-data-lock-note {
                 <th style="min-width:170px;">Sumber Hitung PP</th>
                 <th style="min-width:140px;text-align:center;">Hari Kerja Periode</th>
                 <th style="width:110px;text-align:center;">PP (Hari)</th>
-                <th style="width:120px;text-align:center;">Aksi</th>
+                <th data-pop-no-filter="1" style="width:120px;text-align:center;">Aksi</th>
               </tr>
             </thead>
             <tbody id="umNasDataTbody"></tbody>
+          </table>
+        </div>
+        <div id="umNasIndoorPane" class="table-scroll" style="display:none;flex:1;min-height:0;overflow:auto;">
+          <div id="umNasIndoorBanner" class="um-data-banner"></div>
+          <table id="tblUmNasIndoor" data-pop-tbl-key="tblUmNasIndoor" class="clean-table um-nas-table">
+            <thead>
+              <tr>
+                <th class="col-no" data-pop-no-filter="1" style="width:42px;text-align:center;">No</th>
+                <th style="width:95px;">NIK</th>
+                <th style="min-width:170px;">Nama Karyawan</th>
+                <th style="width:110px;">Bagian</th>
+                <th style="min-width:220px;">Tanggal Absen INDOOR (Periode Ini)</th>
+                <th style="width:105px;text-align:center;">Indoor (Hari)</th>
+                <th style="width:115px;text-align:center;">LK / PP Akhir</th>
+              </tr>
+            </thead>
+            <tbody id="umNasIndoorTbody"></tbody>
           </table>
         </div>
         <div class="table-foot no-print">
@@ -10752,6 +11221,37 @@ body[data-theme="dark"] .um-data-lock-note {
   </div>
 </div>
 
+<!-- MODAL: INPUT ABSEN INDOOR UM NAS (KURANGI LK) -->
+<div id="modalUmNasIndoorInput" class="modal-backdrop">
+  <div class="modal" style="max-width:420px;">
+    <div class="modal-header">
+      <span id="umIndoorModalTitle">🏢 Input Absen INDOOR</span>
+      <button type="button" class="icon-btn" style="color:var(--text)" onclick="closeModalWithBack('modalUmNasIndoorInput')">✕</button>
+    </div>
+    <div class="modal-body" style="display:flex;flex-direction:column;gap:10px;">
+      <input type="hidden" id="umIndoorEmpKey" />
+      <input type="hidden" id="umIndoorEmpNama" />
+      <input type="hidden" id="umIndoorEmpNik" />
+      <div id="umIndoorEmpBadge" style="padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface-soft);font-size:12.5px;"></div>
+      <div class="form-field" style="margin:0;">
+        <label for="umIndoorDateInp">Tanggal Absen INDOOR *</label>
+        <input id="umIndoorDateInp" type="date" />
+      </div>
+      <div style="font-size:11.5px;color:var(--muted);">
+        * Setiap tanggal Absen INDOOR pada periode berjalan akan otomatis mengurangi nilai <b>LK (PP)</b> karyawan.
+      </div>
+      <div id="umIndoorExistingWrap" style="display:none;">
+        <div style="font-size:11.5px;font-weight:700;margin-bottom:4px;">Tanggal INDOOR Tercatat (Periode Ini):</div>
+        <div id="umIndoorExistingList" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
+        <button type="button" class="btn btn-sm btn-soft" onclick="closeModalWithBack('modalUmNasIndoorInput')">Batal</button>
+        <button type="button" id="btnUmIndoorSave" class="btn btn-sm btn-primary" onclick="submitUmNasIndoorDate()">💾 Simpan</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- MODAL: PROGRESS -->
 <div id="modalProgress" class="modal-backdrop">
   <div class="modal" style="max-width:400px;">
@@ -10783,6 +11283,24 @@ body[data-theme="dark"] .um-data-lock-note {
     <path d="M5 12l7-7 7 7"/>
   </svg>
 </button>
+
+<!-- MODAL: RIWAYAT NOTIFIKASI (LONCENG) -->
+<div id="modalNotifHistory" class="modal-backdrop" onclick="if(event.target===this) closeModalWithBack('modalNotifHistory')">
+  <div class="modal" style="max-width:500px;width:95vw;">
+    <div class="modal-header">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button type="button" class="btn btn-soft btn-sm" onclick="closeModalWithBack('modalNotifHistory')">← Kembali</button>
+        <span>🔔 Riwayat Notifikasi</span>
+        <span id="notifModalCountBadge" class="badge info">0</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <button type="button" id="btnClearNotifHistory" class="btn btn-soft btn-sm btn-icon-only" onclick="clearNotifHistory()" title="Hapus Semua Notifikasi" aria-label="Hapus Semua Notifikasi">🗑</button>
+        <button type="button" class="icon-btn" style="color:var(--text)" onclick="closeModalWithBack('modalNotifHistory')">✕</button>
+      </div>
+    </div>
+    <div id="notifHistoryBody" class="modal-body" style="padding:10px 12px;max-height:70vh;overflow-y:auto;"></div>
+  </div>
+</div>
 
 <div id="toast" class="toast"></div>
 <div id="pdfNotifyStack" class="pdf-notify-stack no-print" aria-live="polite"></div>
@@ -13521,7 +14039,27 @@ window.__EMBEDDED_BON_SALDO_KAS_HTML__ = "PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9Im
         absenByNik.get(nk).add(iso);
       }
     }
-    return { holidaySet, absenByCanon, absenByNik };
+    const indoorByCanon = new Map();
+    const indoorByNik = new Map();
+    for (const row of (ab["ABSEN INDOOR"] || [])) {
+      const vals = Array.isArray(row?.values) ? row.values : [];
+      const nm = _umNasCanonName(vals[0]);
+      const dt = parseDateObj(vals[1]);
+      if (!dt) continue;
+      const iso = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
+      if (iso < startIso || iso > endIso) continue;
+      const item = { row: Number(row?.row || 0), iso, display: fmtDDMMYYYY(dt) };
+      if (nm) {
+        if (!indoorByCanon.has(nm)) indoorByCanon.set(nm, new Map());
+        if (!indoorByCanon.get(nm).has(iso)) indoorByCanon.get(nm).set(iso, item);
+      }
+      const nk = _umNasNormNik(vals[4]);
+      if (nk) {
+        if (!indoorByNik.has(nk)) indoorByNik.set(nk, new Map());
+        if (!indoorByNik.get(nk).has(iso)) indoorByNik.get(nk).set(iso, item);
+      }
+    }
+    return { holidaySet, absenByCanon, absenByNik, indoorByCanon, indoorByNik };
   }
 
   function _collectUmNasAsr10LkDaysLocal(startIso, endIso, siteIn = "TSM") {
@@ -13583,7 +14121,7 @@ window.__EMBEDDED_BON_SALDO_KAS_HTML__ = "PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9Im
       current_non_pp: periodNonPpWho,
       no_pp_days: hrDefaultNoPpDays,
     };
-    const { holidaySet, absenByCanon, absenByNik } = _collectUmNasCalendarSetsLocal(period.startIso, period.endIso);
+    const { holidaySet, absenByCanon, absenByNik, indoorByCanon, indoorByNik } = _collectUmNasCalendarSetsLocal(period.startIso, period.endIso);
     const asr10LkMap = _collectUmNasAsr10LkDaysLocal(period.startIso, period.endIso, curSite);
     const ab = ensureLocalAbsensiState();
 
@@ -13709,12 +14247,30 @@ window.__EMBEDDED_BON_SALDO_KAS_HTML__ = "PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9Im
         for (const d of absenByNik.get(base._nikNorm)) empAbsenSet.add(d);
       }
 
+      const empIndoorMap = new Map();
+      for (const [ik, imap] of indoorByCanon.entries()) {
+        if (_umNasNamesMatch(ik, base.nama)) {
+          for (const [iso, obj] of imap.entries()) {
+            if (!empIndoorMap.has(iso)) empIndoorMap.set(iso, obj);
+          }
+        }
+      }
+      if (base._nikNorm && indoorByNik.has(base._nikNorm)) {
+        for (const [iso, obj] of indoorByNik.get(base._nikNorm).entries()) {
+          if (!empIndoorMap.has(iso)) empIndoorMap.set(iso, obj);
+        }
+      }
+      const indoorEntries = Array.from(empIndoorMap.values()).sort((a, b) => String(a.iso).localeCompare(String(b.iso)));
+      const empIndoorSet = new Set(indoorEntries.map((x) => x.iso));
+
       let totalDays = 0;
       let mingguCnt = 0;
       let liburNasCnt = 0;
       let absenCnt = 0;
       let hariKerjaMasuk = 0;
       let harianNonPpCnt = 0;
+      let indoorWorkdayCnt = 0;
+      let indoorHarianNonOverlapCnt = 0;
       for (let dt = new Date(startDt); dt <= endDt; dt.setDate(dt.getDate() + 1)) {
         totalDays++;
         const iso = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
@@ -13723,7 +14279,12 @@ window.__EMBEDDED_BON_SALDO_KAS_HTML__ = "PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9Im
         if (holidaySet.has(iso)) { liburNasCnt++; continue; }
         if (empAbsenSet.has(iso)) { absenCnt++; continue; }
         hariKerjaMasuk++;
-        if (noPpSet.has(dow)) harianNonPpCnt++;
+        const isNoPpDow = noPpSet.has(dow);
+        if (isNoPpDow) harianNonPpCnt++;
+        if (empIndoorSet.has(iso)) {
+          indoorWorkdayCnt++;
+          if (!isNoPpDow) indoorHarianNonOverlapCnt++;
+        }
       }
       const harianPpHari = Math.max(0, hariKerjaMasuk - harianNonPpCnt);
 
@@ -13738,14 +14299,19 @@ window.__EMBEDDED_BON_SALDO_KAS_HTML__ = "PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9Im
       const manualPpHari = _umNasNum(prof?.manual_pp_hari);
 
       let autoPpHari = 0;
+      let indoorDeductCnt = 0;
       if (lkMode === "FULL") {
-        autoPpHari = hariKerjaMasuk;
+        indoorDeductCnt = indoorWorkdayCnt;
+        autoPpHari = Math.max(0, hariKerjaMasuk - indoorDeductCnt);
       } else if (ppSource === "HARIAN_ROLLING") {
-        autoPpHari = harianPpHari;
+        indoorDeductCnt = indoorHarianNonOverlapCnt;
+        autoPpHari = Math.max(0, harianPpHari - indoorDeductCnt);
       } else if (ppSource === "AUTO_ASR10") {
-        autoPpHari = asr10LkHari;
+        indoorDeductCnt = indoorEntries.length;
+        autoPpHari = Math.max(0, asr10LkHari - indoorDeductCnt);
       } else {
-        autoPpHari = manualPpHari;
+        indoorDeductCnt = indoorEntries.length;
+        autoPpHari = Math.max(0, manualPpHari - indoorDeductCnt);
       }
 
       employees.push({
@@ -13767,6 +14333,9 @@ window.__EMBEDDED_BON_SALDO_KAS_HTML__ = "PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9Im
         minggu_cnt: mingguCnt,
         libur_nas_cnt: liburNasCnt,
         absen_cnt: absenCnt,
+        indoor_cnt: indoorEntries.length,
+        indoor_deduct_cnt: indoorDeductCnt,
+        indoor_dates: indoorEntries,
         hari_kerja_masuk: hariKerjaMasuk,
         harian_non_pp_cnt: harianNonPpCnt,
         harian_pp_hari: harianPpHari,
@@ -13782,15 +14351,16 @@ window.__EMBEDDED_BON_SALDO_KAS_HTML__ = "PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9Im
 
   function _formatUmNasDataModeLabel(de) {
     if (!de) return "";
+    const indNote = Number(de.indoor_deduct_cnt || 0) > 0 ? ` − Indoor ${de.indoor_deduct_cnt}h` : "";
     if (de.auto_rolling_active) {
-      return de.lk_mode === "FULL"
+      return (de.lk_mode === "FULL"
         ? `ROLLING FULL (${de.hari_kerja_masuk}h)`
-        : `ROLLING NON-LK (${de.auto_pp_hari}h)`;
+        : `ROLLING NON-LK (${de.harian_pp_hari}h)`) + indNote;
     }
-    if (de.lk_mode === "FULL") return `FULL (${de.hari_kerja_masuk}h masuk)`;
-    if (de.pp_source === "HARIAN_ROLLING") return `HARIAN (${de.auto_pp_hari}h • Non-LK ${de.harian_non_pp_cnt}h)`;
-    if (de.pp_source === "AUTO_ASR10") return `ASR10 LK (${de.asr10_lk_hari}h)`;
-    return `MANUAL (${de.manual_pp_hari}h)`;
+    if (de.lk_mode === "FULL") return `FULL (${de.hari_kerja_masuk}h masuk)${indNote}`;
+    if (de.pp_source === "HARIAN_ROLLING") return `HARIAN (${de.harian_pp_hari}h • Non-LK ${de.harian_non_pp_cnt}h)${indNote}`;
+    if (de.pp_source === "AUTO_ASR10") return `ASR10 LK (${de.asr10_lk_hari}h)${indNote}`;
+    return `MANUAL (${de.manual_pp_hari}h)${indNote}`;
   }
 
   function _getUmNasDataConfigStampMs(store) {
@@ -13823,14 +14393,109 @@ window.__EMBEDDED_BON_SALDO_KAS_HTML__ = "PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9Im
   }
 
   const UM_NAS_DATA_WA_KEY = "UM_NAS_DATA_CONFIG_TSM";
+  const UM_NAS_INDOOR_WA_KEY = "UM_NAS_INDOOR_TSM";
 
-  function _scheduleUmNasPushLocal(_monthStr = "", opts = {}) {
+  function _normalizeUmNasIndoorRowsListLocal(rawRows) {
+    const out = [];
+    const seen = new Set();
+    for (const r of (Array.isArray(rawRows) ? rawRows : [])) {
+      const vals = Array.isArray(r)
+        ? [_u(r[0]), _s(r[1]), _u(r[2] || "INDOOR") || "INDOOR", _u(r[3] || "DK") || "DK"]
+        : Array.isArray(r?.values)
+          ? [_u(r.values[0]), _s(r.values[1]), _u(r.values[2] || "INDOOR") || "INDOOR", _u(r.values[3] || "DK") || "DK"]
+          : [_u(r?.["NAMA KARYAWAN"] || r?.NAMA || r?.nama), _s(r?.TANGGAL || r?.tgl), _u(r?.KETERANGAN || r?.ket || "INDOOR") || "INDOOR", _u(r?.KODE || r?.kode || "DK") || "DK"];
+      const dt = parseDateObj(vals[1]);
+      if (!vals[0] || !vals[1]) continue;
+      vals[1] = dt ? fmtDDMMYYYY(dt) : _s(vals[1]);
+      const dedupKey = `${_umNasCanonName(vals[0]) || vals[0]}::${vals[1]}`;
+      if (seen.has(dedupKey)) continue;
+      seen.add(dedupKey);
+      out.push({ row: out.length + 2, values: vals });
+    }
+    return out;
+  }
+
+  async function _applyUmNasIndoorWaConfigRowLocal(waRows) {
+    const ab = ensureLocalAbsensiState();
+    const row = (Array.isArray(waRows) ? waRows : []).find((r) => _u(r?.CONFIG_KEY || r?.config_key) === UM_NAS_INDOOR_WA_KEY) || null;
+    if (!row) {
+      return { found: false, changed: false, fetched: 0, remoteMs: 0 };
+    }
+    let remoteCfg = null;
+    try { remoteCfg = JSON.parse(String(row.VALUE_JSON || row.value_json || "{}")); } catch {}
+    if (!remoteCfg || typeof remoteCfg !== "object") {
+      return { found: false, changed: false, fetched: 0, remoteMs: 0 };
+    }
+    const parsed = _normalizeUmNasIndoorRowsListLocal(remoteCfg.rows || remoteCfg.data || []);
+    const remoteMs = Number(remoteCfg.updated_at_ms || 0) || Date.parse(remoteCfg.updated_at || row.UPDATED_AT || "") || 0;
+    const localMs = Number(ab._indoorUpdatedAtMs || 0) || Date.parse(ab._indoorUpdatedAt || "") || 0;
+    const curArr = Array.isArray(ab["ABSEN INDOOR"]) ? ab["ABSEN INDOOR"] : [];
+    const sigOf = (arr) => JSON.stringify((arr || []).map((x) => (Array.isArray(x?.values) ? x.values.slice(0, 4) : [])));
+    const diff = sigOf(parsed) !== sigOf(curArr);
+    const shouldApply = diff && (
+      (_isOnlineViewer() && (!ab._indoorEditedLocal || remoteMs >= localMs))
+      || (!ab._indoorEditedLocal && (!localMs || remoteMs >= localMs || (curArr.length === 0 && parsed.length > 0)))
+      || (remoteMs > localMs)
+    );
+    let changed = false;
+    if (shouldApply) {
+      ab["ABSEN INDOOR"] = parsed;
+      ab._indoorUpdatedAt = _s(remoteCfg.updated_at) || new Date(remoteMs || Date.now()).toISOString();
+      ab._indoorUpdatedAtMs = remoteMs || Date.now();
+      ab._indoorEditedLocal = false;
+      await idbSet("kv", "absensiState", ab).catch(() => {});
+      if (_hasPolySiteData()) _polySiteSet("absensi_state", ab).catch(() => {});
+      changed = true;
+    } else if (!ab._indoorUpdatedAtMs && remoteMs > 0 && !diff) {
+      ab._indoorUpdatedAtMs = remoteMs;
+      if (remoteCfg.updated_at) ab._indoorUpdatedAt = _s(remoteCfg.updated_at);
+    }
+    mem._indoorRemotePulled = true;
+    return { found: true, changed, fetched: parsed.length, remoteMs };
+  }
+
+  async function _pushUmNasIndoorWaConfigBrowser() {
+    const curSite = _u(mem.siteCode || "TSM") || "TSM";
+    if (curSite !== "TSM") return { ok: false, skipped: true, blocked_non_tsm: true, site: curSite };
+    const ab = ensureLocalAbsensiState();
+    const gc = mem.gsheetConfig || {};
+    const gasUrl = _resolveGasExecUrlLocal(gc, "wa_gas_url", "gas_url", "absensi_gas_url", "wip_comp_gas_url");
+    if (!gasUrl) return { ok: false, skipped: true, error: "URL sinkronisasi belum diatur" };
+    const cleanRows = _normalizeUmNasIndoorRowsListLocal(ab["ABSEN INDOOR"] || []).map((r) => r.values);
+    const updatedMs = Number(ab._indoorUpdatedAtMs || 0) || Date.now();
+    const updatedIso = _s(ab._indoorUpdatedAt) || new Date(updatedMs).toISOString();
+    const payloadCfg = {
+      site: curSite,
+      updated_at: updatedIso,
+      updated_at_ms: updatedMs,
+      rows: cleanRows,
+    };
+    const res = await postGasBrowser(gasUrl, {
+      key: "VBA_ONLY_1234567",
+      action: "sync_wa_config",
+      sheet: "WA_CONFIG",
+      config_key: UM_NAS_INDOOR_WA_KEY,
+      site: curSite,
+      updated_at: fmtDateTimeSec(Date.now()),
+      value_json: JSON.stringify(payloadCfg),
+    });
+    if (res && res.ok) {
+      res.pushed_rows = cleanRows.length;
+      addLog("UM_NAS", `Absen INDOOR (${cleanRows.length} data) tersimpan online (1 baris overwrite)`);
+    }
+    _scheduleUmNasPushLocal("", { allowFromOnline: true, delayMs: 40 });
+    return res;
+  }
+
+  function _scheduleUmNasPushLocal(monthStr = "", opts = {}) {
     if (_u(mem.siteCode || "TSM") !== "TSM") return;
+    const mArg = _s(monthStr);
+    if (mArg) mem._umNasLastPushMonth = mArg;
     if (mem._umNasDataPushTimer) clearTimeout(mem._umNasDataPushTimer);
     const delay = Math.max(20, Number(opts?.delayMs ?? 40) || 40);
     mem._umNasDataPushTimer = setTimeout(() => {
       mem._umNasDataPushTimer = null;
-      const p = _pushUmNasDataConfigBrowser({ allowFromOnline: true }).catch(() => {});
+      const p = _pushUmNasDataConfigBrowser({ allowFromOnline: true, month: mArg || mem._umNasLastPushMonth || "" }).catch(() => {});
       mem._lastUmNasPushPromise = p;
     }, delay);
   }
@@ -13838,10 +14503,11 @@ window.__EMBEDDED_BON_SALDO_KAS_HTML__ = "PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9Im
   async function _pushUmNasDataConfigBrowser(_opts = {}) {
     const curSite = _u(mem.siteCode || "TSM") || "TSM";
     if (curSite !== "TSM") return { ok: false, skipped: true, error: "Khusus site TSM" };
-    if (_isOnlineViewer()) return { ok: true, skipped: true, local_only: true };
+    if (_isOnlineViewer() && !(_opts && _opts.allowFromOnline)) return { ok: true, skipped: true, local_only: true };
     const gc = mem.gsheetConfig || {};
     const gasUrl = _resolveGasExecUrlLocal(gc, "wa_gas_url", "gas_url", "absensi_gas_url", "wip_comp_gas_url");
     if (!gasUrl) return { ok: false, skipped: true, error: "URL sinkronisasi belum diatur" };
+    const umSheetUrl = _resolveGasExecUrlLocal(gc, "absensi_gas_url", "gas_url", "wa_gas_url", "wip_comp_gas_url");
     const store = _getUmNasSiteStoreLocal(curSite);
     const updatedAt = _s(store.data_config_updated_at) || new Date().toISOString();
     const payloadCfg = {
@@ -13849,20 +14515,71 @@ window.__EMBEDDED_BON_SALDO_KAS_HTML__ = "PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9Im
       updated_at: updatedAt,
       data_profiles: (store.data_profiles && typeof store.data_profiles === "object") ? store.data_profiles : {},
       harian_rolling: (store.harian_rolling && typeof store.harian_rolling === "object") ? store.harian_rolling : null,
+      overrides: (store.overrides && typeof store.overrides === "object") ? store.overrides : {},
+      members: Array.isArray(store.members) ? store.members : [],
+      deleted_by_month: (store.deleted_by_month && typeof store.deleted_by_month === "object") ? store.deleted_by_month : {},
     };
-    const res = await postGasBrowser(gasUrl, {
-      key: "VBA_ONLY_1234567",
-      action: "sync_wa_config",
-      sheet: "WA_CONFIG",
-      config_key: UM_NAS_DATA_WA_KEY,
-      site: curSite,
-      updated_at: fmtDateTimeSec(Date.now()),
-      value_json: JSON.stringify(payloadCfg),
-    });
-    if (res && res.ok) {
-      addLog("UM_NAS", `Pengaturan Data UM LK/PP (${Object.keys(payloadCfg.data_profiles).length} profil) tersinkron`);
+    const reqMonth = _s(_opts?.month || mem._umNasLastPushMonth || "");
+    const rep = computeUmNasLocal(reqMonth);
+    const effMonth = _s(rep?.month || reqMonth || "ALL");
+    const periodeLbl = _s(rep?.moving_period?.label || rep?.month_label || effMonth);
+    const nowStamp = fmtDateTimeSec(Date.now());
+    const sheetRows = (Array.isArray(rep?.rows) ? rep.rows : []).map((r) => ({
+      site: _u(r.site || curSite) || curSite,
+      bulan: effMonth,
+      periode: periodeLbl,
+      nik: _s(r.nik),
+      nama: _s(r.nama),
+      jabatan: _s(r.jabatan || "INDOOR"),
+      output_unit: _umNasNum(r.output_unit),
+      inap_hari: _umNasNum(r.inap_hari),
+      inap_rp: _umNasNum(r.inap_rp),
+      pp_hari: _umNasNum(r.pp_hari),
+      pp_rp: _umNasNum(r.pp_rp),
+      total_um: _umNasNum(r.total_um),
+      u_lembur: _umNasNum(r.u_lembur),
+      insentif: _umNasNum(r.insentif),
+      tunj_penempatan: _umNasNum(r.tunj_penempatan),
+      grand_total: _umNasNum(r.grand_total),
+      sumber_pp: _s(r.data_mode_label || (r.manual_pp_hari ? "MANUAL" : "")),
+      updated_at: nowStamp,
+    }));
+
+    const [srWa, srUm] = await Promise.allSettled([
+      postGasBrowser(gasUrl, {
+        key: "VBA_ONLY_1234567",
+        action: "sync_wa_config",
+        sheet: "WA_CONFIG",
+        config_key: UM_NAS_DATA_WA_KEY,
+        site: curSite,
+        updated_at: nowStamp,
+        value_json: JSON.stringify(payloadCfg),
+      }),
+      postGasBrowser(umSheetUrl, {
+        key: "VBA_ONLY_1234567",
+        action: "sync_um_nas",
+        sheet: "UM_NAS",
+        site: curSite,
+        month: effMonth,
+        periode: periodeLbl,
+        updated_at: updatedAt,
+        rows: sheetRows,
+        config_store: payloadCfg,
+      }),
+    ]);
+    const rWa = srWa.status === "fulfilled" ? srWa.value : { ok: false, error: String(srWa.reason?.message || srWa.reason) };
+    const rUm = srUm.status === "fulfilled" ? srUm.value : { ok: false, error: String(srUm.reason?.message || srUm.reason) };
+    const okAny = !!(rWa?.ok || rUm?.ok);
+    if (okAny) {
+      addLog("UM_NAS", `UM NAS (${sheetRows.length} baris, ${Object.keys(payloadCfg.data_profiles).length} profil) tersinkron ke Sheet UM_NAS & WA_CONFIG`);
     }
-    return res;
+    return {
+      ok: okAny,
+      wa_config_res: rWa,
+      um_nas_sheet_res: rUm,
+      pushed_rows: sheetRows.length,
+      error: okAny ? "" : (rUm?.error || rWa?.error || "Gagal mengirim UM NAS ke Spreadsheet"),
+    };
   }
 
   async function _pushUmNasBrowser(monthStr = "", opts = {}) {
@@ -13882,21 +14599,29 @@ window.__EMBEDDED_BON_SALDO_KAS_HTML__ = "PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9Im
     const rows = (f.payload && Array.isArray(f.payload.wa_config))
       ? f.payload.wa_config
       : (Array.isArray(f.rows) ? f.rows : []);
+    let changed = false;
+    const indRes = await _applyUmNasIndoorWaConfigRowLocal(rows);
+    if (indRes.found) {
+      if (indRes.changed) changed = true;
+    } else {
+      const inPull = await _pullAbsensiBrowser("ABSEN INDOOR").catch(() => null);
+      if (inPull && inPull.ok && (inPull.fetched || 0) > 0) changed = true;
+    }
     const row = rows.find((r) => _u(r?.CONFIG_KEY || r?.config_key) === UM_NAS_DATA_WA_KEY) || null;
     if (!row) {
-      return { ok: true, changed: false, fetched: 0, has_remote_config: false, remote_ms: 0 };
+      return { ok: true, changed, fetched: 0, has_remote_config: false, has_remote_indoor: !!indRes.found, indoor_remote_ms: Number(indRes.remoteMs || 0), remote_ms: 0 };
     }
     let remoteCfg = null;
     try { remoteCfg = JSON.parse(String(row.VALUE_JSON || row.value_json || "{}")); } catch {}
     if (!remoteCfg || typeof remoteCfg !== "object") {
-      return { ok: true, changed: false, fetched: 0, has_remote_config: false, remote_ms: 0 };
+      return { ok: true, changed, fetched: 0, has_remote_config: false, has_remote_indoor: !!indRes.found, indoor_remote_ms: Number(indRes.remoteMs || 0), remote_ms: 0 };
     }
     const store = _getUmNasSiteStoreLocal(curSite);
     const remoteMs = Date.parse(remoteCfg.updated_at || row.UPDATED_AT || "") || 0;
     const localMs = _getUmNasDataConfigStampMs(store);
-    const isLocalEmpty = !Object.keys(store.data_profiles || {}).length && !store.harian_rolling;
-    let changed = false;
-    if ((isLocalEmpty && (Object.keys(remoteCfg.data_profiles || {}).length || remoteCfg.harian_rolling)) || (remoteMs > localMs)) {
+    const isLocalEmpty = !Object.keys(store.data_profiles || {}).length && !store.harian_rolling && !Object.keys(store.overrides || {}).length && !(store.members || []).length;
+    const hasRemotePayload = !!(Object.keys(remoteCfg.data_profiles || {}).length || remoteCfg.harian_rolling || Object.keys(remoteCfg.overrides || {}).length || (Array.isArray(remoteCfg.members) && remoteCfg.members.length));
+    if ((isLocalEmpty && hasRemotePayload) || (remoteMs > localMs)) {
       if (remoteCfg.data_profiles && typeof remoteCfg.data_profiles === "object") {
         store.data_profiles = remoteCfg.data_profiles;
         for (const pk of Object.keys(store.data_profiles)) {
@@ -13908,6 +14633,15 @@ window.__EMBEDDED_BON_SALDO_KAS_HTML__ = "PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9Im
       if (remoteCfg.harian_rolling && typeof remoteCfg.harian_rolling === "object") {
         store.harian_rolling = remoteCfg.harian_rolling;
       }
+      if (remoteCfg.overrides && typeof remoteCfg.overrides === "object") {
+        store.overrides = remoteCfg.overrides;
+      }
+      if (Array.isArray(remoteCfg.members)) {
+        store.members = remoteCfg.members;
+      }
+      if (remoteCfg.deleted_by_month && typeof remoteCfg.deleted_by_month === "object") {
+        store.deleted_by_month = remoteCfg.deleted_by_month;
+      }
       if (remoteCfg.updated_at) store.data_config_updated_at = remoteCfg.updated_at;
       store._dataCfgEditedAt = remoteMs || Date.now();
       await _saveUmNasStateLocal(false, false);
@@ -13918,6 +14652,8 @@ window.__EMBEDDED_BON_SALDO_KAS_HTML__ = "PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9Im
       changed,
       fetched: Object.keys(remoteCfg.data_profiles || {}).length,
       has_remote_config: true,
+      has_remote_indoor: !!indRes.found,
+      indoor_remote_ms: Number(indRes.remoteMs || 0),
       remote_ms: remoteMs,
     };
   }
@@ -14420,7 +15156,7 @@ window.__EMBEDDED_BON_SALDO_KAS_HTML__ = "PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9Im
         }
       }
     }
-    return await _finalizeUmNasMutationLocal(effMonth, body);
+    return await _finalizeUmNasMutationLocal(effMonth, { ...(body || {}), sync_data_config: true });
   }
 
   async function saveUmNasDataProfileLocal(body = {}) {
@@ -14663,13 +15399,15 @@ window.__EMBEDDED_BON_SALDO_KAS_HTML__ = "PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9Im
       inap_rp: inapRp,
       pp_hari: ppHari,
       pp_rp: ppRp,
+      manual_pp_hari: ppHari > 0,
+      manual_pp_rp: body.pp_rp !== undefined && body.pp_rp !== "",
       u_lembur: _umNasNum(body.u_lembur),
       insentif: _umNasNum(body.insentif),
       tunj_penempatan: _umNasNum(body.tunj_penempatan),
     };
     store.members.push(member);
     store.overrides[`${effMonth}|${member.id}`] = { ...member };
-    return await _finalizeUmNasMutationLocal(effMonth, body, { added: member });
+    return await _finalizeUmNasMutationLocal(effMonth, { ...(body || {}), sync_data_config: true }, { added: member });
   }
 
   async function deleteUmNasRowLocal(body = {}) {
@@ -14688,7 +15426,7 @@ window.__EMBEDDED_BON_SALDO_KAS_HTML__ = "PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9Im
       if (Array.isArray(store.deleted_by_month[effMonth])) {
         store.deleted_by_month[effMonth] = store.deleted_by_month[effMonth].filter((x) => x !== rid);
       }
-      return await _finalizeUmNasMutationLocal(effMonth, body);
+      return await _finalizeUmNasMutationLocal(effMonth, { ...(body || {}), sync_data_config: true });
     }
     const custIdx = store.members.findIndex((m) => m && m.id === rid);
     if (custIdx >= 0) {
@@ -14698,7 +15436,7 @@ window.__EMBEDDED_BON_SALDO_KAS_HTML__ = "PCFkb2N0eXBlIGh0bWw+CjxodG1sIGxhbmc9Im
       if (!store.deleted_by_month[effMonth].includes(rid)) store.deleted_by_month[effMonth].push(rid);
     }
     delete store.overrides[`${effMonth}|${rid}`];
-    return await _finalizeUmNasMutationLocal(effMonth, body);
+    return await _finalizeUmNasMutationLocal(effMonth, { ...(body || {}), sync_data_config: true });
   }
 
   function isStatusBatalRec(rec) {
@@ -26333,10 +27071,15 @@ function nonaktifkanTriggerAsr10SatuJam() {
       if (u.searchParams.get("sync") === "1" && curSite === "TSM") {
         syncRes = await _pullUmNasBrowser(m).catch((e) => ({ ok: false, error: String(e?.message || e) }));
         const store = _getUmNasSiteStoreLocal(curSite);
-        const localHasCfg = Object.keys(store.data_profiles || {}).length > 0 || !!store.harian_rolling;
+        const localHasCfg = Object.keys(store.data_profiles || {}).length > 0 || !!store.harian_rolling || Object.keys(store.overrides || {}).length > 0 || (store.members || []).length > 0 || Object.keys(store.deleted_by_month || {}).length > 0;
         const localCfgMs = _getUmNasDataConfigStampMs(store);
         if (!_isOnlineViewer() && localHasCfg && syncRes && syncRes.ok && !syncRes.skipped_unauth && (!syncRes.has_remote_config || localCfgMs > (syncRes.remote_ms || 0))) {
           syncRes.auto_push = await _pushUmNasDataConfigBrowser().catch((e) => ({ ok: false, error: String(e?.message || e) }));
+        }
+        const abInd = ensureLocalAbsensiState();
+        const localInMs = Number(abInd._indoorUpdatedAtMs || 0) || Date.parse(abInd._indoorUpdatedAt || "") || 0;
+        if (!_isOnlineViewer() && syncRes && syncRes.ok && !syncRes.skipped_unauth && ((abInd["ABSEN INDOOR"] || []).length > 0 || abInd._indoorEditedLocal) && (!syncRes.has_remote_indoor || localInMs > (syncRes.indoor_remote_ms || 0))) {
+          syncRes.auto_push_indoor = await _pushUmNasIndoorWaConfigBrowser().catch((e) => ({ ok: false, error: String(e?.message || e) }));
         }
       }
       const rep = computeUmNasLocal(m);
@@ -27919,8 +28662,11 @@ function nonaktifkanTriggerAsr10SatuJam() {
     if (_hasPolySiteData()) {
       await _polySiteSet("absensi_state", ab);
     }
+    if (sheetName === "ABSEN INDOOR") {
+      return await _pushUmNasIndoorWaConfigBrowser();
+    }
     const gc = mem.gsheetConfig || {};
-    const colCnt = sheetName === "ABSEN INDOOR" ? 4 : 5;
+    const colCnt = 5;
     const rows = (ab[sheetName] || []).map((r) => (r.values || []).slice(0, colCnt));
     const res = await postGasBrowser(gc.absensi_gas_url || gc.gas_url, { key: "VBA_ONLY_123456", action: "sync_absensi", sheet: sheetName, data: rows });
     res.pushed_rows = rows.length;
@@ -28055,6 +28801,22 @@ function nonaktifkanTriggerAsr10SatuJam() {
       return { ok: false, skipped: true, blocked_non_tsm: true, site: curSite, error: `Khusus site TSM (site aktif: ${curSite}).` };
     }
     const gc = mem.gsheetConfig || {};
+    if (sheetName === "ABSEN INDOOR") {
+      const waGas = _s(gc.wa_read_url || gc.gas_url || gc.wa_gas_url || gc.absensi_read_url || DEFAULT_REKAP_PDF_GAS_LOCAL).trim();
+      if (waGas) {
+        const fw = await fetchSheetRowsBrowser(waGas, gc.master_spreadsheet_url || waGas, "WA_CONFIG", "get_wa_config_um_nas_data", waGas, { bypassCooldown: true }).catch(() => null);
+        if (fw && fw.ok && _isAuthSheetRespLocal(fw, "WA_CONFIG", ["wa_config"])) {
+          const waRows = (fw.payload && Array.isArray(fw.payload.wa_config))
+            ? fw.payload.wa_config
+            : (Array.isArray(fw.rows) ? fw.rows : []);
+          const indRes = await _applyUmNasIndoorWaConfigRowLocal(waRows);
+          if (indRes.found) {
+            const abNow = ensureLocalAbsensiState();
+            return { ok: true, fetched: indRes.fetched, added: indRes.changed ? indRes.fetched : 0, total: (abNow["ABSEN INDOOR"] || []).length, source: "WA_CONFIG:UM_NAS_INDOOR_TSM" };
+          }
+        }
+      }
+    }
     const f = await fetchSheetRowsBrowser(gc.absensi_read_url || gc.gas_url, gc.master_spreadsheet_url || gc.gas_url, sheetName, "get_absensi", gc.absensi_gas_url || gc.gas_url);
     if (!f.ok) {
       addLog("Absensi", `Gagal tarik ${sheetName}: ${f.error || "unknown"}`);
@@ -28098,6 +28860,9 @@ function nonaktifkanTriggerAsr10SatuJam() {
       else if (sheetName === "ABSEN INDOOR") vals = [_s(r["NAMA KARYAWAN"] || r.NAMA), _s(r.TANGGAL), _s(r.KETERANGAN) || "INDOOR", _s(r.KODE) || "DK"];
       else vals = [_s(r["NAMA KARYAWAN"] || r.NAMA), _s(r.TANGGAL), _s(r.LK), _s(r.INAP), _s(r.LEMBUR)];
       if (vals.some(Boolean)) parsed.push({ row: parsed.length + 2, values: vals });
+    }
+    if (sheetName === "ABSEN INDOOR" && parsed.length === 0 && Array.isArray(ab[sheetName]) && ab[sheetName].length > 0 && ab._indoorEditedLocal) {
+      return { ok: true, fetched: 0, added: 0, total: ab[sheetName].length, preserved_local: true };
     }
     ab[sheetName] = parsed;
     await idbSet("kv", "absensiState", ab);
@@ -31611,10 +32376,23 @@ function nonaktifkanTriggerAsr10SatuJam() {
           await _pullAbsensiBrowser(sh);
         }
         if (!ab[sh]) ab[sh] = [];
-        const nextRow = (ab[sh].reduce((m, x) => Math.max(m, x.row || 1), 1)) + 1;
-        ab[sh].push({ row: nextRow, values: rowVals });
-        await idbSet("kv", "absensiState", ab);
-        if (!body.skip_gsheet) gsRes = await _pushAbsensiBrowser(sh);
+        const isDupIndoor = sh === "ABSEN INDOOR" && ab[sh].some((x) => {
+          const xv = Array.isArray(x?.values) ? x.values : [];
+          const xDt = parseDateObj(xv[1]);
+          return _umNasNamesMatch(xv[0], nama) && (xDt ? fmtDDMMYYYY(xDt) : _s(xv[1])) === tgl;
+        });
+        if (!isDupIndoor) {
+          const nextRow = (ab[sh].reduce((m, x) => Math.max(m, x.row || 1), 1)) + 1;
+          ab[sh].push({ row: nextRow, values: rowVals });
+          if (sh === "ABSEN INDOOR") {
+            ab._indoorUpdatedAtMs = Date.now();
+            ab._indoorUpdatedAt = new Date(ab._indoorUpdatedAtMs).toISOString();
+            ab._indoorEditedLocal = true;
+          }
+          await idbSet("kv", "absensiState", ab);
+          if (_hasPolySiteData()) _polySiteSet("absensi_state", ab).catch(() => {});
+        }
+        if (!body.skip_gsheet && !isDupIndoor) gsRes = await _pushAbsensiBrowser(sh);
 
         const wc = ensureLocalWaConfig();
         if (sh === "M ABSEN" && wc.absensi_cuti?.enabled && !body.skip_wa) {
@@ -31647,7 +32425,13 @@ function nonaktifkanTriggerAsr10SatuJam() {
         }
       } else if (op === "delete") {
         ab[sh] = (ab[sh] || []).filter((x) => Number(x.row) !== Number(body.row));
+        if (sh === "ABSEN INDOOR") {
+          ab._indoorUpdatedAtMs = Date.now();
+          ab._indoorUpdatedAt = new Date(ab._indoorUpdatedAtMs).toISOString();
+          ab._indoorEditedLocal = true;
+        }
         await idbSet("kv", "absensiState", ab);
+        if (_hasPolySiteData()) _polySiteSet("absensi_state", ab).catch(() => {});
         if (!body.skip_gsheet) gsRes = await _pushAbsensiBrowser(sh);
       }
       return { ok: true, sheet: sh, items: (ab[sh] || []).slice().reverse().slice(0, 1000), employees: ab.employees, periode: ab.periode, gsheet_sync: gsRes, wa_sync: waRes };
@@ -31955,10 +32739,18 @@ function nonaktifkanTriggerAsr10SatuJam() {
       if (curSite === "TSM") {
         pullRes = await _pullUmNasBrowser(effM).catch((e) => ({ ok: false, error: String(e?.message || e) }));
         const store = _getUmNasSiteStoreLocal(curSite);
-        const localHasCfg = Object.keys(store.data_profiles || {}).length > 0 || !!store.harian_rolling;
+        const repNow = computeUmNasLocal(effM);
+        const localHasCfg = Object.keys(store.data_profiles || {}).length > 0 || !!store.harian_rolling || Object.keys(store.overrides || {}).length > 0 || (store.members || []).length > 0 || Object.keys(store.deleted_by_month || {}).length > 0 || (repNow?.rows || []).length > 0;
         const localCfgMs = _getUmNasDataConfigStampMs(store);
         if (!_isOnlineViewer() && localHasCfg && (!pullRes?.has_remote_config || localCfgMs >= (pullRes?.remote_ms || 0))) {
-          pushRes = await _pushUmNasDataConfigBrowser().catch((e) => ({ ok: false, error: String(e?.message || e) }));
+          pushRes = await _pushUmNasDataConfigBrowser({ month: effM }).catch((e) => ({ ok: false, error: String(e?.message || e) }));
+        }
+        const abIndSync = ensureLocalAbsensiState();
+        const localInMsSync = Number(abIndSync._indoorUpdatedAtMs || 0) || Date.parse(abIndSync._indoorUpdatedAt || "") || 0;
+        if (!pullRes?.has_remote_indoor && (abIndSync["ABSEN INDOOR"] || []).length > 0) {
+          await _pushUmNasIndoorWaConfigBrowser().catch(() => {});
+        } else if (!_isOnlineViewer() && ((abIndSync["ABSEN INDOOR"] || []).length > 0 || abIndSync._indoorEditedLocal) && localInMsSync > (pullRes?.indoor_remote_ms || 0)) {
+          await _pushUmNasIndoorWaConfigBrowser().catch(() => {});
         }
       }
       const rep = computeUmNasLocal(effM);
@@ -32904,7 +33696,7 @@ function nonaktifkanTriggerAsr10SatuJam() {
       },
     };
     const reqKey = _u(activeSheet || "M ABSEN");
-    const order = ["M ABSEN", "ABSEN INDOOR", "MASTER LK", "KARYAWAN"];
+    const order = ["M ABSEN", "ABSEN PSR", "KARYAWAN"];
     order.sort((a, b) => (a === reqKey ? -1 : b === reqKey ? 1 : 0));
     const sheets = order.map((k) => sheetDefs[k]);
     const site = _u(mem.siteCode || "TSM") || "TSM";
@@ -36294,12 +37086,143 @@ const state = {
   },
 };
 
-function showToast(msg, durationMs = 3500) {
+const _NOTIF_MAX_HISTORY = 80;
+const _notifHistory = [];
+let _notifUnreadCount = 0;
+let _notifSeq = 0;
+const _seenFloatingNotifyKeys = new Set();
+
+function _fmtNotifNowTime() {
+  try {
+    const d = new Date();
+    const p = (n) => String(n).padStart(2, "0");
+    return `${p(d.getDate())}/${p(d.getMonth() + 1)} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+  } catch {
+    return "-";
+  }
+}
+
+function _updateNotifBellBadges() {
+  const cnt = Math.max(0, Number(_notifUnreadCount) || 0);
+  const label = cnt > 99 ? "99+" : String(cnt);
+  document.querySelectorAll(".notif-qty-badge").forEach((el) => {
+    el.textContent = label;
+    el.style.display = cnt > 0 ? "inline-flex" : "none";
+  });
+  const modBadge = document.getElementById("notifModalCountBadge");
+  if (modBadge) modBadge.textContent = String(_notifHistory.length);
+}
+
+function _recordAppNotification(entry) {
+  const msg = String(entry?.title || entry?.msg || "").trim();
+  if (!msg) return;
+  const dedupeKey = entry?.dedupeKey ? String(entry.dedupeKey) : "";
+  if (dedupeKey && _notifHistory.some((it) => it.dedupeKey === dedupeKey)) {
+    return;
+  }
+  const modalOpen = !!document.getElementById("modalNotifHistory")?.classList?.contains("open");
+  _notifHistory.unshift({
+    id: ++_notifSeq,
+    dedupeKey,
+    time: _fmtNotifNowTime(),
+    kind: String(entry?.kind || "TOAST"),
+    title: msg,
+    sub: String(entry?.sub || "").trim(),
+    unread: !modalOpen,
+    pdfRow: entry?.pdfRow || null,
+    kaSite: entry?.kaSite || "",
+    bonId: entry?.bonId || "",
+  });
+  if (_notifHistory.length > _NOTIF_MAX_HISTORY) {
+    _notifHistory.length = _NOTIF_MAX_HISTORY;
+  }
+  if (!modalOpen) _notifUnreadCount += 1;
+  _updateNotifBellBadges();
+  if (modalOpen) renderNotifHistoryModal();
+}
+
+function _scheduleFloatingNotifyAutoHide(card, uniqKey, delayMs = 2000) {
+  if (!card) return;
+  if (uniqKey) _seenFloatingNotifyKeys.add(String(uniqKey));
+  if (card._autoHideTimer) clearTimeout(card._autoHideTimer);
+  card._autoHideTimer = setTimeout(() => {
+    if (card && card.parentNode) card.remove();
+  }, delayMs);
+}
+
+function renderNotifHistoryModal() {
+  const body = document.getElementById("notifHistoryBody");
+  _updateNotifBellBadges();
+  if (!body) return;
+  if (!_notifHistory.length) {
+    body.innerHTML = `<div style="text-align:center;padding:28px 14px;color:var(--muted);font-size:12.5px;">Belum ada notifikasi yang masuk pada sesi ini.</div>`;
+    return;
+  }
+  body.innerHTML = `<div class="notif-history-list">${_notifHistory.map((it) => {
+    let actHtml = "";
+    if (it.kind === "PDF" && it.pdfRow) {
+      actHtml = `<div class="notif-history-actions"><button type="button" class="btn btn-sm btn-primary" onclick="_openNotifAction(${it.id}, 'PDF')">👁 Lihat PDF</button></div>`;
+    } else if (it.kind === "ARTEMIS_ACCESS" && it.kaSite) {
+      actHtml = `<div class="notif-history-actions"><button type="button" class="btn btn-sm btn-primary" onclick="_openNotifAction(${it.id}, 'KA')">TERIMA / TOLAK</button></div>`;
+    } else if (it.kind === "BON_KAS" && it.bonId) {
+      actHtml = `<div class="notif-history-actions"><button type="button" class="btn btn-sm btn-primary" onclick="_openNotifAction(${it.id}, 'BON')">📋 Proses Bon Kas</button></div>`;
+    }
+    const kindLbl = it.kind === "PDF" ? "PDF Surat" : (it.kind === "ARTEMIS_ACCESS" ? "Akses Edit" : (it.kind === "BON_KAS" ? "Bon Saldo Kas" : "Info"));
+    return `
+      <div class="notif-history-item${it.unread ? " is-unread" : ""}">
+        <div class="notif-history-top">
+          <span>${escapeHtml(kindLbl)}</span>
+          <span>${escapeHtml(it.time)}</span>
+        </div>
+        <div class="notif-history-msg">${escapeHtml(it.title)}</div>
+        ${it.sub ? `<div class="notif-history-sub">${escapeHtml(it.sub)}</div>` : ""}
+        ${actHtml}
+      </div>
+    `;
+  }).join("")}</div>`;
+}
+
+function _openNotifAction(id, actionType) {
+  const item = _notifHistory.find((x) => x.id === id);
+  if (!item) return;
+  closeModalWithBack("modalNotifHistory");
+  if (actionType === "PDF" && item.pdfRow) {
+    viewRekapPdfItem(item.pdfRow);
+  } else if (actionType === "KA" && item.kaSite) {
+    openArtemisAccessReviewModal(item.kaSite);
+  } else if (actionType === "BON" && item.bonId) {
+    openBonKasReviewModal(item.bonId);
+  }
+}
+
+function openNotifHistoryModal() {
+  _notifUnreadCount = 0;
+  renderNotifHistoryModal();
+  _notifHistory.forEach((it) => { it.unread = false; });
+  openModalWithBack("modalNotifHistory");
+  _updateNotifBellBadges();
+}
+
+function clearNotifHistory() {
+  _notifHistory.length = 0;
+  _notifUnreadCount = 0;
+  renderNotifHistoryModal();
+  _updateNotifBellBadges();
+}
+
+function showToast(msg, durationMs = 2000) {
+  const txt = String(msg ?? "").trim();
   const el = document.getElementById("toast");
-  el.textContent = msg;
-  el.classList.add("show");
-  clearTimeout(showToast._t);
-  showToast._t = setTimeout(() => el.classList.remove("show"), Math.max(1500, Number(durationMs) || 3500));
+  if (el) {
+    el.textContent = txt;
+    el.classList.add("show");
+    clearTimeout(showToast._t);
+    const ms = Math.min(2000, Math.max(800, Number(durationMs) || 2000));
+    showToast._t = setTimeout(() => el.classList.remove("show"), ms);
+  }
+  if (txt) {
+    _recordAppNotification({ kind: "TOAST", title: txt });
+  }
 }
 
 function escapeHtml(s) {
@@ -36457,15 +37380,87 @@ async function apiGet(url) {
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   return r.json();
 }
+let _onlinePswPromptPending = null;
+
+function _promptOnlineDbPsw(subtitle = "Masukkan password untuk mengubah atau menyimpan data ke database.") {
+  if (!window.ONLINE_VIEWER_MODE) return Promise.resolve(true);
+  if (_onlinePswPromptPending) return _onlinePswPromptPending;
+  _onlinePswPromptPending = new Promise((resolve) => {
+    let settled = false;
+    const finish = (ok) => {
+      if (settled) return;
+      settled = true;
+      _onlinePswPromptPending = null;
+      resolve(!!ok);
+    };
+    _requireMenuPassword("ONLINE_DB_WRITE", () => finish(true), {
+      once: true,
+      title: "🔒 Konfirmasi Perubahan Data",
+      subtitle,
+      submitLabel: "Konfirmasi",
+      onCancel: () => finish(false),
+    });
+  });
+  return _onlinePswPromptPending;
+}
+
+function _isOnlineDbMutationPost(url, body) {
+  if (!window.ONLINE_VIEWER_MODE) return false;
+  const b = (body && typeof body === "object") ? body : {};
+  if (b._skipOnlinePsw) return false;
+  const cleanUrl = String(url || "").split("?")[0].trim().toLowerCase();
+  const dir = String(b.direction || "").trim().toLowerCase();
+  const op = String(b.op || b.action || "").trim().toLowerCase();
+  if (!cleanUrl.startsWith("/api/")) return false;
+  if ([
+    "/api/remote_asr10_updte/trigger",
+    "/api/site",
+    "/api/local_data_mode",
+    "/api/psr/mode",
+    "/api/output_insentif/batal_option",
+    "/api/report_stock/priority",
+    "/api/report_stock/sync",
+    "/api/checkboxes/clear",
+    "/api/wip_comp/updte/sync",
+    "/api/wip_nr/saldo_stock/sync",
+    "/api/trade_in/sync",
+    "/api/fbb_nr/sync_tsn",
+    "/api/tagihan_invoice/sync",
+    "/api/gotw/sync",
+    "/api/gotw/rms/sync",
+    "/api/wa/preview",
+    "/api/artemis/access/request",
+  ].includes(cleanUrl)) {
+    return false;
+  }
+  if (cleanUrl === "/api/absensi/sync" && dir === "pull") return false;
+  if (cleanUrl === "/api/wa/gsheet_sync" && dir === "pull") return false;
+  if (cleanUrl === "/api/sla/holidays/sync" && dir === "pull") return false;
+  if (cleanUrl === "/api/um_nas/sync") return false;
+  if (cleanUrl === "/api/wa/technicians" && (op === "sync" || op === "refresh_latest")) return false;
+  return true;
+}
+
 async function apiPost(url, body = {}) {
   await ensureAppEngineReady();
+  if (window.ONLINE_VIEWER_MODE && _isOnlineDbMutationPost(url, body)) {
+    const okPsw = await _promptOnlineDbPsw();
+    if (!okPsw) {
+      return { ok: false, cancelled_psw: true, error: "Verifikasi password dibatalkan" };
+    }
+  }
+  let sendBody = body;
+  if (body && typeof body === "object" && "_skipOnlinePsw" in body) {
+    sendBody = { ...body };
+    delete sendBody._skipOnlinePsw;
+  }
   if (window.USE_LOCAL_ENGINE && window.LocalEngine) {
-    return window.LocalEngine.handlePost(url, body);
+    return window.LocalEngine.handlePost(url, sendBody);
   }
   const r = await fetch(API_BASE + url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
+    body: JSON.stringify(sendBody),
   });
   return r.json();
 }
@@ -36600,7 +37595,7 @@ function renderSidebar() {
     bm.textContent = curSiteUp;
     bm.style.fontSize = curSiteUp.length >= 5 ? "8px" : (curSiteUp.length === 4 ? "8.5px" : "9.5px");
   }
-  const lainActive = state.activeView === "WA" || (isTsmSite && state.activeView === "ABSENSI") || (isTsmSite && state.activeView === "KELOLA_AKSES");
+  const lainActive = state.activeView === "WA" || (isTsmSite && state.activeView === "KELOLA_AKSES");
   const isLainOpen = !!(state.lainOpen || lainActive);
   const rekapFormCnt = Array.isArray(state.rekapPdf?.rows) ? state.rekapPdf.rows.length : 0;
   const noSuratCnt = Number(state.noSuratCount || 0);
@@ -36644,6 +37639,9 @@ function renderSidebar() {
         <button class="nav-item ${state.activeView === "UM_NAS" ? "active" : ""}" onclick="_sidebarNavigate(() => openUmNasView())">
           <span>UM NAS</span>
         </button>
+        ${isTsmSite ? `<button class="nav-item ${state.activeView === "ABSENSI" ? "active" : ""}" onclick="_sidebarNavigate(() => openAbsensiView())">
+          <span>ABSENSI</span>
+        </button>` : ""}
         <button class="nav-item ${state.activeView === "GOTW" ? "active" : ""}" onclick="_sidebarNavigate(() => openGotwView())">
           <span>GOTW</span>${((typeof gotwState !== "undefined" && gotwState.headers.length ? gotwState.site_rows_count : (state.data?.gotw_count || 0)) > 0) ? `<span class="nav-count has-val">${typeof gotwState !== "undefined" && gotwState.headers.length ? gotwState.site_rows_count : state.data.gotw_count}</span>` : ""}
         </button>
@@ -36658,9 +37656,6 @@ function renderSidebar() {
             <button class="nav-item nav-subitem ${state.activeView === "WA" ? "active" : ""}" onclick="_sidebarNavigate(() => openWaView())">
               <span>MENU WA</span>
             </button>
-            ${isTsmSite ? `<button class="nav-item nav-subitem ${state.activeView === "ABSENSI" ? "active" : ""}" onclick="_sidebarNavigate(() => openAbsensiView())">
-              <span>ABSENSI</span>
-            </button>` : ""}
             <button class="nav-item nav-subitem ${state.activeView === "LIBURNAS" ? "active" : ""}" onclick="_sidebarNavigate(() => openLiburnasModal())">
               <span>HARI LIBUR</span>
             </button>
@@ -37753,7 +38748,7 @@ async function openTable(tableName, pushHist = true, opts = {}) {
     && !opts?.preserveCheckboxes;
   await _runWithLoader(`Memuat ${tableName}...`, async () => {
     if (shouldClearCheckboxes) {
-      await apiPost("/api/checkboxes/clear", { sheet: tableName }).catch(() => null);
+      await apiPost("/api/checkboxes/clear", { sheet: tableName, _skipOnlinePsw: true }).catch(() => null);
     }
     if (tableName === "WIP COMP") {
       await _autoPullWipCompBeforeTable();
@@ -37906,6 +38901,7 @@ function _requireMenuPassword(viewKey, onSuccess, opts = {}) {
         try { inp.blur(); } catch {}
       }
       if (!askOnce) _protectedUnlocked.add(viewKey);
+      window._activePswGateCancel = null;
       closeModalWithBack("modalPswGate", true);
       onSuccess();
     } else {
@@ -37916,8 +38912,15 @@ function _requireMenuPassword(viewKey, onSuccess, opts = {}) {
   if (btn) btn.onclick = tryUnlock;
   if (inp) inp.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); tryUnlock(); } };
   const handleCancel = () => {
+    const cancelCb = opts && typeof opts.onCancel === "function" ? opts.onCancel : null;
+    window._activePswGateCancel = null;
     closeModalWithBack("modalPswGate");
-    if (opts && typeof opts.onCancel === "function") opts.onCancel();
+    if (cancelCb) cancelCb();
+  };
+  window._activePswGateCancel = () => {
+    const cancelCb = opts && typeof opts.onCancel === "function" ? opts.onCancel : null;
+    window._activePswGateCancel = null;
+    if (cancelCb) cancelCb();
   };
   wrap.onclick = (ev) => { if (ev.target === wrap) handleCancel(); };
   const hdrClose = wrap.querySelector(".modal-header .icon-btn");
@@ -37946,7 +38949,7 @@ async function openWaView(pushHist = true, bypassPsw = false) {
   await _runWithLoader("Memuat MENU WA...", () => loadWaView(), pushHist ? 150 : 0);
 }
 
-const _POPUP_BACK_IDS = ["modalRowDetail", "modalSlaBreakdown", "modalSlaDetail", "modalWipCompUpdte", "modalTableFormMenu", "modalGsheetConfig", "modalPrintConfirm", "modalPswGate", "modalOutputHarian", "modalOutputHarianDetail", "modalOutputEvRules", "modalOutputQtyEdit", "modalOutputDriver", "modalUmNasAddMember", "modalSigPad", "modalDocTempEdit", "modalRekapPdfView", "modalShutdown", "modalGlobalSearch", "modalRusakBerulang", "modalReportStock", "modalReportStockPriority", "modalPipoLookup", "modalAsr10PendingNotif", "modalArtemisAccessReq", "modalArtemisAccessReview", "modalBonKasReview", "modalBonKasUsers", "modalBonKasUserForm", "modalAbsenPsrPhoto"];
+const _POPUP_BACK_IDS = ["modalRowDetail", "modalSlaBreakdown", "modalSlaDetail", "modalWipCompUpdte", "modalTableFormMenu", "modalGsheetConfig", "modalPrintConfirm", "modalPswGate", "modalOutputHarian", "modalOutputHarianDetail", "modalOutputEvRules", "modalOutputQtyEdit", "modalOutputDriver", "modalUmNasAddMember", "modalUmNasDataEdit", "modalUmNasIndoorInput", "modalSigPad", "modalDocTempEdit", "modalRekapPdfView", "modalShutdown", "modalGlobalSearch", "modalRusakBerulang", "modalReportStock", "modalReportStockPriority", "modalPipoLookup", "modalAsr10PendingNotif", "modalArtemisAccessReq", "modalArtemisAccessReview", "modalBonKasReview", "modalBonKasUsers", "modalBonKasUserForm", "modalAbsenPsrPhoto", "modalPhotoLightbox", "modalNotifHistory"];
 
 function _syncGlobalSearchHighlight() {
   const m = document.getElementById("modalGlobalSearch");
@@ -37961,14 +38964,24 @@ function _syncPopupsWithHistoryState(st, isProgrammaticClose = false) {
     if (!el) continue;
     const isOpenNow = el.classList.contains("open");
     const keepOpen = (id === modalId && (!isProgrammaticClose || isOpenNow))
+      || (modalId === "modalPswGate" && isOpenNow)
       || (id === "modalSlaBreakdown" && modalId === "modalSlaDetail" && isOpenNow)
       || (id === "modalOutputHarian" && modalId === "modalOutputHarianDetail" && isOpenNow)
       || (id === "modalReportStock" && modalId === "modalReportStockPriority" && isOpenNow)
-      || (id === "modalPipoLookup" && (modalId === "modalReportStock" || modalId === "modalReportStockPriority") && isOpenNow);
+      || (id === "modalPipoLookup" && (modalId === "modalReportStock" || modalId === "modalReportStockPriority") && isOpenNow)
+      || (id === "modalAbsenPsrPhoto" && modalId === "modalPhotoLightbox" && isOpenNow);
     el.classList.toggle("open", keepOpen);
     if (!keepOpen) {
       el.style.zIndex = "";
       if (id === "modalWipCompUpdte" && isOpenNow) _clearWipUpdateHighlight();
+      if (id === "modalUmNasDataEdit" || id === "modalUmNasAddMember") _umNasModalEditPswUnlocked = false;
+      if (id === "modalUmNasIndoorInput") _umNasIndoorModalPswUnlocked = false;
+      if (id === "modalOutputQtyEdit") _outputQtyPswUnlocked = false;
+      if (id === "modalOutputDriver") _outputDriverPswUnlocked = false;
+      if (id === "modalOutputEvRules") _outputEvPswUnlocked = false;
+      if (id === "modalPswGate" && isOpenNow && typeof window._activePswGateCancel === "function") {
+        window._activePswGateCancel();
+      }
     }
   }
   _syncGlobalSearchHighlight();
@@ -37991,6 +39004,11 @@ function closeModalWithBack(id, skipHistoryBack = false) {
     el.style.zIndex = "";
   }
   if (id === "modalWipCompUpdte") _clearWipUpdateHighlight();
+  if (id === "modalUmNasDataEdit" || id === "modalUmNasAddMember") _umNasModalEditPswUnlocked = false;
+  if (id === "modalUmNasIndoorInput") _umNasIndoorModalPswUnlocked = false;
+  if (id === "modalOutputQtyEdit") _outputQtyPswUnlocked = false;
+  if (id === "modalOutputDriver") _outputDriverPswUnlocked = false;
+  if (id === "modalOutputEvRules") _outputEvPswUnlocked = false;
   _syncGlobalSearchHighlight();
   _syncMainModalScrollLock();
   if (!skipHistoryBack) _syncAppHistoryGuard();
@@ -38740,7 +39758,7 @@ function _getPopupDataRows(tbl) {
   if (!tbody) return [];
   return Array.from(tbody.children).filter((tr) => {
     if (tr.tagName !== "TR") return false;
-    if (tr.dataset.popNoMsg === "1") return false;
+    if (tr.dataset.popNoMsg === "1" || tr.dataset.popSkip === "1") return false;
     if (tr.children.length === 1 && tr.children[0]?.hasAttribute("colspan")) return false;
     return true;
   });
@@ -38788,12 +39806,40 @@ function _syncOutputHarianFootTotals(tbl, dataRows, hasAnyFilter) {
   }
 }
 
+function _syncOutputInsentifFootTotals(tbl, dataRows, hasFilter) {
+  if (!tbl || tbl.id !== "tblOutputInsentif") return;
+  const tbody = tbl.tBodies?.[0];
+  const totTr = tbody?.querySelector("tr[data-pop-skip='1']");
+  if (!totTr) return;
+  const mapIdx = { in_cnt: 4, out_cnt: 5, ac_cnt: 6, ev_l1: 7, ev_l2: 8, ev_l3: 9, total_unit: 10, konversi: 11, insentif: 15 };
+  for (const [k, cIdx] of Object.entries(mapIdx)) {
+    const cell = totTr.querySelector(`[data-out-tot="${k}"]`);
+    if (!cell) continue;
+    if (cell.dataset.popOrigFoot === undefined) cell.dataset.popOrigFoot = cell.textContent || "";
+    if (!hasFilter) {
+      cell.textContent = cell.dataset.popOrigFoot;
+      continue;
+    }
+    let sum = 0;
+    for (const tr of dataRows) {
+      if (tr.style.display === "none") continue;
+      if (k !== "insentif" && tr.dataset.outDriver === "1") continue;
+      const v = _parsePopupNum(_getPopupCellText(tr.children[cIdx]));
+      if (Number.isFinite(v)) sum += v;
+    }
+    if (k === "insentif") cell.textContent = _fmtRupiah(sum);
+    else if (k === "konversi") cell.textContent = Number(sum.toFixed(2)).toLocaleString("id-ID", { maximumFractionDigits: 2 });
+    else cell.textContent = String(Math.round(sum));
+  }
+}
+
 function _applyPopupTableState(tbl, tableKey) {
   const tbody = tbl?.tBodies?.[0];
   const st = _popupTableStates.get(tableKey);
   if (!tbl || !tbody || !st) return;
 
   const dataRows = _getPopupDataRows(tbl);
+  const skipRows = Array.from(tbody.children).filter((tr) => tr.tagName === "TR" && tr.dataset.popSkip === "1");
   dataRows.forEach((tr, idx) => {
     if (tr.dataset.popOrigIdx === undefined) tr.dataset.popOrigIdx = String(idx);
   });
@@ -38817,6 +39863,7 @@ function _applyPopupTableState(tbl, tableKey) {
     return Number(a.dataset.popOrigIdx || 0) - Number(b.dataset.popOrigIdx || 0);
   });
   ordered.forEach((tr) => tbody.appendChild(tr));
+  skipRows.forEach((tr) => tbody.appendChild(tr));
 
   const hdrTr = tbl.tHead?.rows?.[tbl.tHead.rows.length - 1] || tbl.querySelector("thead tr:last-child");
   const colCnt = hdrTr ? hdrTr.children.length : 1;
@@ -38854,30 +39901,43 @@ function _applyPopupTableState(tbl, tableKey) {
   }
 
   _syncOutputHarianFootTotals(tbl, dataRows, hasFilter);
+  _syncOutputInsentifFootTotals(tbl, dataRows, hasFilter);
 
   const sec = tbl.closest(".sla-break-sec");
-  if (sec) {
-    const hdr = sec.querySelector(".sla-break-hdr");
-    if (hdr) {
-      let resetBtn = hdr.querySelector(".pop-reset-inline-btn");
-      if (hasAny) {
-        if (!resetBtn) {
-          resetBtn = document.createElement("button");
-          resetBtn.type = "button";
-          resetBtn.className = "pop-reset-inline-btn no-print";
-          hdr.appendChild(resetBtn);
+  const resetHost = sec
+    ? sec.querySelector(".sla-break-hdr")
+    : (tbl.id === "tblAbsensi"
+        ? document.querySelector("#absPanelTable .sla-card-hdr")
+        : (tbl.id === "tblOutputInsentif"
+            ? document.getElementById("outputTableControls")
+            : ((tbl.id === "tblUmNas" || tbl.id === "tblUmNasData" || tbl.id === "tblUmNasIndoor")
+                ? document.querySelector("#umNasView .table-foot")
+                : null)));
+  if (resetHost) {
+    let resetBtn = resetHost.querySelector(".pop-reset-inline-btn");
+    if (hasAny) {
+      if (!resetBtn) {
+        resetBtn = document.createElement("button");
+        resetBtn.type = "button";
+        resetBtn.className = "pop-reset-inline-btn no-print";
+        if (tbl.id === "tblAbsensi") {
+          const srch = resetHost.querySelector("#absSearchInp");
+          if (srch) resetHost.insertBefore(resetBtn, srch);
+          else resetHost.appendChild(resetBtn);
+        } else {
+          resetHost.appendChild(resetBtn);
         }
-        resetBtn.textContent = hasFilter ? `↺ Reset Filter (${visCount}/${dataRows.length})` : "↺ Reset Urutan";
-        resetBtn.onclick = () => resetPopupTableAllFilters(tableKey);
-      } else if (resetBtn) {
-        resetBtn.remove();
       }
+      resetBtn.textContent = hasFilter ? `↺ Reset Filter (${visCount}/${dataRows.length})` : "↺ Reset Urutan";
+      resetBtn.onclick = () => resetPopupTableAllFilters(tableKey);
+    } else if (resetBtn) {
+      resetBtn.remove();
     }
   }
 }
 
 function _attachPopupTable(tbl, modalId, explicitKey = "") {
-  if (!tbl || tbl.classList.contains("co-denom-tbl") || tbl.classList.contains("co-rep-tbl")) return;
+  if (!tbl || tbl.classList.contains("co-denom-tbl") || tbl.classList.contains("co-rep-tbl") || tbl.dataset.popSkipTbl === "1") return;
   const hdrTr = tbl.tHead?.rows?.[tbl.tHead.rows.length - 1] || tbl.querySelector("thead tr:last-child");
   const tbody = tbl.tBodies?.[0];
   if (!hdrTr || !tbody) return;
@@ -39537,7 +40597,13 @@ function _showPdfReadyNotification(row, label) {
   const stack = document.getElementById("pdfNotifyStack");
   if (!stack) return;
   const key = _rekapPdfRowKey(row);
+  const floatKey = `PDF:${key}`;
+  if (_seenFloatingNotifyKeys.has(floatKey)) return;
   if (stack.querySelector(`[data-pdf-key="${CSS && CSS.escape ? CSS.escape(key) : key.replace(/"/g, "")}"]`)) return;
+
+  const titleTxt = `📄 Type/Seri ${label} sudah di cetak PDF`;
+  const subTxt = [row.NO_SURAT, row.JENIS_FORM, row.NAMA_TOKO, row.TANGGAL].filter(Boolean).join(" • ");
+  _recordAppNotification({ kind: "PDF", title: titleTxt, sub: subTxt, dedupeKey: floatKey, pdfRow: row });
 
   const card = document.createElement("div");
   card.className = "pdf-notify-card";
@@ -39546,7 +40612,7 @@ function _showPdfReadyNotification(row, label) {
   const hdr = document.createElement("div");
   hdr.className = "pdf-notify-hdr";
   const titleSpan = document.createElement("span");
-  titleSpan.textContent = `📄 Type/Seri ${label} sudah di cetak PDF`;
+  titleSpan.textContent = titleTxt;
   const closeBtn = document.createElement("button");
   closeBtn.type = "button";
   closeBtn.className = "pdf-notify-close";
@@ -39558,7 +40624,7 @@ function _showPdfReadyNotification(row, label) {
 
   const sub = document.createElement("div");
   sub.className = "pdf-notify-sub";
-  sub.textContent = [row.NO_SURAT, row.JENIS_FORM, row.NAMA_TOKO, row.TANGGAL].filter(Boolean).join(" • ");
+  sub.textContent = subTxt;
 
   const actions = document.createElement("div");
   actions.className = "pdf-notify-actions";
@@ -39576,6 +40642,7 @@ function _showPdfReadyNotification(row, label) {
   while (stack.children.length > 4) {
     stack.lastElementChild.remove();
   }
+  _scheduleFloatingNotifyAutoHide(card, floatKey, 2000);
 }
 
 async function refreshRekapPdfData(notifyIfNew = true, forceRefresh = false) {
@@ -39820,7 +40887,7 @@ function _getColVisTargetForView(viewOverride = "") {
       viewId: "absensiView",
       menuKey: `ABSENSI:${String(typeof absensiState !== "undefined" && absensiState?.tab ? absensiState.tab : "M ABSEN")}`,
       tableSelector: "#tblAbsensi",
-      toolbarSelector: "#absensiView .wa-subbar .wa-btn-row",
+      toolbarSelector: "#absensiView .wa-btn-row",
     };
   }
   return null;
@@ -40159,6 +41226,13 @@ function _applyToolbarIconOnlyButtons(rootEl = document) {
       iconSvg = _BTN_CAMERA_ICON_SVG;
       lbl = "Ambil Screenshot";
       extraCls = "btn-cam-snap";
+    } else if (window.ONLINE_VIEWER_MODE && /openBonKasUsersModal|openSoPartUsersModal/.test(oc)) {
+      const origLbl = String(btn.getAttribute("aria-label") || btn.title || btn.textContent || "Kelola User").replace(/[^\w\s()\-]/g, "").trim() || "Kelola User";
+      btn.textContent = "👥";
+      btn.classList.add("btn-icon-only");
+      btn.title = origLbl;
+      btn.setAttribute("aria-label", origLbl);
+      return;
     } else {
       return;
     }
@@ -41410,6 +42484,9 @@ function _showArtemisAccessNotifyCard(rec) {
   const desc = _getSiteDescByCode(site);
   const titleTxt = `🔔 Site ${site}${desc ? ` (${desc})` : ""} meminta akses Edit ASA1 - Pengaturan`;
   const subTxt = `Tgl: ${rec.requested_at || "-"} • Klik untuk TERIMA / TOLAK`;
+  const floatKey = `KA:${site}|${rec.requested_at_ms || rec.requested_at || ""}`;
+  _recordAppNotification({ kind: "ARTEMIS_ACCESS", title: titleTxt, sub: subTxt, dedupeKey: floatKey, kaSite: site });
+  if (_seenFloatingNotifyKeys.has(floatKey)) return;
   if (!card) {
     card = document.createElement("div");
     card.id = cardId;
@@ -41449,6 +42526,7 @@ function _showArtemisAccessNotifyCard(rec) {
     card.appendChild(actions);
     stack.prepend(card);
     while (stack.children.length > 5) stack.lastElementChild.remove();
+    _scheduleFloatingNotifyAutoHide(card, floatKey, 2000);
   } else {
     const tEl = card.querySelector(".ka-notif-title");
     const sEl = card.querySelector(".ka-notif-sub");
@@ -41828,6 +42906,9 @@ function _showBonKasNotifyCard(rec) {
   let card = document.getElementById(cardId);
   const titleTxt = `💰 Bon Saldo Kas Baru (${rec.site || "TSM"})`;
   const subTxt = `${rec.nama || rec.nik} (${rec.nik}) • ${_fmtBonKasRp(rec.jumlah)} • ${rec.keperluan || "-"} • Kembali: ${rec.tgl_kembali || "-"}`;
+  const floatKey = `BON:${rec.id_bon}`;
+  _recordAppNotification({ kind: "BON_KAS", title: titleTxt, sub: subTxt, dedupeKey: floatKey, bonId: rec.id_bon });
+  if (_seenFloatingNotifyKeys.has(floatKey)) return;
   if (!card) {
     card = document.createElement("div");
     card.id = cardId;
@@ -41881,6 +42962,7 @@ function _showBonKasNotifyCard(rec) {
     card.appendChild(actions);
     stack.prepend(card);
     while (stack.children.length > 6) stack.lastElementChild.remove();
+    _scheduleFloatingNotifyAutoHide(card, floatKey, 2000);
   } else {
     const tEl = card.querySelector(".bk-notif-title");
     const sEl = card.querySelector(".bk-notif-sub");
@@ -44077,6 +45159,75 @@ function openRowDetailModal(idx) {
   if (modalEl && !modalEl.classList.contains("open")) {
     openModalWithBack("modalRowDetail");
   }
+  const cards = Array.from(document.getElementById("rowDetailBody")?.querySelectorAll(".row-detail-card") || []);
+  _applyOnlineAdaptiveDetailGrid(gridEl, cards);
+}
+
+function _isOnlineDetailCardWide(card, maxHalfChars) {
+  if (!card) return false;
+  if (card.classList.contains("span-all") || card.classList.contains("span-2")) return true;
+  const kEl = card.querySelector(".k");
+  const vEl = card.querySelector(".v");
+  const kText = String(kEl?.textContent || "").replace(/\s+/g, " ").trim();
+  const rawHtml = vEl ? String(vEl.innerHTML || "") : "";
+  if (/<br\s*\/?>|<table|<ul|<ol/i.test(rawHtml)) return true;
+  if (vEl && vEl.querySelector(".btn-pdf-eye, .btn-map-pin, button:not(.btn-copy-scl), a.btn")) return true;
+  if (vEl && vEl.querySelector(".part-wip-lookup-wrap")) {
+    const pText = String(vEl.textContent || "").replace(/\s+/g, " ").trim();
+    if (pText.length > 18 || vEl.querySelectorAll(".badge, .wip-stock-badge, button").length > 1) return true;
+  }
+  const cloneV = vEl ? vEl.cloneNode(true) : null;
+  if (cloneV) cloneV.querySelectorAll(".btn-copy-scl").forEach((n) => n.remove());
+  const rawText = String((cloneV ? cloneV.textContent : card.textContent) || "");
+  if (/\r|\n/.test(rawText.trim())) return true;
+  const vText = rawText.replace(/\s+/g, " ").trim();
+  if (vText.length > maxHalfChars || kText.length > maxHalfChars) return true;
+  return false;
+}
+
+function _applyOnlineAdaptiveDetailGrid(gridEl, explicitCards = null) {
+  if (!window.ONLINE_VIEWER_MODE || !gridEl) return;
+  const cards = explicitCards || Array.from(gridEl.children).filter((c) => c.classList && (c.classList.contains("row-detail-card") || c.classList.contains("sla-kv-item")));
+  if (!cards.length) return;
+  cards.forEach((c) => c.classList.remove("rd-online-wide"));
+  const availW = Math.max(320, gridEl.clientWidth || gridEl.parentElement?.clientWidth || window.innerWidth || 380);
+  const halfCardInnerW = Math.max(120, (availW - 6) / 2 - 20);
+  const maxHalfChars = Math.max(18, Math.min(28, Math.floor(halfCardInnerW / 6.7)));
+  const isWide = cards.map((c) => _isOnlineDetailCardWide(c, maxHalfChars));
+  let i = 0;
+  while (i < cards.length) {
+    if (isWide[i]) {
+      cards[i].classList.add("rd-online-wide");
+      i += 1;
+      continue;
+    }
+    if (i + 1 < cards.length && !isWide[i + 1]) {
+      // Pair of 2 short cards on 1 row with stretched equal height
+      i += 2;
+    } else {
+      // Single short card before a wide card or at end -> span full row so no right-side gap remains
+      cards[i].classList.add("rd-online-wide");
+      i += 1;
+    }
+  }
+}
+
+function _setRowDetailGridHtml(innerHtml, opts = {}) {
+  const bodyEl = document.getElementById("rowDetailBody");
+  let gridEl = null;
+  if (bodyEl) {
+    const cls = opts.isRows6 ? "row-detail-grid is-rows-6" : "row-detail-grid";
+    bodyEl.innerHTML = `<div class="${cls}">${innerHtml}</div>`;
+    gridEl = bodyEl.querySelector(".row-detail-grid");
+    if (gridEl && opts.cols && !opts.isRows6) {
+      gridEl.style.setProperty("--rd-cols", String(opts.cols));
+    }
+  }
+  const modalEl = document.getElementById("modalRowDetail");
+  if (modalEl && !modalEl.classList.contains("open")) {
+    openModalWithBack("modalRowDetail");
+  }
+  if (gridEl) _applyOnlineAdaptiveDetailGrid(gridEl);
 }
 
 function stepRowDetail(delta) {
@@ -44093,6 +45244,39 @@ function stepRowDetail(delta) {
     const next = (state.rowDetailIdx || 0) + delta;
     if (next >= 0 && next < rows.length) {
       openTagihanRowDetailModal(next);
+    }
+    return;
+  }
+  if (state.rowDetailMode === "OUTPUT") {
+    const rows = outputInsentifState.rows || [];
+    const next = (state.rowDetailIdx || 0) + delta;
+    if (next >= 0 && next < rows.length) {
+      openOutputRowDetailModal(next);
+    }
+    return;
+  }
+  if (state.rowDetailMode === "UM_NAS") {
+    const rows = Array.isArray(umNasState.rows) ? umNasState.rows : [];
+    const next = (state.rowDetailIdx || 0) + delta;
+    if (next >= 0 && next < rows.length) {
+      openUmNasRowDetailModal(next);
+    }
+    return;
+  }
+  if (state.rowDetailMode === "UM_NAS_DATA") {
+    const rows = Array.isArray(window._umNasDataFilteredRows) ? window._umNasDataFilteredRows : (Array.isArray(umNasState.data_employees) ? umNasState.data_employees : []);
+    const next = (state.rowDetailIdx || 0) + delta;
+    if (next >= 0 && next < rows.length) {
+      openUmNasDataRowDetailModal(next);
+    }
+    return;
+  }
+  if (state.rowDetailMode === "ABSENSI") {
+    const tab = state.rowDetailAbsTab || absensiState.tab || "M ABSEN";
+    const rows = Array.isArray(window.__absensiRenderedRows) ? window.__absensiRenderedRows : [];
+    const next = (state.rowDetailIdx || 0) + delta;
+    if (next >= 0 && next < rows.length) {
+      openAbsensiRowDetailModal(tab, next);
     }
     return;
   }
@@ -44154,6 +45338,14 @@ async function toggleAllTableCheckboxes(sheet, colId, hdrChkEl) {
     _syncHeaderCheckboxState(colId);
     return;
   }
+  if (window.ONLINE_VIEWER_MODE) {
+    const okPsw = await _promptOnlineDbPsw(`Masukkan password untuk mengubah semua ceklis ${sheet}.`);
+    if (!okPsw) {
+      hdrChkEl.checked = !wantChecked;
+      _syncHeaderCheckboxState(colId);
+      return;
+    }
+  }
   hdrChkEl.disabled = true;
   hdrChkEl.indeterminate = false;
   rowInputs.forEach((el) => { el.disabled = true; });
@@ -44166,7 +45358,7 @@ async function toggleAllTableCheckboxes(sheet, colId, hdrChkEl) {
       const tr = tbl.tBodies?.[0]?.rows?.[i];
       const inpEl = tr ? tr.querySelector(`input[type="checkbox"][data-chk-col="${colId}"]`) : null;
       const nextVal = wantChecked ? cb.val_on : cb.val_off;
-      const res = await apiPost("/api/cell", { sheet, row: cb.row, col: cb.col, value: nextVal });
+      const res = await apiPost("/api/cell", { sheet, row: cb.row, col: cb.col, value: nextVal, _skipOnlinePsw: true });
       if (res && res.ok) {
         cb.checked = wantChecked;
         if (inpEl) inpEl.checked = wantChecked;
@@ -49049,7 +50241,7 @@ function _showSlaDetailRecord(rec, kindOrVis = state.sla.kind) {
   const isVis = meta.isVis;
   const isChartRec = Boolean(rec.bucket);
   document.getElementById("slaModalTitle").textContent = isChartRec
-    ? `Detail Case • ${rec.no_case}`
+    ? String(rec.no_case || "-")
     : `Detail ${meta.lbl} • ${rec.no_case}`;
   const targetStr = meta.isF7 ? "&lt; 7 hari" : `${rec.target} hari`;
   const hdrStatusHtml = isChartRec
@@ -49080,6 +50272,7 @@ function _showSlaDetailRecord(rec, kindOrVis = state.sla.kind) {
       <div class="sla-kv-item"><div class="k">Keluhan</div><div class="v">${escapeHtml(rec.keluhan || "-")}</div></div>
     </div>
   `;
+  _applyOnlineAdaptiveDetailGrid(document.querySelector("#slaModalBody .sla-detail-grid"));
   openModalWithBack("modalSlaDetail");
 }
 
@@ -50705,6 +51898,10 @@ async function promptToggleWipPartReady(rowIdx) {
     { yesLabel: nextReady ? "Ya, Part Ready" : "Ya, Batalkan", noLabel: "Tidak" }
   );
   if (!ok) return false;
+  if (window.ONLINE_VIEWER_MODE) {
+    const okPsw = await _promptOnlineDbPsw(`Masukkan password untuk ${nextReady ? "konfirmasi Part Ready" : "batalkan Part Ready"} (${noScl || "-"}).`);
+    if (!okPsw) return false;
+  }
 
   // Langsung perbarui tampilan kolom saat konfirmasi "Ya" dipilih
   try {
@@ -50754,6 +51951,7 @@ async function promptToggleWipPartReady(rowIdx) {
       allow_duplicate: nextReady,
       updated_by: String(pr.updated_by || savedPic || "").trim(),
       defer_sync: true,
+      _skipOnlinePsw: true,
     });
     if (!res || !res.ok) {
       return false;
@@ -50889,40 +52087,41 @@ function _ensureAbsensiViewDom() {
   el.id = "absensiView";
   el.className = "abs-view";
   el.style.display = "none";
+  const isOnl = !!window.ONLINE_VIEWER_MODE;
+  const tabsHtml = `
+      <div class="sla-tab-group">
+        <button type="button" class="sla-tab-btn active" data-abstab="M ABSEN" onclick="switchAbsensiTab('M ABSEN')">REKAP ABSEN</button>
+        <button type="button" class="sla-tab-btn" data-abstab="ABSEN PSR" onclick="switchAbsensiTab('ABSEN PSR')">ABSENSI PSR</button>
+        <button type="button" class="sla-tab-btn" data-abstab="KARYAWAN" onclick="switchAbsensiTab('KARYAWAN')">DATA KARYAWAN</button>
+      </div>
+      <div class="wa-btn-row">
+        <button type="button" id="btnDownloadAbsensiXlsx" class="btn btn-sm btn-excel-soft btn-icon-only" onclick="downloadAbsensiXlsx()" title="Unduh Excel (.xlsx)" aria-label="Unduh Excel (.xlsx)">📥</button>
+      </div>
+  `;
   el.innerHTML = `
     <div class="table-bar no-print" style="background:var(--surface,#fff);border:1px solid var(--border);border-radius:10px;flex-shrink:0;">
       <div class="bar-group">
         <button type="button" class="burger-btn" onclick="toggleSidebar()" title="Buka / Tutup Menu Kiri">☰</button>
         <button type="button" class="btn btn-soft btn-sm" onclick="goBack()">← Kembali</button>
-        <span class="view-bar-title">ABSENSI &amp; CUTI</span>
+        <span class="view-bar-title">ABSENSI</span>
       </div>
+      ${isOnl ? tabsHtml : ""}
     </div>
-    <div class="wa-subbar">
-      <div class="sla-tab-group">
-        <button type="button" class="sla-tab-btn active" data-abstab="M ABSEN" onclick="switchAbsensiTab('M ABSEN')">Cuti / Sakit / Izin</button>
-        <button type="button" class="sla-tab-btn" data-abstab="ABSEN INDOOR" onclick="switchAbsensiTab('ABSEN INDOOR')">Absen Indoor</button>
-        <button type="button" class="sla-tab-btn" data-abstab="MASTER LK" onclick="switchAbsensiTab('MASTER LK')">LK / Inap / Lembur</button>
-        <button type="button" class="sla-tab-btn" data-abstab="KARYAWAN" onclick="switchAbsensiTab('KARYAWAN')">Data Karyawan</button>
-        <button type="button" class="sla-tab-btn" data-abstab="ABSEN PSR" onclick="switchAbsensiTab('ABSEN PSR')">📸 Absen PSR</button>
-      </div>
-      <div class="wa-btn-row">
-        <button type="button" class="btn btn-sm btn-excel-soft" onclick="downloadAbsensiXlsx()">⬇ Unduh Excel (.xlsx)</button>
-      </div>
-    </div>
+    ${isOnl ? "" : `<div class="wa-subbar">${tabsHtml}</div>`}
     <div id="absStatusBar" class="gsheet-sync-bar" style="margin-bottom:0;">
-      <div class="gsheet-pill"><span id="absGsheetDot" class="gsheet-dot ok"></span><span id="absGsheetText">Sinkronisasi M ABSEN aktif</span></div>
+      <div class="gsheet-pill"><span id="absGsheetDot" class="gsheet-dot ok"></span><span id="absGsheetText">Rekap Absen, Absensi PSR, &amp; Data Karyawan aktif</span></div>
       <div id="absPeriodeInfo" style="font-size:11.5px;color:var(--muted);"></div>
     </div>
     <div class="abs-scroll">
-      <div id="absPanelMain" class="sla-section-card">
-        <div class="sla-card-hdr" id="absFormHeader">Input Cuti / Sakit / Izin (M ABSEN)</div>
+      <div id="absPanelMain" class="sla-section-card" style="display:none;">
+        <div class="sla-card-hdr" id="absFormHeader">Tambah Data Karyawan &amp; Atur Periode</div>
         <div class="wa-card-body">
           <div class="abs-form-grid" id="absFormInputs"></div>
         </div>
       </div>
       <div id="absPanelTable" class="sla-section-card">
         <div class="sla-card-hdr" style="display:flex;justify-content:space-between;align-items:center;">
-          <span id="absTableTitle">Riwayat M ABSEN</span>
+          <span id="absTableTitle">Rekap Absen</span>
           <input id="absSearchInp" type="text" class="search-input" placeholder="Cari nama / tanggal / ket..." oninput="renderAbsensiTable()" />
         </div>
         <div style="overflow-x:auto;">
@@ -50945,40 +52144,46 @@ async function openAbsensiView(pushHist = true, bypassPsw = false) {
   }
   _ensureAbsensiViewDom();
   _ensurePsrOffForStandaloneMenu();
-  state.lainOpen = true;
   if (pushHist) _pushHistory({ view: "ABSENSI", table: "ABSENSI" }, true);
   state.activeView = "ABSENSI";
   state.activeTable = "ABSENSI";
   document.body.dataset.view = "ABSENSI";
   setPrintOrientation(true);
-  document.getElementById("pageTitle").textContent = "ABSENSI & CUTI";
-  document.getElementById("pageSub").textContent = "Input Cuti, Sakit, Izin, Indoor, & LK/Inap/Lembur";
+  document.getElementById("pageTitle").textContent = "ABSENSI";
+  document.getElementById("pageSub").textContent = "Rekap Absen, Absensi PSR, & Data Karyawan";
+  if (!["M ABSEN", "ABSEN PSR", "KARYAWAN"].includes(absensiState.tab)) absensiState.tab = "M ABSEN";
+  document.querySelectorAll("#absensiView [data-abstab]").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.abstab === absensiState.tab);
+  });
   _hideAllMainViews();
   document.getElementById("absensiView").style.display = "flex";
   renderSidebar();
-  await _runWithLoader("Memuat ABSENSI / CUTI...", () => loadAbsensiData(true), pushHist ? 150 : 0);
+  await _runWithLoader("Memuat ABSENSI...", () => loadAbsensiData(true), pushHist ? 150 : 0);
 }
 
 function switchAbsensiTab(tabName) {
-  absensiState.tab = tabName;
+  const nextTab = ["M ABSEN", "ABSEN PSR", "KARYAWAN"].includes(tabName) ? tabName : "M ABSEN";
+  absensiState.tab = nextTab;
   document.querySelectorAll("#absensiView [data-abstab]").forEach((btn) => {
-    btn.classList.toggle("active", btn.dataset.abstab === tabName);
+    btn.classList.toggle("active", btn.dataset.abstab === nextTab);
   });
-  if (tabName === "KARYAWAN") {
-    renderKaryawanTab();
-  } else if (tabName === "ABSEN PSR") {
+  if (nextTab === "ABSEN PSR") {
     loadAbsenPsrTab(true);
+  } else if (nextTab === "KARYAWAN") {
+    renderKaryawanTab();
   } else {
-    loadAbsensiData(false);
+    loadAbsensiData(true);
   }
 }
 
 async function loadAbsensiData(pullOnline = true) {
-  if (absensiState.tab === "ABSEN PSR") {
+  const reqTab = absensiState.tab;
+  if (reqTab === "ABSEN PSR") {
     return await loadAbsenPsrTab(pullOnline);
   }
-  const sh = absensiState.tab === "KARYAWAN" ? "M ABSEN" : absensiState.tab;
+  const sh = reqTab === "KARYAWAN" ? "M ABSEN" : reqTab;
   const cachedRes = await apiGet(`/api/absensi?sheet=${encodeURIComponent(sh)}`);
+  if (absensiState.tab !== reqTab) return;
   if (cachedRes && cachedRes.ok) {
     absensiState.employees = cachedRes.employees || [];
     absensiState.items[sh] = cachedRes.items || [];
@@ -50990,6 +52195,7 @@ async function loadAbsensiData(pullOnline = true) {
 
   if (pullOnline) {
     const syncRes = await apiGet(`/api/absensi?sheet=${encodeURIComponent(sh)}&sync=1&all=1`);
+    if (absensiState.tab !== reqTab) return;
     if (syncRes && syncRes.ok) {
       absensiState.employees = syncRes.employees || absensiState.employees;
       absensiState.items[sh] = syncRes.items || absensiState.items[sh];
@@ -51000,9 +52206,12 @@ async function loadAbsensiData(pullOnline = true) {
       const okSync = !!syncRes.gsheet_sync?.ok;
       if (gsDot) gsDot.className = `gsheet-dot ${okSync ? "ok" : ""}`;
       if (gsTxt) {
+        const lbl = absensiState.tab === "KARYAWAN"
+          ? `Data Karyawan: ${absensiState.employees.length} karyawan`
+          : `Rekap Absen: ${(absensiState.items[sh] || []).length} data`;
         gsTxt.textContent = okSync
-          ? `☁ Online Database (${sh}: ${absensiState.items[sh].length} baris)`
-          : `Lokal (${syncRes.gsheet_sync?.error || "Database belum tersambung"})`;
+          ? `☁ Online Database (${lbl})`
+          : `Lokal (${lbl})`;
       }
       if (absensiState.tab === "KARYAWAN") renderKaryawanTab();
       else renderAbsensiFormAndTable();
@@ -51027,25 +52236,11 @@ function renderAbsensiFormAndTable() {
   if (perEl) perEl.textContent = (per.start || per.end) ? `Periode: ${per.start || "-"} s/d ${per.end || "-"}` : "";
 
   const datalistHtml = `<datalist id="absEmpDatalist">${_buildEmployeeOptionsHtml()}</datalist>`;
+  const pMain = document.getElementById("absPanelMain");
   if (sh === "M ABSEN") {
-    hdr.textContent = "Input Cuti / Sakit / Izin (M ABSEN)";
-    tblTitle.textContent = `Riwayat M ABSEN (${(absensiState.items["M ABSEN"] || []).length} data)`;
-    box.innerHTML = `
-      ${datalistHtml}
-      <div class="form-field"><label>Nama Karyawan</label><input id="absNamaInp" type="text" list="absEmpDatalist" placeholder="Pilih / ketik nama..." oninput="onAbsensiEmpChange()" /></div>
-      <div class="form-field"><label>No. NIK</label><input id="absNikInp" type="text" placeholder="Otomatis dari karyawan..." /></div>
-      <div class="form-field"><label>Tanggal</label><input id="absTglInp" type="date" value="${todayIso}" /></div>
-      <div class="form-field"><label>Keterangan</label>
-        <select id="absKetInp" onchange="onAbsensiKetChange()">
-          <option value="CUTI">CUTI</option>
-          <option value="SAKIT SURAT DOKTER">SAKIT SURAT DOKTER</option>
-          <option value="IZIN">IZIN</option>
-          <option value="TANPA KETERANGAN">TANPA KETERANGAN</option>
-        </select>
-      </div>
-      <div class="form-field"><label>Kode</label><input id="absKodeInp" type="text" value="C" style="font-weight:700;text-transform:uppercase;" /></div>
-      <div><button type="button" class="btn btn-primary btn-sm wa-form-submit" onclick="submitAbsensiEntry('M ABSEN')">💾 Simpan</button></div>
-    `;
+    if (pMain) pMain.style.display = "none";
+    box.innerHTML = "";
+    tblTitle.textContent = `Rekap Absen (${(absensiState.items["M ABSEN"] || []).length} data)`;
   } else if (sh === "ABSEN INDOOR") {
     hdr.textContent = "Input Absen Indoor (ABSEN INDOOR)";
     tblTitle.textContent = `Riwayat ABSEN INDOOR (${(absensiState.items["ABSEN INDOOR"] || []).length} data)`;
@@ -51097,18 +52292,21 @@ function renderAbsensiTable() {
     if (!q) return true;
     return (it.values || []).some((v) => String(v || "").toLowerCase().includes(q));
   });
+  window.__absensiRenderedRows = items;
+  window.__absensiRenderedTab = sh;
   const hdrCols = sh === "M ABSEN"
     ? ["No", "Nama Karyawan", "Tanggal", "Keterangan", "Kode", "No NIK", "Aksi"]
     : sh === "ABSEN INDOOR"
       ? ["No", "Nama Karyawan", "Tanggal", "Keterangan", "Kode", "Aksi"]
       : ["No", "Nama Karyawan", "Tanggal", "LK", "Inap", "Lembur", "Aksi"];
-  tbl.querySelector("thead").innerHTML = `<tr class="hdr-titles">${hdrCols.map((h, idx) => idx === 0 ? `<th class="col-no" data-pop-no-filter="1">${escapeHtml(h)}</th>` : `<th>${escapeHtml(h)}</th>`).join("")}</tr>`;
+  tbl.querySelector("thead").innerHTML = `<tr class="hdr-titles">${hdrCols.map((h, idx) => (idx === 0 || h === "Aksi") ? `<th class="${idx === 0 ? "col-no" : ""}" data-pop-no-filter="1">${escapeHtml(h)}</th>` : `<th>${escapeHtml(h)}</th>`).join("")}</tr>`;
+  const safeSh = escapeHtml(sh).replace(/'/g, "\\'");
   tbl.querySelector("tbody").innerHTML = items.length
     ? items.map((it, i) => {
         const vals = it.values || [];
         const colsCount = hdrCols.length - 2;
         const cells = Array.from({ length: colsCount }, (_, idx) => `<td>${escapeHtml(vals[idx] || "")}</td>`).join("");
-        return `<tr><td class="col-no">${i + 1}</td>${cells}<td style="text-align:center;"><button type="button" class="btn btn-xs btn-danger-soft" onclick="deleteAbsensiEntry('${sh}', ${it.row})">Hapus</button></td></tr>`;
+        return `<tr onclick="_handleAbsensiRowClick(event, '${safeSh}', ${i})" style="cursor:pointer;" title="Klik baris untuk melihat detail"><td class="col-no">${i + 1}</td>${cells}<td style="text-align:center;"><button type="button" class="btn btn-xs btn-danger-soft" onclick="deleteAbsensiEntry('${sh}', ${it.row})">Hapus</button></td></tr>`;
       }).join("")
     : `<tr><td colspan="${hdrCols.length}" style="text-align:center;padding:24px;color:var(--muted);">Belum ada data ${escapeHtml(sh)}</td></tr>`;
   _resetModalPopupTableStates("absensiView");
@@ -51206,6 +52404,11 @@ async function downloadAbsensiXlsx() {
 }
 
 function renderKaryawanTab() {
+  if (absensiState.tab !== "KARYAWAN") return;
+  const pMain = document.getElementById("absPanelMain");
+  if (pMain) pMain.style.display = "";
+  const gsTxt = document.getElementById("absGsheetText");
+  if (gsTxt) gsTxt.textContent = `Data Karyawan (${absensiState.employees.length} karyawan)`;
   const hdr = document.getElementById("absFormHeader");
   const box = document.getElementById("absFormInputs");
   const tblTitle = document.getElementById("absTableTitle");
@@ -51224,9 +52427,11 @@ function renderKaryawanTab() {
     <div class="form-field"><label>Periode Selesai</label><input id="perEndInp" type="date" value="${escapeHtml(per.end || "")}" /></div>
     <div><button type="button" class="btn btn-soft btn-sm wa-form-submit" onclick="saveAbsensiPeriode()">💾 Simpan Periode</button></div>
   `;
-  tbl.querySelector("thead").innerHTML = `<tr class="hdr-titles"><th class="col-no" data-pop-no-filter="1">No</th><th>NIK</th><th>Nama</th><th>Bagian</th><th>Status</th><th>Aksi</th></tr>`;
+  window.__absensiRenderedRows = absensiState.employees.slice();
+  window.__absensiRenderedTab = "KARYAWAN";
+  tbl.querySelector("thead").innerHTML = `<tr class="hdr-titles"><th class="col-no" data-pop-no-filter="1">No</th><th>NIK</th><th>Nama</th><th>Bagian</th><th>Status</th><th data-pop-no-filter="1">Aksi</th></tr>`;
   tbl.querySelector("tbody").innerHTML = absensiState.employees.map((e, i) => `
-    <tr>
+    <tr onclick="_handleAbsensiRowClick(event, 'KARYAWAN', ${i})" style="cursor:pointer;" title="Klik baris untuk melihat detail Karyawan">
       <td class="col-no">${i + 1}</td>
       <td>${escapeHtml(e.nik || "")}</td>
       <td><b>${escapeHtml(e.nama || "")}</b></td>
@@ -51239,34 +52444,150 @@ function renderKaryawanTab() {
   _attachModalPopupTables("absensiView");
 }
 
+function _handleAbsensiRowClick(ev, tabName, idx) {
+  if (ev && ev.target && ev.target.closest && ev.target.closest("button, a, input, select, label")) return;
+  openAbsensiRowDetailModal(tabName, idx);
+}
+
+function openAbsensiRowDetailModal(tabName, idx) {
+  const rows = Array.isArray(window.__absensiRenderedRows) ? window.__absensiRenderedRows : [];
+  const item = rows[idx];
+  if (!item) return;
+  const tab = String(tabName || absensiState.tab || "M ABSEN");
+  state.rowDetailMode = "ABSENSI";
+  state.rowDetailAbsTab = tab;
+  state.rowDetailIdx = idx;
+  const titleEl = document.getElementById("rowDetailTitle");
+  const tabLbl = tab === "KARYAWAN" ? "DATA KARYAWAN" : (tab === "M ABSEN" ? "REKAP ABSEN" : tab);
+  if (titleEl) titleEl.textContent = `Detail Baris #${idx + 1} • ${tabLbl}`;
+  const btnPrev = document.getElementById("btnRowPrev");
+  const btnNext = document.getElementById("btnRowNext");
+  if (btnPrev) btnPrev.disabled = idx <= 0;
+  if (btnNext) btnNext.disabled = idx >= rows.length - 1;
+
+  let fields = [];
+  if (tab === "KARYAWAN") {
+    fields = [
+      { label: "No", val: String(idx + 1) },
+      { label: "NIK", val: item.nik || "-" },
+      { label: "Nama Karyawan", val: item.nama || "-" },
+      { label: "Bagian", val: item.bagian || "-" },
+      { label: "Status", val: item.status || "-" },
+    ];
+  } else {
+    const vals = item.values || [];
+    if (tab === "M ABSEN") {
+      fields = [
+        { label: "No", val: String(idx + 1) },
+        { label: "Nama Karyawan", val: vals[0] || "-" },
+        { label: "Tanggal", val: vals[1] || "-" },
+        { label: "Keterangan", val: vals[2] || "-" },
+        { label: "Kode", val: vals[3] || "-" },
+        { label: "No NIK", val: vals[4] || "-" },
+      ];
+    } else if (tab === "ABSEN INDOOR") {
+      fields = [
+        { label: "No", val: String(idx + 1) },
+        { label: "Nama Karyawan", val: vals[0] || "-" },
+        { label: "Tanggal", val: vals[1] || "-" },
+        { label: "Keterangan", val: vals[2] || "-" },
+        { label: "Kode", val: vals[3] || "-" },
+      ];
+    } else {
+      fields = [
+        { label: "No", val: String(idx + 1) },
+        { label: "Nama Karyawan", val: vals[0] || "-" },
+        { label: "Tanggal", val: vals[1] || "-" },
+        { label: "LK", val: vals[2] || "-" },
+        { label: "Inap", val: vals[3] || "-" },
+        { label: "Lembur", val: vals[4] || "-" },
+      ];
+    }
+  }
+  const cardsHtml = fields.map((f) => {
+    const rawDisp = String(f.val ?? "").trim();
+    const isEmpty = !rawDisp || rawDisp === "-";
+    return `
+      <div class="row-detail-card">
+        <div class="k-row"><span class="k">${escapeHtml(f.label)}</span></div>
+        <div class="v ${isEmpty ? "empty" : ""}">${escapeHtml(rawDisp || "-")}</div>
+      </div>
+    `;
+  }).join("");
+  _setRowDetailGridHtml(cardsHtml, { cols: Math.min(3, Math.max(1, Math.ceil(fields.length / 2))) });
+}
+
+let _absenPsrLoadSeq = 0;
+
+function _renderAbsenPsrLoading() {
+  if (absensiState.tab !== "ABSEN PSR") return;
+  const pMain = document.getElementById("absPanelMain");
+  if (pMain) pMain.style.display = "none";
+  const box = document.getElementById("absFormInputs");
+  if (box) box.innerHTML = "";
+  const tblTitle = document.getElementById("absTableTitle");
+  if (tblTitle) tblTitle.textContent = "Memuat Riwayat & Foto Absen PSR...";
+  const gsDot = document.getElementById("absGsheetDot");
+  const gsTxt = document.getElementById("absGsheetText");
+  if (gsDot) gsDot.className = "gsheet-dot warn";
+  if (gsTxt) gsTxt.textContent = "Memuat data Absensi PSR...";
+  const tbl = document.getElementById("tblAbsensi");
+  if (!tbl) return;
+  window.__absenPsrFilteredRows = [];
+  tbl.querySelector("thead").innerHTML = `<tr class="hdr-titles"><th class="col-no" data-pop-no-filter="1">No</th><th data-pop-no-filter="1">Foto</th><th>Tanggal</th><th>Jam</th><th>Nama PSR</th><th>Site</th><th>Jenis</th><th>Lokasi / Alamat</th><th data-pop-no-filter="1">Aksi</th></tr>`;
+  tbl.querySelector("tbody").innerHTML = `
+    <tr class="abs-psr-loading-row">
+      <td colspan="9" style="text-align:center;padding:34px 12px;">
+        <div class="dots-loader" aria-label="Memuat data Absensi PSR"><span></span><span></span><span></span></div>
+        <div style="margin-top:8px;font-size:12px;font-weight:700;color:var(--muted);">Memuat data Absensi PSR...</div>
+      </td>
+    </tr>
+  `;
+}
+
 async function loadAbsenPsrTab(pullOnline = true) {
   if (String(state.siteCode || "TSM").trim().toUpperCase() !== "TSM") {
     showToast("Data Absen PSR khusus untuk login TSM.");
     return;
   }
-  const cached = await apiGet("/api/absen_psr");
-  if (cached && cached.ok) {
-    absensiState.items["ABSEN PSR"] = cached.rows || [];
-    absensiState.absenPsrGasUrl = cached.gas_url || "";
-  }
-  renderAbsenPsrTab();
-  if (pullOnline) {
-    const syncRes = await apiGet("/api/absen_psr?sync=1");
-    if (syncRes && syncRes.ok) {
-      absensiState.items["ABSEN PSR"] = syncRes.rows || [];
-      absensiState.absenPsrGasUrl = syncRes.gas_url || absensiState.absenPsrGasUrl || "";
-      const gsDot = document.getElementById("absGsheetDot");
-      const gsTxt = document.getElementById("absGsheetText");
-      const okSync = !!(syncRes.gsheet_sync && syncRes.gsheet_sync.ok);
-      if (gsDot) gsDot.className = `gsheet-dot ${okSync ? "ok" : ""}`;
-      if (gsTxt) {
-        gsTxt.textContent = okSync
-          ? `☁ Online Database Absen PSR (${absensiState.items["ABSEN PSR"].length} data)`
-          : `Data Absen PSR (${(syncRes.gsheet_sync && syncRes.gsheet_sync.error) || "Atur URL Web App Absen PSR jika data privat"})`;
-      }
+  const seq = ++_absenPsrLoadSeq;
+  _renderAbsenPsrLoading();
+  await _runWithLoader("Memuat Absensi PSR...", async () => {
+    const cached = await apiGet("/api/absen_psr");
+    if (seq !== _absenPsrLoadSeq || absensiState.tab !== "ABSEN PSR") return;
+    if (cached && cached.ok) {
+      absensiState.items["ABSEN PSR"] = cached.rows || [];
+      absensiState.absenPsrGasUrl = cached.gas_url || "";
+    }
+    const hasCachedRows = Array.isArray(absensiState.items["ABSEN PSR"]) && absensiState.items["ABSEN PSR"].length > 0;
+    if (hasCachedRows || !pullOnline) {
       renderAbsenPsrTab();
     }
-  }
+    if (pullOnline) {
+      const fetchOnlinePromise = apiGet("/api/absen_psr?sync=1").then((syncRes) => {
+        if (seq !== _absenPsrLoadSeq || absensiState.tab !== "ABSEN PSR") return;
+        if (syncRes && syncRes.ok) {
+          absensiState.items["ABSEN PSR"] = syncRes.rows || [];
+          absensiState.absenPsrGasUrl = syncRes.gas_url || absensiState.absenPsrGasUrl || "";
+          const gsDot = document.getElementById("absGsheetDot");
+          const gsTxt = document.getElementById("absGsheetText");
+          const okSync = !!(syncRes.gsheet_sync && syncRes.gsheet_sync.ok);
+          if (gsDot) gsDot.className = `gsheet-dot ${okSync ? "ok" : ""}`;
+          if (gsTxt) {
+            gsTxt.textContent = okSync
+              ? `☁ Online Database Absen PSR (${absensiState.items["ABSEN PSR"].length} data)`
+              : `Data Absen PSR (${(syncRes.gsheet_sync && syncRes.gsheet_sync.error) || "Atur URL Web App Absen PSR jika data privat"})`;
+          }
+        }
+        renderAbsenPsrTab();
+      }).catch(() => {
+        if (seq === _absenPsrLoadSeq && absensiState.tab === "ABSEN PSR") renderAbsenPsrTab();
+      });
+      if (!hasCachedRows) {
+        await fetchOnlinePromise;
+      }
+    }
+  }, 160);
 }
 
 async function saveAbsenPsrGasConfig() {
@@ -51282,24 +52603,15 @@ async function saveAbsenPsrGasConfig() {
 }
 
 function renderAbsenPsrTab() {
-  const hdr = document.getElementById("absFormHeader");
+  if (absensiState.tab !== "ABSEN PSR") return;
+  const pMain = document.getElementById("absPanelMain");
+  if (pMain) pMain.style.display = "none";
   const box = document.getElementById("absFormInputs");
   const tblTitle = document.getElementById("absTableTitle");
   const tbl = document.getElementById("tblAbsensi");
-  if (!box || !tbl) return;
+  if (!tbl) return;
   const rowsAll = Array.isArray(absensiState.items["ABSEN PSR"]) ? absensiState.items["ABSEN PSR"] : [];
-  const prevMonth = document.getElementById("absPsrMonthInp")?.value || "";
-  const prevJenis = document.getElementById("absPsrJenisSel")?.value || "ALL";
-  hdr.textContent = "Data Foto & Lokasi Absen PSR (Khusus TSM)";
-  box.innerHTML = `
-    <div class="form-field"><label>URL Web App Absen PSR (/exec)</label><input id="absPsrGasUrlInp" type="url" value="${escapeHtml(absensiState.absenPsrGasUrl || "")}" placeholder="https://script.google.com/macros/s/.../exec" /></div>
-    <div class="form-field"><label>Bulan</label><input id="absPsrMonthInp" type="month" value="${escapeHtml(prevMonth)}" onchange="renderAbsenPsrTableOnly()" /></div>
-    <div class="form-field"><label>Jenis</label><select id="absPsrJenisSel" onchange="renderAbsenPsrTableOnly()"><option value="ALL"${prevJenis === "ALL" ? " selected" : ""}>Semua</option><option value="MASUK"${prevJenis === "MASUK" ? " selected" : ""}>MASUK</option><option value="PULANG"${prevJenis === "PULANG" ? " selected" : ""}>PULANG</option></select></div>
-    <div style="display:flex;gap:6px;align-items:flex-end;flex-wrap:wrap;">
-      <button type="button" class="btn btn-soft btn-sm" onclick="saveAbsenPsrGasConfig()">💾 Simpan URL</button>
-      <button type="button" class="btn btn-primary btn-sm" onclick="loadAbsenPsrTab(true)">🔄 Ambil Data Absen PSR</button>
-    </div>
-  `;
+  if (box) box.innerHTML = "";
   if (tblTitle) tblTitle.textContent = `Riwayat & Foto Absen PSR (${rowsAll.length})`;
   renderAbsenPsrTableOnly();
 }
@@ -51321,7 +52633,7 @@ function renderAbsenPsrTableOnly() {
     return true;
   });
   window.__absenPsrFilteredRows = filtered;
-  tbl.querySelector("thead").innerHTML = `<tr class="hdr-titles"><th class="col-no" data-pop-no-filter="1">No</th><th>Foto</th><th>Tanggal</th><th>Jam</th><th>Nama PSR</th><th>Site</th><th>Jenis</th><th>Lokasi / Alamat</th><th>Aksi</th></tr>`;
+  tbl.querySelector("thead").innerHTML = `<tr class="hdr-titles"><th class="col-no" data-pop-no-filter="1">No</th><th data-pop-no-filter="1">Foto</th><th>Tanggal</th><th>Jam</th><th>Nama PSR</th><th>Site</th><th>Jenis</th><th>Lokasi / Alamat</th><th data-pop-no-filter="1">Aksi</th></tr>`;
   tbl.querySelector("tbody").innerHTML = filtered.length
     ? filtered.map((r, i) => {
         const thumb = r.THUMB_URL || (r.FILE_ID ? `https://drive.google.com/thumbnail?id=${encodeURIComponent(r.FILE_ID)}&sz=w300` : "");
@@ -51347,6 +52659,180 @@ function renderAbsenPsrTableOnly() {
   _attachModalPopupTables("absensiView");
 }
 
+function buildInteractivePhotoViewerHtml(src, alt = "Foto") {
+  if (!src) return "";
+  return `
+    <div class="pv-wrap" data-pv-root="1">
+      <div class="pv-stage" title="Scroll / cubit untuk zoom, klik 2x untuk perbesar, geser saat zoom">
+        <img class="pv-img" src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" draggable="false" />
+      </div>
+      <div class="pv-toolbar">
+        <div class="pv-btn-group">
+          <button type="button" class="pv-btn" data-pv-act="zoom_out" title="Perkecil">➖</button>
+          <span class="pv-badge" data-pv-status>100% • 0°</span>
+          <button type="button" class="pv-btn" data-pv-act="zoom_in" title="Perbesar">➕</button>
+        </div>
+        <div class="pv-btn-group">
+          <button type="button" class="pv-btn" data-pv-act="rot_left" title="Putar Kiri">⟲ 90°</button>
+          <button type="button" class="pv-btn" data-pv-act="rot_right" title="Putar Kanan">⟳ 90°</button>
+          <button type="button" class="pv-btn" data-pv-act="reset" title="Reset Ukuran &amp; Posisi">↺ Reset</button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function initInteractivePhotoViewers(rootEl) {
+  if (!rootEl) return;
+  rootEl.querySelectorAll("[data-pv-root]").forEach((wrap) => {
+    const stage = wrap.querySelector(".pv-stage");
+    const img = wrap.querySelector(".pv-img");
+    const statusEl = wrap.querySelector("[data-pv-status]");
+    if (!stage || !img) return;
+    const st = { scale: 1, rot: 0, tx: 0, ty: 0 };
+    const ptrs = new Map();
+    let dragging = false;
+    let lastX = 0;
+    let lastY = 0;
+    let pinchStartDist = 0;
+    let pinchStartScale = 1;
+
+    const clampPan = () => {
+      if (st.scale <= 1.01) {
+        st.scale = 1;
+        st.tx = 0;
+        st.ty = 0;
+        return;
+      }
+      const maxX = Math.max(80, (stage.clientWidth || 320) * (st.scale - 0.6) * 0.55);
+      const maxY = Math.max(80, (stage.clientHeight || 320) * (st.scale - 0.6) * 0.55);
+      st.tx = Math.max(-maxX, Math.min(maxX, st.tx));
+      st.ty = Math.max(-maxY, Math.min(maxY, st.ty));
+    };
+
+    const render = () => {
+      clampPan();
+      img.style.transform = `translate3d(${st.tx.toFixed(1)}px, ${st.ty.toFixed(1)}px, 0) scale(${st.scale.toFixed(3)}) rotate(${st.rot}deg)`;
+      stage.classList.toggle("is-zoomed", st.scale > 1.01);
+      if (statusEl) {
+        const deg = ((st.rot % 360) + 360) % 360;
+        statusEl.textContent = `${Math.round(st.scale * 100)}% • ${deg}°`;
+      }
+    };
+
+    wrap._pvState = st;
+    wrap._pvRender = render;
+
+    wrap.querySelectorAll("[data-pv-act]").forEach((btn) => {
+      btn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        const act = btn.getAttribute("data-pv-act");
+        if (act === "zoom_in") st.scale = Math.min(5, +(st.scale + 0.45).toFixed(2));
+        else if (act === "zoom_out") st.scale = Math.max(1, +(st.scale - 0.45).toFixed(2));
+        else if (act === "rot_left") st.rot -= 90;
+        else if (act === "rot_right") st.rot += 90;
+        else if (act === "reset") { st.scale = 1; st.rot = 0; st.tx = 0; st.ty = 0; }
+        render();
+      });
+    });
+
+    stage.addEventListener("wheel", (ev) => {
+      ev.preventDefault();
+      const delta = ev.deltaY < 0 ? 0.25 : -0.25;
+      st.scale = Math.max(1, Math.min(5, +(st.scale + delta).toFixed(2)));
+      render();
+    }, { passive: false });
+
+    stage.addEventListener("dblclick", (ev) => {
+      ev.preventDefault();
+      if (st.scale > 1.05) { st.scale = 1; st.tx = 0; st.ty = 0; }
+      else { st.scale = 2.2; }
+      render();
+    });
+
+    const getPinchDist = () => {
+      const vals = Array.from(ptrs.values());
+      if (vals.length < 2) return 0;
+      return Math.hypot(vals[0].x - vals[1].x, vals[0].y - vals[1].y);
+    };
+
+    stage.addEventListener("pointerdown", (ev) => {
+      try { stage.setPointerCapture(ev.pointerId); } catch {}
+      ptrs.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+      if (ptrs.size === 2) {
+        dragging = false;
+        pinchStartDist = getPinchDist();
+        pinchStartScale = st.scale;
+        stage.classList.add("is-dragging");
+      } else if (ptrs.size === 1 && st.scale > 1.01) {
+        dragging = true;
+        lastX = ev.clientX;
+        lastY = ev.clientY;
+        stage.classList.add("is-dragging");
+      }
+    });
+
+    stage.addEventListener("pointermove", (ev) => {
+      if (!ptrs.has(ev.pointerId)) return;
+      ptrs.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+      if (ptrs.size === 2 && pinchStartDist > 0) {
+        const d = getPinchDist();
+        if (d > 0) {
+          st.scale = Math.max(1, Math.min(5, +(pinchStartScale * (d / pinchStartDist)).toFixed(3)));
+          render();
+        }
+      } else if (ptrs.size === 1 && dragging && st.scale > 1.01) {
+        st.tx += ev.clientX - lastX;
+        st.ty += ev.clientY - lastY;
+        lastX = ev.clientX;
+        lastY = ev.clientY;
+        render();
+      }
+    });
+
+    const endPtr = (ev) => {
+      ptrs.delete(ev.pointerId);
+      if (ptrs.size < 2) pinchStartDist = 0;
+      if (ptrs.size === 0) {
+        dragging = false;
+        stage.classList.remove("is-dragging");
+      } else if (ptrs.size === 1 && st.scale > 1.01) {
+        const rem = Array.from(ptrs.values())[0];
+        dragging = true;
+        lastX = rem.x;
+        lastY = rem.y;
+      }
+    };
+    stage.addEventListener("pointerup", endPtr);
+    stage.addEventListener("pointercancel", endPtr);
+    render();
+  });
+}
+
+function openAbsenPsrLightbox(src) {
+  if (!src) return;
+  let wrap = document.getElementById("modalPhotoLightbox");
+  if (!wrap) {
+    wrap = document.createElement("div");
+    wrap.id = "modalPhotoLightbox";
+    wrap.className = "modal-backdrop";
+    wrap.onclick = (ev) => { if (ev.target === wrap) closeModalWithBack("modalPhotoLightbox"); };
+    wrap.innerHTML = `
+      <div class="modal" id="absPsrLightboxBox">
+        <button type="button" class="pv-close-float" onclick="closeModalWithBack('modalPhotoLightbox')" title="Tutup" aria-label="Tutup">✕</button>
+        <div class="modal-body" id="absPsrLightboxBody"></div>
+      </div>
+    `;
+    document.body.appendChild(wrap);
+  }
+  const bodyEl = document.getElementById("absPsrLightboxBody");
+  bodyEl.innerHTML = buildInteractivePhotoViewerHtml(src, "Foto Absen PSR");
+  const pv = bodyEl.querySelector("[data-pv-root]");
+  if (pv) pv.classList.add("pv-lightbox");
+  initInteractivePhotoViewers(bodyEl);
+  openModalWithBack("modalPhotoLightbox");
+}
+
 function openAbsenPsrDetailModal(idx) {
   const r = (window.__absenPsrFilteredRows || [])[idx];
   if (!r) return;
@@ -51357,7 +52843,7 @@ function openAbsenPsrDetailModal(idx) {
     wrap.className = "modal-backdrop";
     wrap.onclick = (ev) => { if (ev.target === wrap) closeModalWithBack("modalAbsenPsrPhoto"); };
     wrap.innerHTML = `
-      <div class="modal" style="max-width:540px;">
+      <div class="modal">
         <div class="modal-header">
           <span id="absPsrModalTitle">Detail Foto Absen PSR</span>
           <button type="button" class="icon-btn" style="color:var(--text)" onclick="closeModalWithBack('modalAbsenPsrPhoto')">✕</button>
@@ -51369,18 +52855,18 @@ function openAbsenPsrDetailModal(idx) {
   }
   const thumb = r.THUMB_URL || (r.FILE_ID ? `https://drive.google.com/thumbnail?id=${encodeURIComponent(r.FILE_ID)}&sz=w1000` : "");
   document.getElementById("absPsrModalTitle").textContent = `${r.NAMA_PSR || "-"} • ${r.JENIS_ABSEN || "-"}`;
-  document.getElementById("absPsrModalBody").innerHTML = `
-    ${thumb ? `<img src="${escapeHtml(thumb)}" alt="Foto Absen PSR" style="width:100%;max-height:360px;object-fit:contain;background:#0f172a;border-radius:10px;margin-bottom:10px;" />` : ""}
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;margin-bottom:8px;">
+  const bodyEl = document.getElementById("absPsrModalBody");
+  bodyEl.innerHTML = `
+    ${thumb ? `<img class="abs-detail-thumb" src="${escapeHtml(thumb)}" alt="Foto Absen PSR" onclick="openAbsenPsrLightbox(this.getAttribute('src'))" title="Klik gambar untuk perbesar / rotasi" />` : ""}
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 8px;font-size:11.5px;margin-bottom:6px;">
       <div><b>Tanggal / Jam:</b><br>${escapeHtml(r.TANGGAL || "-")} ${escapeHtml(r.JAM || "-")}</div>
       <div><b>NIK / Site:</b><br>${escapeHtml(r.NIK || "-")} / ${escapeHtml(r.SITE || "-")}</div>
       <div><b>Keterangan:</b><br>${escapeHtml(r.LOKASI_TUJUAN || r.CATATAN || "-")}</div>
       <div><b>Koordinat:</b><br>${escapeHtml(r.LATITUDE || "-")}, ${escapeHtml(r.LONGITUDE || "-")} (±${escapeHtml(r.AKURASI_M || "-")}m)</div>
     </div>
-    <div style="font-size:12px;margin-bottom:10px;"><b>Alamat:</b><br>${escapeHtml(r.ALAMAT || "-")}</div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      ${r.LINK_MAPS ? `<a class="btn btn-sm btn-soft" href="${escapeHtml(r.LINK_MAPS)}" target="_blank" rel="noopener">🗺 Buka Maps</a>` : ""}
-      ${r.LINK_FOTO ? `<a class="btn btn-sm btn-primary" href="${escapeHtml(r.LINK_FOTO)}" target="_blank" rel="noopener">🖼 Buka Foto di Drive</a>` : ""}
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:8px;font-size:11.5px;">
+      <div style="flex:1;min-width:0;"><b>Alamat:</b><br>${escapeHtml(r.ALAMAT || "-")}</div>
+      ${r.LINK_MAPS ? `<a class="btn btn-sm btn-soft btn-icon-only" href="${escapeHtml(r.LINK_MAPS)}" target="_blank" rel="noopener" title="Buka Maps" aria-label="Buka Maps" style="flex-shrink:0;">🗺</a>` : ""}
     </div>
   `;
   openModalWithBack("modalAbsenPsrPhoto");
@@ -51445,6 +52931,11 @@ function _fmtRupiah(val) {
   return "Rp " + n.toLocaleString("id-ID");
 }
 
+let _outputEditModePswUnlocked = false;
+let _outputQtyPswUnlocked = false;
+let _outputDriverPswUnlocked = false;
+let _outputEvPswUnlocked = false;
+
 function _ensureOutputViewDom() {
   let el = document.getElementById("outputView");
   if (el) return el;
@@ -51454,6 +52945,8 @@ function _ensureOutputViewDom() {
   el.id = "outputView";
   el.className = "out-view";
   el.style.display = "none";
+  const isOnl = !!window.ONLINE_VIEWER_MODE;
+  const addIconSvg = `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`;
   el.innerHTML = `
     <div class="table-bar no-print" style="background:#fff;border:1px solid var(--border);border-radius:8px;">
       <div class="bar-group">
@@ -51461,14 +52954,24 @@ function _ensureOutputViewDom() {
         <button type="button" class="btn btn-soft btn-sm" onclick="goBack()">← Kembali</button>
         <span class="view-bar-title">OUTPUT &amp; INSENTIF</span>
         <button type="button" id="btnOutputHarian" class="btn btn-blue btn-sm" onclick="openOutputHarianModal()">Finish Harian</button>
-        <button type="button" id="btnOutputAddDriver" class="btn btn-primary btn-sm" onclick="openOutputDriverModal()">+ Tambah Driver</button>
-        <button type="button" id="btnOutputEditMode" class="btn btn-soft btn-sm" onclick="toggleOutputInsentifEditMode()">✏️ Edit Data</button>
-        <button type="button" id="btnOutputSave" class="btn btn-primary btn-sm" style="display:none;" onclick="saveOutputInsentifEdits()">💾 Simpan</button>
-        <button type="button" id="btnOutputEvSettings" class="btn btn-soft btn-sm" onclick="openOutputEvRulesModal()">⚙ Pengaturan EV</button>
+        ${isOnl
+          ? `<button type="button" id="btnOutputAddDriver" class="btn btn-blue btn-sm btn-icon-only" onclick="openOutputDriverModal()" title="Tambah Driver / Anggota" aria-label="Tambah Driver / Anggota">${addIconSvg}</button>
+             <button type="button" id="btnOutputEditMode" class="btn btn-soft btn-sm btn-icon-only" onclick="toggleOutputInsentifEditMode()" title="Edit Data" aria-label="Edit Data">✏️</button>
+             <button type="button" id="btnOutputSave" class="btn btn-primary btn-sm btn-icon-only" style="display:none;" onclick="saveOutputInsentifEdits()" title="Simpan" aria-label="Simpan">💾</button>
+             <button type="button" id="btnOutputEvSettings" class="btn btn-soft btn-sm btn-icon-only" onclick="openOutputEvRulesModal()" title="Pengaturan EV" aria-label="Pengaturan EV">⚙</button>`
+          : `<button type="button" id="btnOutputAddDriver" class="btn btn-primary btn-sm" onclick="openOutputDriverModal()">+ Tambah Driver</button>
+             <button type="button" id="btnOutputEditMode" class="btn btn-soft btn-sm" onclick="toggleOutputInsentifEditMode()">✏️ Edit Data</button>
+             <button type="button" id="btnOutputSave" class="btn btn-primary btn-sm" style="display:none;" onclick="saveOutputInsentifEdits()">💾 Simpan</button>
+             <button type="button" id="btnOutputEvSettings" class="btn btn-soft btn-sm" onclick="openOutputEvRulesModal()">⚙ Pengaturan EV</button>`
+        }
       </div>
       <div class="bar-group">
-        <button type="button" class="btn btn-soft btn-sm" onclick="sendOutputWa('INDIVIDU')">👷 Kirim WA Teknisi</button>
-        <button type="button" class="btn btn-soft btn-sm" onclick="sendOutputWa('GROUP')">👥 Kirim WA Grup</button>
+        ${isOnl
+          ? `<button type="button" id="btnOutputWaIndividu" class="btn btn-soft btn-sm btn-icon-only" onclick="sendOutputWa('INDIVIDU')" title="Kirim WA Teknisi" aria-label="Kirim WA Teknisi">👷</button>
+             <button type="button" id="btnOutputWaGroup" class="btn btn-soft btn-sm btn-icon-only" onclick="sendOutputWa('GROUP')" title="Kirim WA Grup" aria-label="Kirim WA Grup">👥</button>`
+          : `<button type="button" id="btnOutputWaIndividu" class="btn btn-soft btn-sm" onclick="sendOutputWa('INDIVIDU')">👷 Kirim WA Teknisi</button>
+             <button type="button" id="btnOutputWaGroup" class="btn btn-soft btn-sm" onclick="sendOutputWa('GROUP')">👥 Kirim WA Grup</button>`
+        }
         <button type="button" id="btnOutputExportXlsx" class="btn btn-soft btn-sm btn-icon-only" onclick="exportOutputInsentifXlsx()" title="Unduh Format XLSX" aria-label="Unduh Format XLSX">${_BTN_EXPORT_ICON_SVG}</button>
       </div>
     </div>
@@ -51483,10 +52986,10 @@ function _ensureOutputViewDom() {
           </div>
         </div>
         <div class="out-table-wrap">
-          <table class="clean-table" id="tblOutputInsentif">
+          <table class="clean-table" id="tblOutputInsentif" data-pop-tbl-key="tblOutputInsentif">
             <thead>
               <tr class="hdr-titles">
-                <th style="width:44px;">No</th>
+                <th class="col-no" data-pop-no-filter="1" style="width:44px;">No</th>
                 <th>Nama Teknisi</th>
                 <th>NIK</th>
                 <th>Job</th>
@@ -51518,6 +53021,7 @@ function _ensureOutputViewDom() {
 async function openOutputInsentifView(pushHist = true) {
   _ensureOutputViewDom();
   outputInsentifState.editMode = false;
+  _outputEditModePswUnlocked = false;
   if (pushHist) _pushHistory({ view: "OUTPUT", table: "OUTPUT" }, true);
   state.activeView = "OUTPUT";
   state.activeTable = "OUTPUT";
@@ -51574,6 +53078,7 @@ function resetOutputFilter() {
   const cur = outputInsentifState.current_month || "";
   outputInsentifState.month = cur;
   outputInsentifState.editMode = false;
+  _resetModalPopupTableStates("outputView");
   loadOutputInsentifData(cur);
 }
 
@@ -51695,7 +53200,9 @@ async function loadUmNasData(monthOverride = null, pullOnline = true) {
     try {
       const qSync = m ? `?month=${encodeURIComponent(m)}&sync=1` : "?sync=1";
       const syncRes = await apiGet(`/api/um_nas${qSync}`);
-      if (syncRes && syncRes.ok && !umNasState.editMode && syncRes.gsheet_sync?.changed) {
+      const prevInSum = (umNasState.data_employees || []).reduce((s, d) => s + (Number(d.indoor_cnt) || 0), 0);
+      const nextInSum = (syncRes?.data_employees || []).reduce((s, d) => s + (Number(d.indoor_cnt) || 0), 0);
+      if (syncRes && syncRes.ok && !umNasState.editMode && (syncRes.gsheet_sync?.changed || prevInSum !== nextInSum)) {
         _applyUmNasPayloadToState(syncRes);
       }
     } catch {}
@@ -51716,10 +53223,20 @@ async function syncUmNasNow(showNotice = true) {
   return res;
 }
 
+let _umNasEditModePswUnlocked = false;
+let _umNasModalEditPswUnlocked = false;
+let _umNasIndoorModalPswUnlocked = false;
+
 function switchUmNasSubTab(tabName) {
   const isTsm = String(umNasState.site || state.siteCode || "TSM").trim().toUpperCase() === "TSM";
-  umNasState.subTab = (isTsm && tabName === "DATA") ? "DATA" : "TABLE";
-  if (umNasState.subTab === "DATA") umNasState.editMode = false;
+  const next = isTsm && ["DATA", "INDOOR"].includes(tabName) ? tabName : "TABLE";
+  umNasState.subTab = next;
+  if (umNasState.subTab !== "TABLE") {
+    umNasState.editMode = false;
+    _umNasEditModePswUnlocked = false;
+  }
+  const umFootBtn = document.querySelector("#umNasView .table-foot .pop-reset-inline-btn");
+  if (umFootBtn) umFootBtn.remove();
   renderUmNasView();
 }
 
@@ -51728,6 +53245,7 @@ function onUmNasMonthChange() {
   if (!sel) return;
   umNasState.month = sel.value;
   umNasState.editMode = false;
+  _umNasEditModePswUnlocked = false;
   loadUmNasData(sel.value);
 }
 
@@ -51787,17 +53305,25 @@ function renderUmNasView() {
   }
   const tsmTabWrap = document.getElementById("umNasTsmTabWrap");
   if (tsmTabWrap) tsmTabWrap.style.display = isTsm ? "inline-flex" : "none";
-  const isDataTab = isTsm && umNasState.subTab === "DATA";
-  document.getElementById("btnUmNasTabTable")?.classList.toggle("active", !isDataTab);
+  const activeSub = isTsm && ["DATA", "INDOOR"].includes(umNasState.subTab) ? umNasState.subTab : "TABLE";
+  const isDataTab = activeSub === "DATA";
+  const isIndoorTab = activeSub === "INDOOR";
+  const isTableTab = activeSub === "TABLE";
+  document.getElementById("btnUmNasTabTable")?.classList.toggle("active", isTableTab);
   document.getElementById("btnUmNasTabData")?.classList.toggle("active", isDataTab);
+  document.getElementById("btnUmNasTabIndoor")?.classList.toggle("active", isIndoorTab);
   const tblPane = document.getElementById("umNasTablePane");
   const dataPane = document.getElementById("umNasDataPane");
+  const indoorPane = document.getElementById("umNasIndoorPane");
   const tblAct = document.getElementById("umNasTableActions");
   const dataAct = document.getElementById("umNasDataActions");
-  if (tblPane) tblPane.style.display = isDataTab ? "none" : "";
+  const indoorAct = document.getElementById("umNasIndoorActions");
+  if (tblPane) tblPane.style.display = isTableTab ? "" : "none";
   if (dataPane) dataPane.style.display = isDataTab ? "" : "none";
-  if (tblAct) tblAct.style.display = isDataTab ? "none" : "flex";
+  if (indoorPane) indoorPane.style.display = isIndoorTab ? "" : "none";
+  if (tblAct) tblAct.style.display = isTableTab ? "flex" : "none";
   if (dataAct) dataAct.style.display = isDataTab ? "flex" : "none";
+  if (indoorAct) indoorAct.style.display = isIndoorTab ? "flex" : "none";
 
   const editBtn = document.getElementById("btnUmNasEditMode");
   const saveBtn = document.getElementById("btnUmNasSave");
@@ -51823,7 +53349,151 @@ function renderUmNasView() {
   if (saveBtn) saveBtn.style.display = (!locked && umNasState.editMode) ? "inline-flex" : "none";
   if (actTh) actTh.style.display = (!locked && umNasState.editMode) ? "" : "none";
   if (isDataTab) renderUmNasDataTable();
+  else if (isIndoorTab) renderUmNasIndoorTable();
   else renderUmNasTableOnly();
+}
+
+function renderUmNasIndoorTable() {
+  const banner = document.getElementById("umNasIndoorBanner");
+  const tbody = document.getElementById("umNasIndoorTbody");
+  const foot = document.getElementById("umNasFootSummary");
+  const list = Array.isArray(umNasState.data_employees) ? umNasState.data_employees : [];
+  const mp = umNasState.moving_period || {};
+  const locked = !!umNasState.is_period_locked;
+  const q = String(document.getElementById("umNasIndoorSearch")?.value || "").trim().toLowerCase();
+  const filtered = list.filter((de) => {
+    if (!q) return true;
+    const dTxt = (de.indoor_dates || []).map((x) => `${x.display || ""} ${x.iso || ""}`).join(" ");
+    return `${de.nik || ""} ${de.nama || ""} ${de.bagian || ""} ${dTxt}`.toLowerCase().includes(q);
+  });
+  if (banner) {
+    banner.innerHTML = `
+      ${locked ? `<div class="um-data-lock-note">🔒 Periode ${escapeHtml(mp.label || mp.month_code || "-")} sudah lewat — data dikunci.</div>` : ""}
+      <div><b>Absen INDOOR UM NAS (${escapeHtml(mp.label || "-")}):</b> Klik baris nama karyawan untuk input tanggal Absen INDOOR. Setiap hari Absen INDOOR pada periode ini otomatis <b>mengurangi nilai LK (PP)</b> karyawan.</div>
+    `;
+  }
+  const totalIndoor = filtered.reduce((acc, d) => acc + (Number(d.indoor_cnt) || 0), 0);
+  if (foot) {
+    foot.textContent = `${filtered.length} karyawan • Total Absen INDOOR: ${totalIndoor} hari (${mp.label || "-"})`;
+  }
+  if (!tbody) return;
+  if (!filtered.length) {
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:18px;color:var(--muted);">Belum ada data karyawan.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = filtered.map((de, idx) => {
+    const keyAttr = escapeHtml(de.key || "").replace(/'/g, "\\'");
+    const dates = Array.isArray(de.indoor_dates) ? de.indoor_dates : [];
+    const chipsHtml = dates.length
+      ? `<div style="display:flex;flex-wrap:wrap;gap:4px;">${dates.map((it) => `
+          <span class="um-indoor-chip">
+            <span>${escapeHtml(it.display || it.iso)}</span>
+            ${(!locked && it.row) ? `<button type="button" class="um-indoor-chip-del" onclick="event.stopPropagation(); deleteUmNasIndoorDate(${Number(it.row)})" title="Hapus tanggal ini" aria-label="Hapus">✕</button>` : ""}
+          </span>
+        `).join("")}</div>`
+      : `<span style="color:var(--muted);font-size:11.5px;">Klik untuk input tanggal</span>`;
+    return `
+      <tr class="um-indoor-row" onclick="openUmNasIndoorModal('${keyAttr}')" title="${locked ? "Periode terkunci" : "Klik untuk input tanggal Absen INDOOR"}">
+        <td style="text-align:center;">${idx + 1}</td>
+        <td>${escapeHtml(de.nik || "-")}</td>
+        <td><b>${escapeHtml(de.nama || "-")}</b></td>
+        <td>${escapeHtml(de.bagian || "-")}</td>
+        <td>${chipsHtml}</td>
+        <td style="text-align:center;"><span class="absh-badge ${Number(de.indoor_cnt || 0) > 0 ? "pulang" : "muted"}">${Number(de.indoor_cnt || 0)} hari</span></td>
+        <td style="text-align:center;"><span class="absh-badge aman">${Number(de.auto_pp_hari || 0)} hari</span></td>
+      </tr>
+    `;
+  }).join("");
+  const indoorTbl = document.getElementById("tblUmNasIndoor");
+  if (indoorTbl) _attachPopupTable(indoorTbl, "umNasView", "tblUmNasIndoor");
+}
+
+async function openUmNasIndoorModal(empKey, skipPswPrompt = false) {
+  if (!_guardUmNasUnlockedUi()) return;
+  const list = Array.isArray(umNasState.data_employees) ? umNasState.data_employees : [];
+  const de = empKey ? list.find((x) => x.key === empKey) : null;
+  if (!de) return;
+  if (window.ONLINE_VIEWER_MODE && !skipPswPrompt) {
+    const okPsw = await _promptOnlineDbPsw(`Masukkan password untuk input Absen INDOOR (${de.nama}).`);
+    if (!okPsw) return;
+    _umNasIndoorModalPswUnlocked = true;
+  } else if (!skipPswPrompt) {
+    _umNasIndoorModalPswUnlocked = false;
+  }
+  document.getElementById("umIndoorEmpKey").value = de.key || "";
+  document.getElementById("umIndoorEmpNama").value = de.nama || "";
+  document.getElementById("umIndoorEmpNik").value = de.nik || "";
+  document.getElementById("umIndoorModalTitle").textContent = `INDOOR: ${de.nama}`;
+  document.getElementById("umIndoorEmpBadge").innerHTML = `<b>${escapeHtml(de.nama)}</b>${de.nik ? ` (${escapeHtml(de.nik)})` : ""} • LK / PP saat ini: <b>${Number(de.auto_pp_hari || 0)} hari</b>${Number(de.indoor_deduct_cnt || 0) > 0 ? ` <span style="color:#b45309;">(−${de.indoor_deduct_cnt}h Indoor)</span>` : ""}`;
+  const todayIso = new Date().toISOString().slice(0, 10);
+  const mp = umNasState.moving_period || {};
+  let defDate = todayIso;
+  if (mp.startIso && mp.endIso && (todayIso < mp.startIso || todayIso > mp.endIso)) {
+    defDate = mp.endIso;
+  }
+  const dInp = document.getElementById("umIndoorDateInp");
+  if (dInp) dInp.value = defDate;
+  const dates = Array.isArray(de.indoor_dates) ? de.indoor_dates : [];
+  const exWrap = document.getElementById("umIndoorExistingWrap");
+  const exList = document.getElementById("umIndoorExistingList");
+  if (exWrap && exList) {
+    exWrap.style.display = dates.length ? "" : "none";
+    exList.innerHTML = dates.map((it) => `
+      <span class="um-indoor-chip">
+        <span>${escapeHtml(it.display || it.iso)}</span>
+        ${it.row ? `<button type="button" class="um-indoor-chip-del" onclick="deleteUmNasIndoorDate(${Number(it.row)}, true)" title="Hapus tanggal ini">✕</button>` : ""}
+      </span>
+    `).join("");
+  }
+  openModalWithBack("modalUmNasIndoorInput");
+  setTimeout(() => dInp?.focus(), 40);
+}
+
+async function submitUmNasIndoorDate() {
+  if (!_guardUmNasUnlockedUi()) return;
+  const nama = String(document.getElementById("umIndoorEmpNama")?.value || "").trim().toUpperCase();
+  const tgl = String(document.getElementById("umIndoorDateInp")?.value || "").trim();
+  if (!nama || !tgl) {
+    showToast("Pilih tanggal Absen INDOOR terlebih dahulu!");
+    return;
+  }
+  const btn = document.getElementById("btnUmIndoorSave");
+  if (btn) btn.disabled = true;
+  try {
+    const useSkipPsw = !!_umNasIndoorModalPswUnlocked;
+    const res = await apiPost("/api/absensi", {
+      sheet: "ABSEN INDOOR",
+      op: "add",
+      values: [nama, tgl, "INDOOR", "DK"],
+      skip_gsheet: true,
+      _skipOnlinePsw: useSkipPsw,
+    });
+    if (!res || !res.ok) {
+      showToast((res && res.error) || "Gagal menyimpan Absen INDOOR");
+      return;
+    }
+    _umNasIndoorModalPswUnlocked = false;
+    closeModalWithBack("modalUmNasIndoorInput");
+    await loadUmNasData(umNasState.month, false);
+    showToast(`✔ Absen INDOOR ${nama} (${tgl}) disimpan`);
+    apiPost("/api/absensi/sync", { sheet: "ABSEN INDOOR", direction: "push", _skipOnlinePsw: true }).catch(() => {});
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+}
+
+async function deleteUmNasIndoorDate(rowIdx, refreshModal = false) {
+  if (!_guardUmNasUnlockedUi()) return;
+  const empKey = String(document.getElementById("umIndoorEmpKey")?.value || "").trim();
+  const res = await apiPost("/api/absensi", { sheet: "ABSEN INDOOR", op: "delete", row: Number(rowIdx), skip_gsheet: true });
+  if (res && res.ok) {
+    await loadUmNasData(umNasState.month, false);
+    if (refreshModal && empKey && document.getElementById("modalUmNasIndoorInput")?.classList.contains("open")) {
+      await openUmNasIndoorModal(empKey, true);
+    }
+    showToast("Tanggal Absen INDOOR dihapus");
+    apiPost("/api/absensi/sync", { sheet: "ABSEN INDOOR", direction: "push", _skipOnlinePsw: true }).catch(() => {});
+  }
 }
 
 function renderUmNasDataTable() {
@@ -51877,6 +53547,7 @@ function renderUmNasDataTable() {
     return;
   }
   const dayShort = { 1: "Sen", 2: "Sel", 3: "Rab", 4: "Kam", 5: "Jum", 6: "Sab" };
+  window._umNasDataFilteredRows = filtered;
   tbody.innerHTML = filtered.map((de, idx) => {
     const keyAttr = escapeHtml(de.key || "").replace(/'/g, "\\'");
     const stBadge = de.emp_type === "HARIAN"
@@ -51896,12 +53567,15 @@ function renderUmNasDataTable() {
         srcDesc = `Manual (${de.manual_pp_hari || 0} hari)`;
       }
     }
-    const workTitle = `Total ${de.total_days}h − Minggu ${de.minggu_cnt}h − LiburNas ${de.libur_nas_cnt}h − Cuti/Absen ${de.absen_cnt}h`;
+    if (Number(de.indoor_deduct_cnt || 0) > 0) {
+      srcDesc += ` <span style="color:#b45309;font-weight:700;">(−${de.indoor_deduct_cnt}h Indoor)</span>`;
+    }
+    const workTitle = `Total ${de.total_days}h − Minggu ${de.minggu_cnt}h − LiburNas ${de.libur_nas_cnt}h − Cuti/Absen ${de.absen_cnt}h${Number(de.indoor_deduct_cnt || 0) > 0 ? ` − Indoor ${de.indoor_deduct_cnt}h` : ""}`;
     const ppTitle = de.pp_source === "AUTO_ASR10" && (de.asr10_dates || []).length
       ? `Tanggal LK ASR10: ${de.asr10_dates.join(", ")}`
       : workTitle;
     return `
-      <tr>
+      <tr onclick="_handleUmNasDataRowClick(event, ${idx})" style="cursor:pointer;" title="Klik baris untuk melihat detail Pengaturan UM &amp; LK">
         <td style="text-align:center;">${idx + 1}</td>
         <td>${escapeHtml(de.nik || "-")}</td>
         <td><b>${escapeHtml(de.nama || "-")}</b></td>
@@ -51909,7 +53583,7 @@ function renderUmNasDataTable() {
         <td style="text-align:center;">${stBadge}</td>
         <td style="text-align:center;">${lkBadge}</td>
         <td>${srcDesc}</td>
-        <td style="text-align:center;" title="${escapeHtml(workTitle)}"><b>${de.hari_kerja_masuk}h</b> <span style="font-size:10.5px;color:var(--muted);">(-L:${de.libur_nas_cnt} -C:${de.absen_cnt})</span></td>
+        <td style="text-align:center;" title="${escapeHtml(workTitle)}"><b>${de.hari_kerja_masuk}h</b> <span style="font-size:10.5px;color:var(--muted);">(-L:${de.libur_nas_cnt} -C:${de.absen_cnt}${Number(de.indoor_deduct_cnt || 0) > 0 ? ` -I:${de.indoor_deduct_cnt}` : ""})</span></td>
         <td style="text-align:center;" title="${escapeHtml(ppTitle)}"><span class="absh-badge aman">${de.auto_pp_hari} hari</span></td>
         <td style="text-align:center;white-space:nowrap;">
           <button type="button" class="btn btn-sm btn-primary btn-icon-only" style="width:26px;min-width:26px;height:24px;min-height:24px;font-size:11px;"${locked ? " disabled" : ""} onclick="openUmNasDataEditModal('${keyAttr}')" title="${locked ? "Periode terkunci" : "Edit Pengaturan LK &amp; UM"}" aria-label="Edit Karyawan">✏️</button>
@@ -51918,10 +53592,79 @@ function renderUmNasDataTable() {
       </tr>
     `;
   }).join("");
+  const dataTbl = document.getElementById("tblUmNasData");
+  if (dataTbl) _attachPopupTable(dataTbl, "umNasView", "tblUmNasData");
 }
 
-function openUmNasDataEditModal(empKey) {
+function _handleUmNasDataRowClick(ev, idx) {
+  if (ev && ev.target && ev.target.closest && ev.target.closest("button, a, input, select, label")) return;
+  openUmNasDataRowDetailModal(idx);
+}
+
+function openUmNasDataRowDetailModal(idx) {
+  const rows = Array.isArray(window._umNasDataFilteredRows) ? window._umNasDataFilteredRows : [];
+  const de = rows[idx];
+  if (!de) return;
+  state.rowDetailMode = "UM_NAS_DATA";
+  state.rowDetailIdx = idx;
+  const mp = umNasState.moving_period || {};
+  const titleEl = document.getElementById("rowDetailTitle");
+  if (titleEl) titleEl.textContent = `Detail Baris #${idx + 1} • DATA UM & LK (${mp.label || umNasState.month || "-"})`;
+  const btnPrev = document.getElementById("btnRowPrev");
+  const btnNext = document.getElementById("btnRowNext");
+  if (btnPrev) btnPrev.disabled = idx <= 0;
+  if (btnNext) btnNext.disabled = idx >= rows.length - 1;
+  const dayShort = { 1: "Sen", 2: "Sel", 3: "Rab", 4: "Kam", 5: "Jum", 6: "Sab" };
+  let srcDesc = "Hari Kerja Masuk";
+  if (de.lk_mode !== "FULL") {
+    if (de.pp_source === "HARIAN_ROLLING") {
+      const dTxt = (de.no_pp_days || []).map((n) => dayShort[n] || n).join(", ") || "-";
+      srcDesc = `Harian Rolling (Non-LK: ${dTxt})${de.rolling_note ? ` • ${de.rolling_note}` : ""}`;
+    } else if (de.pp_source === "AUTO_ASR10") {
+      srcDesc = `Otomatis ASR10 BERES (${de.asr10_lk_hari || 0} tgl unik)`;
+    } else {
+      srcDesc = `Manual (${de.manual_pp_hari || 0} hari)`;
+    }
+  }
+  const fields = [
+    { label: "No", val: String(idx + 1) },
+    { label: "NIK", val: de.nik || "-" },
+    { label: "Nama", val: de.nama || "-" },
+    { label: "Bagian / Jabatan", val: de.bagian || "-" },
+    { label: "Status", val: de.emp_type || "BULANAN" },
+    { label: "Mode LK", val: de.lk_mode || "TIDAK" },
+    { label: "Sumber PP / Keterangan", val: srcDesc },
+    { label: "Total Hari Periode", val: `${Number(de.total_days || 0)} hari` },
+    { label: "Minggu", val: `${Number(de.minggu_cnt || 0)} hari` },
+    { label: "Libur Nasional", val: `${Number(de.libur_nas_cnt || 0)} hari` },
+    { label: "Cuti / Absen", val: `${Number(de.absen_cnt || 0)} hari` },
+    { label: "Absen INDOOR", val: `${Number(de.indoor_deduct_cnt || 0)} hari` },
+    { label: "Hari Kerja Masuk", val: `${Number(de.hari_kerja_masuk || 0)} hari` },
+    { label: "PP UM NAS (Otomatis)", val: `${Number(de.auto_pp_hari || 0)} hari` },
+    { label: "Tanggal LK ASR10", val: (de.asr10_dates || []).length ? de.asr10_dates.join(", ") : "-" },
+  ];
+  const cardsHtml = fields.map((f) => {
+    const rawDisp = String(f.val ?? "").trim();
+    const isEmpty = !rawDisp || rawDisp === "-";
+    return `
+      <div class="row-detail-card">
+        <div class="k-row"><span class="k">${escapeHtml(f.label)}</span></div>
+        <div class="v ${isEmpty ? "empty" : ""}">${escapeHtml(rawDisp || "-")}</div>
+      </div>
+    `;
+  }).join("");
+  _setRowDetailGridHtml(cardsHtml, { cols: Math.min(3, Math.max(1, Math.ceil(fields.length / 2))) });
+}
+
+async function openUmNasDataEditModal(empKey) {
   if (!_guardUmNasUnlockedUi()) return;
+  if (window.ONLINE_VIEWER_MODE) {
+    const okPsw = await _promptOnlineDbPsw(empKey ? "Masukkan password untuk mengedit data karyawan UM NAS." : "Masukkan password untuk menambah karyawan UM NAS.");
+    if (!okPsw) return;
+    _umNasModalEditPswUnlocked = true;
+  } else {
+    _umNasModalEditPswUnlocked = false;
+  }
   const list = Array.isArray(umNasState.data_employees) ? umNasState.data_employees : [];
   const de = empKey ? list.find((x) => x.key === empKey) : null;
   const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
@@ -52019,10 +53762,12 @@ async function submitUmNasDataProfile() {
     no_pp_days: noPpDays,
     rolling_note: gv("umDataEditRollingNote"),
     manual_pp_hari: Number(gv("umDataEditManualPp") || 0) || 0,
+    _skipOnlinePsw: !!_umNasModalEditPswUnlocked,
   };
   const endpoint = key ? "/api/um_nas/data_profile" : "/api/um_nas/data_add_employee";
   const res = await apiPost(endpoint, payload);
   if (res && res.ok) {
+    _umNasModalEditPswUnlocked = false;
     umNasState.moving_period = res.moving_period || umNasState.moving_period;
     umNasState.harian_rolling = res.harian_rolling || umNasState.harian_rolling;
     umNasState.data_employees = Array.isArray(res.data_employees) ? res.data_employees : [];
@@ -52061,6 +53806,7 @@ async function onUmNasHarianRollingChange(modeVal) {
       : `✔ Periode ini diset: ${mode} FULL dulu (otomatis bergantian di periode berikutnya)`;
     showToast(msg);
   } else {
+    renderUmNasDataTable();
     showToast(res?.error || "Gagal mengubah pengaturan rolling harian");
   }
   return res;
@@ -52108,7 +53854,7 @@ function renderUmNasTableOnly() {
   tbody.innerHTML = filtered.map(({ r, idx }) => {
     if (!umNasState.editMode) {
       return `
-        <tr>
+        <tr onclick="_handleUmNasRowClick(event, ${idx})" style="cursor:pointer;" title="Klik baris untuk melihat detail UM NAS">
           <td>${escapeHtml(r.site || "-")}</td>
           <td>${escapeHtml(r.nik || "")}</td>
           <td><b>${escapeHtml(r.nama || "-")}</b></td>
@@ -52152,6 +53898,10 @@ function renderUmNasTableOnly() {
       </tr>
     `;
   }).join("");
+  if (!umNasState.editMode) {
+    const umTbl = document.getElementById("tblUmNas");
+    if (umTbl) _attachPopupTable(umTbl, "umNasView", "tblUmNas");
+  }
 }
 
 function onUmNasCellEdit(idx, field, val) {
@@ -52220,9 +53970,22 @@ function onUmNasCellEdit(idx, field, val) {
   _recalcUmNasGrandBadge(umNasState.draftRows);
 }
 
-function toggleUmNasEditMode() {
+async function toggleUmNasEditMode() {
   if (!umNasState.editMode && !_guardUmNasUnlockedUi()) return;
-  umNasState.editMode = !umNasState.editMode;
+  if (!umNasState.editMode) {
+    if (window.ONLINE_VIEWER_MODE) {
+      const okPsw = await _promptOnlineDbPsw("Masukkan password untuk mengedit tabel UM NAS.");
+      if (!okPsw) return;
+      _umNasEditModePswUnlocked = true;
+    } else {
+      _umNasEditModePswUnlocked = false;
+    }
+    umNasState.editMode = true;
+    _resetModalPopupTableStates("umNasView");
+  } else {
+    umNasState.editMode = false;
+    _umNasEditModePswUnlocked = false;
+  }
   umNasState.draftRows = umNasState.rows.map((r) => ({ ...r }));
   renderUmNasView();
 }
@@ -52232,8 +53995,10 @@ async function saveUmNasEdits() {
   const res = await apiPost("/api/um_nas/save", {
     month: umNasState.month,
     rows: umNasState.draftRows,
+    _skipOnlinePsw: !!_umNasEditModePswUnlocked,
   });
   if (res && res.ok) {
+    _umNasEditModePswUnlocked = false;
     umNasState.rows = Array.isArray(res.rows) ? res.rows : [];
     umNasState.draftRows = umNasState.rows.map((r) => ({ ...r }));
     umNasState.totals = res.totals || { grand_total: 0 };
@@ -52246,8 +54011,15 @@ async function saveUmNasEdits() {
   return res;
 }
 
-function openUmNasAddMemberModal() {
+async function openUmNasAddMemberModal() {
   if (!_guardUmNasUnlockedUi()) return;
+  if (window.ONLINE_VIEWER_MODE) {
+    const okPsw = await _promptOnlineDbPsw("Masukkan password untuk menambah anggota UM NAS.");
+    if (!okPsw) return;
+    _umNasModalEditPswUnlocked = true;
+  } else {
+    _umNasModalEditPswUnlocked = false;
+  }
   const curSite = String(state.siteCode || umNasState.site || "TSM").trim().toUpperCase() || "TSM";
   const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
   setV("umAddSite", curSite);
@@ -52285,8 +54057,10 @@ async function submitUmNasAddMember() {
     u_lembur: Number(gv("umAddLembur") || 0) || 0,
     insentif: Number(gv("umAddInsentif") || 0) || 0,
     tunj_penempatan: Number(gv("umAddTunj") || 0) || 0,
+    _skipOnlinePsw: !!_umNasModalEditPswUnlocked,
   });
   if (res && res.ok) {
+    _umNasModalEditPswUnlocked = false;
     umNasState.rows = Array.isArray(res.rows) ? res.rows : [];
     umNasState.draftRows = umNasState.rows.map((r) => ({ ...r }));
     umNasState.totals = res.totals || { grand_total: 0 };
@@ -52315,6 +54089,54 @@ async function deleteUmNasRow(rowId, resetOnly = false) {
     showToast(resetOnly ? "Baris di-reset ke data Output Teknisi" : "Anggota dihapus dari UM NAS");
   }
   return res;
+}
+
+function _handleUmNasRowClick(ev, idx) {
+  if (ev && ev.target && ev.target.closest && ev.target.closest("button, a, input, select, label")) return;
+  openUmNasRowDetailModal(idx);
+}
+
+function openUmNasRowDetailModal(idx) {
+  const rows = Array.isArray(umNasState.rows) ? umNasState.rows : [];
+  const r = rows[idx];
+  if (!r) return;
+  state.rowDetailMode = "UM_NAS";
+  state.rowDetailIdx = idx;
+  const titleEl = document.getElementById("rowDetailTitle");
+  if (titleEl) titleEl.textContent = `Detail Baris #${idx + 1} • UM NAS`;
+  const btnPrev = document.getElementById("btnRowPrev");
+  const btnNext = document.getElementById("btnRowNext");
+  if (btnPrev) btnPrev.disabled = idx <= 0;
+  if (btnNext) btnNext.disabled = idx >= rows.length - 1;
+
+  const fields = [
+    { label: "Site", val: r.site || "-" },
+    { label: "NIK", val: r.nik || "-" },
+    { label: "Nama Karyawan", val: r.nama || "-" },
+    { label: "Jabatan", val: r.jabatan || "-" },
+    { label: "Output (Unit)", val: String(Number(r.output_unit || 0)) },
+    { label: "Inap (Hari)", val: String(Number(r.inap_hari || 0)) },
+    { label: "UM Inap (Rp)", val: _fmtUmNasRp(r.inap_rp, false) },
+    { label: "PP / LK (Hari)", val: String(Number(r.pp_hari || 0)) },
+    { label: "UM PP / LK (Rp)", val: _fmtUmNasRp(r.pp_rp, false) },
+    { label: "Total UM", val: _fmtUmNasRp(r.total_um, false) },
+    { label: "Uang Lembur", val: _fmtUmNasRp(r.u_lembur, false) },
+    { label: "Insentif", val: _fmtUmNasRp(r.insentif, false) },
+    { label: "Tunj. Penempatan", val: _fmtUmNasRp(r.tunj_penempatan, false) },
+    { label: "Grand Total", val: _fmtUmNasRp(r.grand_total, false) },
+    { label: "Sumber PP", val: r.data_mode_label || (r.manual_pp_hari ? "Edit Manual" : "Otomatis") },
+  ];
+  const cardsHtml = fields.map((f) => {
+    const rawDisp = String(f.val ?? "").trim();
+    const isEmpty = !rawDisp || rawDisp === "-";
+    return `
+      <div class="row-detail-card">
+        <div class="k-row"><span class="k">${escapeHtml(f.label)}</span></div>
+        <div class="v ${isEmpty ? "empty" : ""}">${escapeHtml(rawDisp || "-")}</div>
+      </div>
+    `;
+  }).join("");
+  _setRowDetailGridHtml(cardsHtml, { cols: Math.min(4, Math.max(1, Math.ceil(fields.length / 4))) });
 }
 
 function exportUmNasXlsx() {
@@ -52347,6 +54169,9 @@ async function changeOutputTechJob(nama, newJob) {
     outputInsentifState.totals = res.totals || {};
     renderOutputInsentifView();
     showToast(`Job ${nama} diubah ke ${newJob}`);
+  } else {
+    renderOutputInsentifView();
+    if (res && res.error) showToast(res.error);
   }
 }
 
@@ -52485,8 +54310,21 @@ function onOutputCellEdit(idx, field, val) {
   _recalcOutputDraftSummaryUi();
 }
 
-function toggleOutputInsentifEditMode() {
-  outputInsentifState.editMode = !outputInsentifState.editMode;
+async function toggleOutputInsentifEditMode() {
+  if (!outputInsentifState.editMode) {
+    if (window.ONLINE_VIEWER_MODE) {
+      const okPsw = await _promptOnlineDbPsw("Masukkan password untuk mengedit tabel Output & Insentif.");
+      if (!okPsw) return;
+      _outputEditModePswUnlocked = true;
+    } else {
+      _outputEditModePswUnlocked = false;
+    }
+    outputInsentifState.editMode = true;
+    _resetModalPopupTableStates("outputView");
+  } else {
+    outputInsentifState.editMode = false;
+    _outputEditModePswUnlocked = false;
+  }
   outputInsentifState.draftRows = (outputInsentifState.rows || []).map((r) => ({ ...r }));
   renderOutputInsentifView();
 }
@@ -52495,11 +54333,13 @@ async function saveOutputInsentifEdits() {
   const res = await apiPost("/api/output_insentif/save", {
     month: outputInsentifState.month || "",
     rows: outputInsentifState.draftRows || [],
+    _skipOnlinePsw: !!_outputEditModePswUnlocked,
   });
   if (!res || !res.ok) {
     showToast((res && res.error) || "Gagal menyimpan perubahan Insentif");
     return res;
   }
+  _outputEditModePswUnlocked = false;
   outputInsentifState.rows = res.rows || [];
   outputInsentifState.draftRows = (outputInsentifState.rows || []).map((r) => ({ ...r }));
   outputInsentifState.totals = res.totals || {};
@@ -52541,8 +54381,15 @@ function renderOutputInsentifView() {
   const editBtn = document.getElementById("btnOutputEditMode");
   const saveBtn = document.getElementById("btnOutputSave");
   if (editBtn) {
-    editBtn.textContent = outputInsentifState.editMode ? "✖ Batal Edit" : "✏️ Edit Data";
-    editBtn.className = outputInsentifState.editMode ? "btn btn-sm btn-danger" : "btn btn-soft btn-sm";
+    if (window.ONLINE_VIEWER_MODE) {
+      editBtn.textContent = outputInsentifState.editMode ? "✖" : "✏️";
+      editBtn.className = outputInsentifState.editMode ? "btn btn-sm btn-danger btn-icon-only" : "btn btn-soft btn-sm btn-icon-only";
+      editBtn.title = outputInsentifState.editMode ? "Batal Edit" : "Edit Data";
+      editBtn.setAttribute("aria-label", editBtn.title);
+    } else {
+      editBtn.textContent = outputInsentifState.editMode ? "✖ Batal Edit" : "✏️ Edit Data";
+      editBtn.className = outputInsentifState.editMode ? "btn btn-sm btn-danger" : "btn btn-soft btn-sm";
+    }
   }
   if (saveBtn) saveBtn.style.display = outputInsentifState.editMode ? "inline-flex" : "none";
 
@@ -52619,7 +54466,7 @@ function renderOutputInsentifView() {
             ? `<button type="button" class="btn btn-sm" style="height:24px;padding:0 8px;font-size:11px;background:#fef3c7;color:#b45309;border:1px solid #f59e0b;font-weight:700;" onclick="selectOutputTechMonth('${safeName}')">${r.wip_comp_cnt} WIP COMP</button>`
             : (r.total_unit > 0 ? `<button type="button" class="btn btn-soft btn-sm" style="height:24px;padding:0 8px;font-size:11px;" onclick="selectOutputTechMonth('${safeName}')">Detail (${r.total_unit})</button>` : `-`));
       return `
-        <tr${isDrv ? ` style="background:#f8fafc;"` : ""}>
+        <tr onclick="_handleOutputRowClick(event, ${idx})"${isDrv ? ` data-out-driver="1"` : ""} style="cursor:pointer;${isDrv ? "background:#f8fafc;" : ""}" title="Klik baris untuk melihat detail Output &amp; Insentif">
           <td class="col-no">${r.no}</td>
           <td>${namaCell}</td>
           <td>${escapeHtml(r.nik || "-")}</td>
@@ -52647,7 +54494,7 @@ function renderOutputInsentifView() {
     }).join("");
     if (rows.length) {
       html += `
-        <tr style="background:#f0fdfa;font-weight:800;">
+        <tr data-pop-skip="1" style="background:#f0fdfa;font-weight:800;">
           <td colspan="4" style="text-align:right;">TOTAL</td>
           <td style="text-align:center;" data-out-tot="in_cnt">${tot.in_cnt || 0}</td>
           <td style="text-align:center;" data-out-tot="out_cnt">${tot.out_cnt || 0}</td>
@@ -52686,6 +54533,85 @@ function renderOutputInsentifView() {
     tierBody.innerHTML = tRows.join("");
   }
   _syncAndApplyMenuColVisibility("OUTPUT");
+  if (!outputInsentifState.editMode) {
+    const outTbl = document.getElementById("tblOutputInsentif");
+    if (outTbl) _attachPopupTable(outTbl, "outputView", "tblOutputInsentif");
+  }
+}
+
+function _handleOutputRowClick(ev, idx) {
+  if (ev && ev.target && ev.target.closest && ev.target.closest("button, a, input, select, label, .out-ins-edit-btn, .out-job-sel")) return;
+  openOutputRowDetailModal(idx);
+}
+
+function openOutputRowDetailModal(idx) {
+  const rows = Array.isArray(outputInsentifState.rows) ? outputInsentifState.rows : [];
+  const r = rows[idx];
+  if (!r) return;
+  state.rowDetailMode = "OUTPUT";
+  state.rowDetailIdx = idx;
+  const monLbl = outputInsentifState.month === "ALL" ? "Semua Bulan" : (outputInsentifState.month || outputInsentifState.current_month || "-");
+  const titleEl = document.getElementById("rowDetailTitle");
+  if (titleEl) titleEl.textContent = `Detail Baris #${r.no || (idx + 1)} • OUTPUT & INSENTIF (${monLbl})`;
+  const btnPrev = document.getElementById("btnRowPrev");
+  const btnNext = document.getElementById("btnRowNext");
+  if (btnPrev) btnPrev.disabled = idx <= 0;
+  if (btnNext) btnNext.disabled = idx >= rows.length - 1;
+
+  const isDrv = !!r.is_driver;
+  const safeName = escapeHtml(r.orig_nama || r.nama || "").replace(/'/g, "\\'");
+  const safePartner = escapeHtml(r.partner_nama || "").replace(/'/g, "\\'");
+  const selCls = Number(r.selisih || 0) >= 0 ? "#166534" : "#b91c1c";
+  const ketBadge = r.ket === "KURANG"
+    ? `<span class="badge bad">KURANG</span>`
+    : `<span class="badge ok">${escapeHtml(r.ket || "-")}</span>`;
+  const fields = [
+    { label: "No", val: String(r.no || (idx + 1)) },
+    { label: isDrv ? "Nama Driver" : "Nama Teknisi", val: r.nama || "-" },
+    { label: "NIK", val: r.nik || "-" },
+    { label: "Job", val: isDrv ? `DRIVER (${r.job || "-"})` : (r.job || "-") },
+    ...(isDrv ? [{ label: "Teknisi Partner", val: r.partner_nama || "-" }] : []),
+    { label: "IN", val: String(Number(r.in_cnt || 0)) },
+    { label: "OUT", val: String(Number(r.out_cnt || 0)) },
+    { label: "AC", val: String(Number(r.ac_cnt || 0)) },
+    { label: "EV L1", val: String(Number(r.ev_l1 || 0)) },
+    { label: "EV L2", val: String(Number(r.ev_l2 || 0)) },
+    { label: "EV L3", val: String(Number(r.ev_l3 || 0)) },
+    { label: "Total Unit", val: String(Number(r.total_unit || 0)) },
+    { label: "Konversi", val: Number(r.konversi || 0).toLocaleString("id-ID", { maximumFractionDigits: 2 }) },
+    { label: "Target", val: String(Number(r.target || 0)) },
+    { label: "Selisih", val: `${r.selisih > 0 ? "+" : ""}${r.selisih}`, badgeHtml: `<span style="color:${selCls};font-weight:800;">${r.selisih > 0 ? "+" : ""}${escapeHtml(String(r.selisih ?? 0))}</span>` },
+    { label: "Keterangan", val: r.ket || "-", badgeHtml: ketBadge },
+    { label: "Insentif (Rp)", val: r.insentif > 0 ? _fmtRupiah(r.insentif) : "-" },
+    { label: "Status Input", val: (!isDrv && (r.qty_overridden || r.row_overridden)) ? "Edit Manual" : "Otomatis" },
+  ];
+
+  const cardsHtml = fields.map((f) => {
+    const rawDisp = String(f.val ?? "").trim();
+    const isEmpty = !rawDisp || rawDisp === "-";
+    const valHtml = f.badgeHtml || (isEmpty ? `<span class="empty">-</span>` : escapeHtml(rawDisp));
+    return `
+      <div class="row-detail-card">
+        <div class="k-row"><span class="k">${escapeHtml(f.label)}</span></div>
+        <div class="v ${isEmpty && !f.badgeHtml ? "empty" : ""}">${valHtml}</div>
+      </div>
+    `;
+  }).join("");
+
+  const actionTarget = isDrv ? safePartner : safeName;
+  const actionLabel = isDrv
+    ? `Lihat Riwayat Partner (${Number(r.total_unit || 0)})`
+    : (Number(r.wip_comp_cnt || 0) > 0 ? `Lihat Riwayat (${r.wip_comp_cnt} WIP COMP / ${Number(r.total_unit || 0)} Finish)` : `Lihat Riwayat Case (${Number(r.total_unit || 0)})`);
+  const riwCardHtml = (Number(r.total_unit || 0) > 0 || Number(r.wip_comp_cnt || 0) > 0)
+    ? `<div class="row-detail-card span-all" style="border-color:rgba(13,148,136,0.45);background:rgba(13,148,136,0.08);">
+         <div class="k-row"><span class="k">Riwayat Case &amp; Finish</span></div>
+         <div style="margin-top:6px;">
+           <button type="button" class="btn btn-primary btn-sm" onclick="selectOutputTechMonth('${actionTarget}')">${escapeHtml(actionLabel)}</button>
+         </div>
+       </div>`
+    : "";
+
+  _setRowDetailGridHtml(`${cardsHtml}${riwCardHtml}`, { cols: Math.min(4, Math.max(1, Math.ceil(fields.length / 4))) });
 }
 
 function _ensureOutputQtyEditModal() {
@@ -52710,10 +54636,17 @@ function _ensureOutputQtyEditModal() {
   return el;
 }
 
-function openOutputQtyEditModal(techName) {
+async function openOutputQtyEditModal(techName) {
   const rows = outputInsentifState.rows || [];
   const row = rows.find((r) => String(r.orig_nama || r.nama || "").trim().toUpperCase() === String(techName || "").trim().toUpperCase() || String(r.nama || "").trim().toUpperCase() === String(techName || "").trim().toUpperCase());
   if (!row) return;
+  if (window.ONLINE_VIEWER_MODE) {
+    const okPsw = await _promptOnlineDbPsw(`Masukkan password untuk edit Qty & Insentif (${row.nama}).`);
+    if (!okPsw) return;
+    _outputQtyPswUnlocked = true;
+  } else {
+    _outputQtyPswUnlocked = false;
+  }
   _ensureOutputQtyEditModal();
   const monLbl = outputInsentifState.month === "ALL" ? "Semua Bulan" : (outputInsentifState.month || outputInsentifState.current_month || "-");
   document.getElementById("outQtyEditTitle").textContent = `Edit Qty & Insentif Rp — ${row.nama} (${monLbl})`;
@@ -52778,6 +54711,7 @@ async function saveOutputQtyEdit(isReset = false) {
     nama,
     month: outputInsentifState.month || "",
     reset: !!isReset,
+    _skipOnlinePsw: !!_outputQtyPswUnlocked,
   };
   if (!isReset) {
     payload.in_cnt = Math.max(0, parseInt(document.getElementById("outQtyIn")?.value || "0", 10) || 0);
@@ -52797,6 +54731,7 @@ async function saveOutputQtyEdit(isReset = false) {
     showToast((res && res.error) || "Gagal menyimpan Qty Insentif");
     return;
   }
+  _outputQtyPswUnlocked = false;
   outputInsentifState.rows = res.rows || [];
   outputInsentifState.draftRows = (outputInsentifState.rows || []).map((r) => ({ ...r }));
   outputInsentifState.drivers = Array.isArray(res.drivers) ? res.drivers : outputInsentifState.drivers;
@@ -52828,7 +54763,14 @@ function _ensureOutputDriverModal() {
   return el;
 }
 
-async function openOutputDriverModal(editDriverId = "") {
+async function openOutputDriverModal(editDriverId = "", skipPswPrompt = false) {
+  if (window.ONLINE_VIEWER_MODE && !skipPswPrompt && !document.getElementById("modalOutputDriver")?.classList?.contains("open")) {
+    const okPsw = await _promptOnlineDbPsw("Masukkan password untuk mengatur Driver / Partner.");
+    if (!okPsw) return;
+    _outputDriverPswUnlocked = true;
+  } else if (!skipPswPrompt && !document.getElementById("modalOutputDriver")?.classList?.contains("open")) {
+    _outputDriverPswUnlocked = false;
+  }
   _ensureOutputDriverModal();
   const body = document.getElementById("outDriverModalBody");
   const curDrivers = Array.isArray(outputInsentifState.drivers) ? outputInsentifState.drivers : [];
@@ -52946,6 +54888,7 @@ async function saveOutputDriver() {
     partner_nama,
     month: outputInsentifState.month || "",
     manual_insentif: rawDrvIns !== "",
+    _skipOnlinePsw: !!_outputDriverPswUnlocked,
   };
   if (rawDrvIns !== "") payloadDrv.insentif = Math.max(0, parseInt(rawDrvIns, 10) || 0);
   const res = await apiPost("/api/output_insentif/driver", payloadDrv);
@@ -52953,6 +54896,7 @@ async function saveOutputDriver() {
     showToast((res && res.error) || "Gagal menyimpan Driver");
     return;
   }
+  _outputDriverPswUnlocked = false;
   outputInsentifState.drivers = Array.isArray(res.drivers) ? res.drivers : [];
   outputInsentifState.rows = res.rows || [];
   outputInsentifState.draftRows = (outputInsentifState.rows || []).map((r) => ({ ...r }));
@@ -52978,7 +54922,7 @@ async function deleteOutputDriver(id, nama) {
   outputInsentifState.totals = res.totals || {};
   renderOutputInsentifView();
   if (document.getElementById("modalOutputDriver")?.classList.contains("open")) {
-    openOutputDriverModal("");
+    openOutputDriverModal("", true);
   }
   showToast(`Driver ${nama || ""} dihapus`);
 }
@@ -53008,7 +54952,11 @@ async function sendOutputWa(mode = "GROUP") {
 async function openOutputHarianModal() {
   const modal = document.getElementById("modalOutputHarian");
   const body = document.getElementById("outputHarianBody");
+  const titleEl = document.getElementById("outputHarianTitle");
   if (!modal || !body) return;
+  if (titleEl) {
+    titleEl.textContent = window.ONLINE_VIEWER_MODE ? "FINISH HARIAN" : "Finish / Complete Harian Teknisi";
+  }
   outputInsentifState.dailyFocus = null;
   _resetModalPopupTableStates("modalOutputHarian");
   body.innerHTML = `<div style="text-align:center;padding:30px;color:var(--muted);">Memuat data Finish / Complete Harian...</div>`;
@@ -53131,7 +55079,10 @@ function renderOutputHarianModal() {
   const dim = Number(d.days_in_month || 31);
   const incBatal = !!d.include_batal;
   if (titleEl) {
-    titleEl.textContent = `Finish / Complete Harian Teknisi — Bulan Berjalan (${monLbl})`;
+    const onlineMon = String(monLbl || "").replace(/-/g, " ").trim().toUpperCase();
+    titleEl.textContent = window.ONLINE_VIEWER_MODE
+      ? `FINISH HARIAN ${onlineMon}`
+      : `Finish / Complete Harian Teknisi — Bulan Berjalan (${monLbl})`;
   }
 
   const dayHeaders = [];
@@ -53301,6 +55252,13 @@ async function openOutputEvRulesModal() {
   const modal = document.getElementById("modalOutputEvRules");
   const body = document.getElementById("outputEvRulesBody");
   if (!modal || !body) return;
+  if (window.ONLINE_VIEWER_MODE) {
+    const okPsw = await _promptOnlineDbPsw("Masukkan password untuk mengatur kode EV.");
+    if (!okPsw) return;
+    _outputEvPswUnlocked = true;
+  } else {
+    _outputEvPswUnlocked = false;
+  }
   const res = await apiGet(`/api/output_insentif${outputInsentifState.month ? `?month=${encodeURIComponent(outputInsentifState.month)}` : ""}`);
   if (res && res.ok && res.ev_rules) {
     outputInsentifState.ev_rules = _normUiEvRules(res.ev_rules);
@@ -53367,11 +55325,13 @@ async function saveOutputEvRules() {
   const res = await apiPost("/api/output_insentif/ev_rules", {
     ev_rules: rules,
     month: outputInsentifState.month || "",
+    _skipOnlinePsw: !!_outputEvPswUnlocked,
   });
   if (!res || !res.ok) {
     showToast((res && res.error) || "Gagal menyimpan pengaturan kode EV");
     return;
   }
+  _outputEvPswUnlocked = false;
   outputInsentifState.ev_rules = _normUiEvRules(res.ev_rules || rules);
   if (res.report && res.report.ok) {
     outputInsentifState.month = res.report.month || outputInsentifState.month;
@@ -54179,7 +56139,7 @@ function coResetLiveClock() {
 async function saveCashOpnameData(notify = false) {
   if (!cashOpnameState.data) return;
   clearTimeout(cashOpnameState.saveTimer);
-  const res = await apiPost("/api/cash_opname", { data: cashOpnameState.data }).catch(() => null);
+  const res = await apiPost("/api/cash_opname", { data: cashOpnameState.data, _skipOnlinePsw: !notify }).catch(() => null);
   if (res && res.ok && res.data) {
     cashOpnameState.data = res.data;
     if (notify) showToast("Laporan Cash Opname disimpan");
@@ -55923,6 +57883,12 @@ async function _silentPeriodicSheetSync(force = false) {
         const absResList = await Promise.all(["M ABSEN", "ABSEN INDOOR", "MASTER LK"].map((sh) => apiPost("/api/absensi/sync", { sheet: sh, direction: "pull" }).catch(() => null)));
         if (absResList.some((r) => r && r.pull && r.pull.ok) && state.activeView === "ABSENSI") {
           await loadAbsensiData();
+        }
+        if (isTsm) {
+          const umSyncRes = await apiGet("/api/um_nas?sync=1").catch(() => null);
+          if (umSyncRes && umSyncRes.ok && !umNasState.editMode && state.activeView === "UM_NAS" && umSyncRes.gsheet_sync?.changed) {
+            _applyUmNasPayloadToState(umSyncRes);
+          }
         }
       })(),
       (async () => {
@@ -57860,19 +59826,7 @@ function openTagihanRowDetailModal(idx) {
     `;
   }).join("");
 
-  const bodyEl = document.getElementById("rowDetailBody");
-  if (bodyEl) {
-    bodyEl.innerHTML = `<div class="row-detail-grid">${cardsHtml}</div>`;
-    const gridEl = bodyEl.querySelector(".row-detail-grid");
-    if (gridEl) {
-      const cols = Math.min(4, Math.max(1, Math.ceil(fields.length / 5)));
-      gridEl.style.setProperty("--rd-cols", String(cols));
-    }
-  }
-  const modalEl = document.getElementById("modalRowDetail");
-  if (modalEl && !modalEl.classList.contains("open")) {
-    openModalWithBack("modalRowDetail");
-  }
+  _setRowDetailGridHtml(cardsHtml, { cols: Math.min(4, Math.max(1, Math.ceil(fields.length / 5))) });
 }
 
 function renderTagihanInvoiceView() {
@@ -58443,12 +60397,7 @@ function openGotwRowDetailModal(idx) {
     `;
   }).join("");
 
-  const bodyEl = document.getElementById("rowDetailBody");
-  if (bodyEl) bodyEl.innerHTML = `<div class="row-detail-grid is-rows-6">${cardsHtml}</div>`;
-  const modalEl = document.getElementById("modalRowDetail");
-  if (modalEl && !modalEl.classList.contains("open")) {
-    openModalWithBack("modalRowDetail");
-  }
+  _setRowDetailGridHtml(cardsHtml, { isRows6: true });
 }
 
 function renderGotwView() {
