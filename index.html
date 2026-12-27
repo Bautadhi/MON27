@@ -38409,9 +38409,20 @@ let _pendingHistorySyncTimer = null;
 let _historyBackMicrotaskQueued = false;
 let _inPopstateDispatch = false;
 
+const _IS_IN_PORTAL_IFRAME = (() => {
+  try { return typeof window !== "undefined" && window.self !== window.top; } catch { return true; }
+})();
+
 function _exitOnlineToPortal(fromPopstate = false) {
   _allowOnlinePortalExit = true;
   _historyBackMicrotaskQueued = false;
+  if (_IS_IN_PORTAL_IFRAME) {
+    const curDepth = (history.state && typeof history.state.depth === "number") ? Math.max(0, Number(history.state.depth)) : 0;
+    try {
+      window.parent.postMessage({ type: "PORTAL_CLOSE_APP", childSteps: curDepth }, "*");
+      return;
+    } catch {}
+  }
   const fallbackUrl = _onlineEntryReferrer
     || (window.location.hostname.endsWith("github.io") ? _ONLINE_PORTAL_URL : "");
   const curDepth = (history.state && typeof history.state.depth === "number") ? Number(history.state.depth) : 0;
@@ -38591,7 +38602,10 @@ function _syncAppHistoryGuard(viewOverride = null) {
     } else {
       _historyBackMicrotaskQueued = false;
       if (_pendingHistorySyncTarget === null) {
-        history.replaceState(makePayload(desiredDepth), "", desiredDepth <= _appGuardBaseDepth ? "#dashboard" : curHash);
+        const _isPortalOwned = !!(history.state && (history.state.portalAppFrame || history.state.portalRoot));
+        if (!(_IS_IN_PORTAL_IFRAME && _isPortalOwned)) {
+          history.replaceState(makePayload(desiredDepth), "", desiredDepth <= _appGuardBaseDepth ? "#dashboard" : curHash);
+        }
       }
     }
   } catch {}
@@ -39840,15 +39854,8 @@ function goBack(fromPopstate = false) {
     return;
   }
   if (window.ONLINE_VIEWER_MODE) {
-    const nowMs = Date.now();
-    if (nowMs <= _onlineDashExitDeadline) {
-      _onlineDashExitDeadline = 0;
-      _exitOnlineToPortal(fromPopstate);
-      return;
-    }
-    _onlineDashExitDeadline = nowMs + 2800;
-    showToast("Klik 1x lagi untuk keluar", 2800);
-    _syncAppHistoryGuard();
+    _onlineDashExitDeadline = 0;
+    _exitOnlineToPortal(fromPopstate);
     return;
   }
   if (!fromPopstate && window.history.length > 1 && window.location.protocol !== "file:") {
