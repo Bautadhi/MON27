@@ -8256,6 +8256,48 @@ body[data-online-viewer="1"] #gotwView > .table-bar .gotw-badges-subrow {
   body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) #umNasView > .table-bar .sla-tab-group {
     order: 3;
   }
+  body[data-online-viewer="1"] #umNasView > .table-bar #umNasOutputMonthWrap:not([style*="display: none"]):not([style*="display:none"]) {
+    order: 1 !important;
+    margin-left: auto !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 3px !important;
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+    max-width: calc(100% - 155px) !important;
+  }
+  body[data-online-viewer="1"] #umNasView > .table-bar #umNasOutputMonthWrap label {
+    font-size: 10.5px !important;
+    flex-shrink: 0 !important;
+  }
+  body[data-online-viewer="1"] #umNasView > .table-bar #umNasOutputMonthSel {
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: min(132px, 35vw) !important;
+    flex: 0 1 auto !important;
+    padding: 0 18px 0 6px !important;
+    text-overflow: ellipsis !important;
+    overflow: hidden !important;
+    white-space: nowrap !important;
+  }
+  body[data-online-viewer="1"] #umNasView > .table-bar .view-bar-title {
+    margin-right: 4px !important;
+    padding-right: 2px !important;
+    min-width: 0 !important;
+    flex-shrink: 1 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+  body[data-online-viewer="1"] #umNasView > .table-bar > .um-nas-row-break {
+    display: block !important;
+    order: 1 !important;
+    flex-basis: 100% !important;
+    width: 100% !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
   body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView):not(#gotwView) > .table-bar .badge,
   body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView):not(#gotwView) > .table-bar .gsheet-pill,
   body[data-online-viewer="1"]:not([data-view="DASHBOARD"]) .content > section:not(#dashboardView):not(#gotwView) > .table-bar .um-nas-month-badge,
@@ -8763,11 +8805,17 @@ body[data-theme="dark"] .um-nas-lock-badge {
   width: 115px;
   min-width: 85px;
 }
+.um-nas-row-break {
+  display: none;
+}
 .um-nas-output-wrap {
   display: inline-flex;
   align-items: center;
   gap: 4px;
   flex-shrink: 0;
+}
+body[data-online-viewer="1"] #umNasView > .table-bar #umNasOutputMonthWrap {
+  order: 99;
 }
 .um-nas-output-wrap label {
   font-size: 11px;
@@ -10367,6 +10415,7 @@ body[data-view="PERMINTAAN_TOKO"] .content {
             <button type="button" id="btnUmNasIndoorSync" class="btn btn-soft btn-sm btn-icon-only" onclick="syncUmNasNow(true)" title="Sinkronisasi Absen INDOOR" aria-label="Sinkronisasi Absen INDOOR"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg></button>
             <button type="button" id="btnUmNasIndoorExport" class="btn btn-soft btn-sm btn-icon-only" onclick="exportUmNasXlsx()" title="Download Excel UM NAS" aria-label="Download Excel"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><polyline points="9.5 15.5 12 18 14.5 15.5"/></svg></button>
           </div>
+          <span class="um-nas-row-break" aria-hidden="true"></span>
         </div>
         <div id="umNasTablePane" class="table-scroll" style="flex:1;min-height:0;overflow:auto;">
           <table id="tblUmNas" data-pop-tbl-key="tblUmNas" class="clean-table um-nas-table">
