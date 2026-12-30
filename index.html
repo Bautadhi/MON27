@@ -2223,6 +2223,9 @@ tr.uf-sel-row.selected { background: #ccfbf1 !important; font-weight: 700; }
   display: flex; gap: 18px; align-items: flex-start; justify-content: flex-start; flex-wrap: nowrap;
   width: max-content; min-width: 100%; margin: 0 auto;
 }
+.doc-layout.doc-layout-trd {
+  align-items: flex-start;
+}
 .doc-sheet {
   background: #ffffff; color: #0f172a; width: 860px; max-width: 100%;
   padding: 26px 30px; border-radius: 6px; border: 1px solid #cbd5e1;
@@ -2359,23 +2362,70 @@ img.doc-trd-gbj-sig { max-width: 155px; }
   overflow-y: auto;
 }
 .doc-side-panel.doc-side-panel-trd {
-  width: 520px; padding: 10px 12px;
+  width: 520px; padding: 12px 14px;
+  position: static;
+  align-self: flex-start;
+  height: auto;
+  min-height: 0;
   max-height: none; overflow-y: visible;
+  display: flex; flex-direction: column; gap: 10px;
 }
-.doc-trd-side-head { margin-bottom: 8px; }
+.doc-trd-side-head {
+  margin-bottom: 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e2e8f0;
+}
 .doc-trd-side-grid {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 8px 10px; align-items: start;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; align-items: start;
 }
-.doc-trd-side-col { min-width: 0; }
-.doc-side-panel-trd .doc-side-group { margin-bottom: 7px; }
-.doc-side-panel-trd .doc-side-label { font-size: 10.5px; margin-bottom: 3px; }
-.doc-side-panel-trd .doc-side-input { padding: 4px 7px; font-size: 11px; }
-.doc-side-panel-trd .doc-toggle-row { padding: 4px 6px; margin-bottom: 4px; }
-.doc-side-panel-trd .doc-matrix-img { max-height: 92px; object-fit: contain; }
+.doc-trd-side-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.doc-side-panel-trd .doc-side-group {
+  margin-bottom: 0;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.doc-side-panel-trd .doc-trd-subgrid-2 .doc-side-group {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  margin-bottom: 2px;
+}
+.doc-side-panel-trd .doc-trd-pic-group {
+  margin-top: 0;
+}
+.doc-side-panel-trd .doc-side-label { font-size: 10.5px; margin-bottom: 4px; color: #0f766e; font-weight: 700; }
+.doc-side-panel-trd .doc-side-input { padding: 5px 8px; font-size: 11.5px; background: #ffffff; }
+.doc-side-panel-trd .doc-toggle-row { padding: 5px 7px; margin-bottom: 4px; background: #ffffff; }
+.doc-side-panel-trd .doc-toggle-row:last-child { margin-bottom: 0; }
+.doc-side-panel-trd .doc-matrix-img { max-height: 115px; object-fit: contain; }
+.doc-side-panel-trd details {
+  margin-bottom: 0 !important;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 8px;
+  padding: 8px 10px !important;
+}
+.doc-side-panel-trd details .doc-side-group {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
 .doc-trd-subgrid-2 {
   display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 8px 10px;
 }
-.doc-trd-subgrid-2 .doc-side-group { margin-bottom: 4px; }
+.doc-trd-subgrid-2 .doc-side-group { margin-bottom: 2px; }
 .doc-side-title {
   font-size: 12px; font-weight: 700; color: #0f766e; text-transform: uppercase;
   letter-spacing: 0.04em; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-bottom: 12px;
@@ -2572,10 +2622,20 @@ img.doc-trd-gbj-sig { max-width: 155px; }
   width: 100%; background: #f1f5f9;
 }
 .doc-pic-btn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 8px; }
-.doc-pic-slot-ctrl { display: flex; align-items: stretch; gap: 3px; min-width: 0; }
-.doc-pic-ins-btn { flex: 1; min-width: 0; justify-content: center; padding: 5px 6px !important; }
+.doc-pic-slot-ctrl { display: flex; align-items: stretch; gap: 4px; min-width: 0; }
+.doc-pic-ins-btn {
+  flex: 1; min-width: 0; height: 32px; justify-content: center; padding: 0 8px !important;
+  position: relative; gap: 4px; background: #ffffff; border-color: #cbd5e1; color: #0f172a;
+}
+.doc-pic-ins-btn:hover { background: #eff6ff; border-color: #3b82f6; color: #1d4ed8; }
+.doc-pic-ins-btn.has-pic { background: #ecfdf5; border-color: #10b981; color: #047857; }
+.doc-pic-slot-badge {
+  position: absolute; top: 2px; right: 4px;
+  font-size: 9px; font-weight: 800; line-height: 1;
+  color: inherit; opacity: 0.85;
+}
 .doc-pic-del-btn {
-  flex: 0 0 28px; padding: 0 !important; justify-content: center;
+  flex: 0 0 32px; height: 32px; padding: 0 !important; justify-content: center;
   color: #dc2626; border-color: #fecaca; background: #fff5f5;
 }
 .doc-pic-del-btn:hover { background: #fee2e2; border-color: #f87171; }
@@ -13861,10 +13921,69 @@ window.__EMBEDDED_PERMINTAAN_TOKO_HTML__ = "PCFET0NUWVBFIGh0bWw+CjxodG1sIGxhbmc9
     return 1;
   }
 
-  function _clearOutputQtyOverridesOnDataUpdate() {
-    // Pertahankan seluruh input/edit manual Output & Insentif pengguna agar tidak hilang saat update ASR10 / Drive U / ASA1.
-    // Pengembalian ke perhitungan otomatis dilakukan eksplisit melalui tombol Reset baris / Qty.
-    return;
+  function _clearOutputQtyOverridesOnDataUpdate(targetMonth = "", opts = {}) {
+    const cleanMon = _u(targetMonth || "")
+      .replace(/^DES\b/, "DEC").replace(/^MEI\b/, "MAY").replace(/^AGT\b/, "AUG").replace(/^OKT\b/, "OCT");
+    const isAll = !cleanMon || cleanMon === "ALL";
+    const clearDriverManualIns = !!(opts && opts.clearDriverManualIns);
+    let qtyChanged = false;
+    let rowChanged = false;
+    if (mem.outputQtyOverrides && typeof mem.outputQtyOverrides === "object") {
+      if (isAll) {
+        if (Object.keys(mem.outputQtyOverrides).length > 0) {
+          mem.outputQtyOverrides = {};
+          qtyChanged = true;
+        }
+      } else {
+        const pref = `${cleanMon}::`;
+        for (const k of Object.keys(mem.outputQtyOverrides)) {
+          if (k.startsWith(pref)) {
+            delete mem.outputQtyOverrides[k];
+            qtyChanged = true;
+          }
+        }
+      }
+    }
+    if (mem.outputRowOverrides && typeof mem.outputRowOverrides === "object") {
+      const pref = `${cleanMon}::`;
+      for (const [ovKey, ovVal] of Object.entries(mem.outputRowOverrides)) {
+        if (!ovVal || typeof ovVal !== "object") continue;
+        if (!isAll && !ovKey.startsWith(pref)) continue;
+        const isDrv = ovKey.includes("::DRV:");
+        if (isDrv) {
+          const resetFields = [
+            "has_qty", "in_cnt", "out_cnt", "ac_cnt", "ev_l1", "ev_l2", "ev_l3",
+            "manual_total_unit", "total_unit", "manual_konversi", "konversi",
+            "manual_target", "target", "manual_selisih", "selisih", "manual_ket", "ket",
+          ];
+          if (clearDriverManualIns) resetFields.push("manual_insentif", "insentif");
+          for (const fk of resetFields) {
+            if (fk in ovVal) {
+              delete ovVal[fk];
+              rowChanged = true;
+            }
+          }
+        } else {
+          if (ovVal.job && ["MULTI IN", "MULTI OUT", "SPESIALIS AC"].includes(_u(ovVal.job))) {
+            const techIdx = ovKey.indexOf("::TECH:");
+            if (techIdx >= 0) {
+              const tNm = _u(ovKey.slice(techIdx + 7)).replace(/\s+/g, " ").trim();
+              if (tNm && (!mem.outputJobOverrides || !mem.outputJobOverrides[tNm])) {
+                if (!mem.outputJobOverrides || typeof mem.outputJobOverrides !== "object") mem.outputJobOverrides = {};
+                mem.outputJobOverrides[tNm] = _u(ovVal.job);
+              }
+            }
+          }
+          delete mem.outputRowOverrides[ovKey];
+          rowChanged = true;
+        }
+      }
+    }
+    if (opts && opts.persist) {
+      if (qtyChanged) idbSet("kv", "outputQtyOverrides", mem.outputQtyOverrides || {}).catch(() => {});
+      if (rowChanged) idbSet("kv", "outputRowOverrides", mem.outputRowOverrides || {}).catch(() => {});
+    }
+    return qtyChanged || rowChanged;
   }
 
   function _fixedDriverInsentifTsmLocal(nama, site = "") {
@@ -33973,6 +34092,22 @@ function nonaktifkanTriggerAsr10SatuJam() {
       return computeOutputInsentifLocal(mKey);
     }
 
+    if (p === "/api/output_insentif/refresh") {
+      const today = new Date();
+      const curMon = fmtMMMYY(new Date(today.getFullYear(), today.getMonth(), today.getDate())).toUpperCase();
+      const rawMon = _u(body.month || "")
+        .replace(/^DES\b/, "DEC").replace(/^MEI\b/, "MAY").replace(/^AGT\b/, "AUG").replace(/^OKT\b/, "OCT");
+      const mKey = rawMon || curMon;
+      _clearOutputQtyOverridesOnDataUpdate(mKey, { persist: true });
+      mem._outputRefreshAtMs = Date.now();
+      await idbSet("kv", "outputQtyOverrides", mem.outputQtyOverrides || {});
+      await idbSet("kv", "outputRowOverrides", mem.outputRowOverrides || {});
+      if (!_isOnlineReadSourceActive()) {
+        _scheduleTsmOnlineSnapshotPush(["AUX_DATA"], 600);
+      }
+      return computeOutputInsentifLocal(mKey);
+    }
+
     if (p === "/api/output_insentif/driver") {
       const curSite = _u(mem.siteCode || "TSM") || "TSM";
       if (!mem.outputDriversBySite || typeof mem.outputDriversBySite !== "object") mem.outputDriversBySite = {};
@@ -38068,22 +38203,25 @@ function nonaktifkanTriggerAsr10SatuJam() {
           mem.outputJobOverrides = _mergeFlatMapKeepLocal(mem.outputJobOverrides, aux.outputJobOverrides);
         }
       }
-      if (aux.outputQtyOverrides && typeof aux.outputQtyOverrides === "object") mem.outputQtyOverrides = _mergeFlatMapKeepLocal(mem.outputQtyOverrides, aux.outputQtyOverrides);
-      if (aux.outputRowOverrides && typeof aux.outputRowOverrides === "object") {
-        mem.outputRowOverrides = _mergeFlatMapKeepLocal(mem.outputRowOverrides, aux.outputRowOverrides);
-        if (keepLocalOutputJob && mem.outputJobOverrides && mem.outputRowOverrides) {
-          for (const [ovK, ovV] of Object.entries(mem.outputRowOverrides)) {
-            if (!ovV || typeof ovV !== "object") continue;
-            const ti = ovK.indexOf("::TECH:");
-            if (ti >= 0) {
-              const tNm = _u(ovK.slice(ti + 7)).replace(/\s+/g, " ").trim();
-              if (tNm && mem.outputJobOverrides[tNm] && ovV.job !== mem.outputJobOverrides[tNm]) {
-                ovV.job = mem.outputJobOverrides[tNm];
-                ovV.manual_konversi = false;
-                ovV.manual_target = false;
-                ovV.manual_selisih = false;
-                ovV.manual_ket = false;
-                ovV.manual_insentif = false;
+      const skipOldOutputQty = Number(mem._outputRefreshAtMs || 0) > auxTsMs;
+      if (!skipOldOutputQty) {
+        if (aux.outputQtyOverrides && typeof aux.outputQtyOverrides === "object") mem.outputQtyOverrides = _mergeFlatMapKeepLocal(mem.outputQtyOverrides, aux.outputQtyOverrides);
+        if (aux.outputRowOverrides && typeof aux.outputRowOverrides === "object") {
+          mem.outputRowOverrides = _mergeFlatMapKeepLocal(mem.outputRowOverrides, aux.outputRowOverrides);
+          if (keepLocalOutputJob && mem.outputJobOverrides && mem.outputRowOverrides) {
+            for (const [ovK, ovV] of Object.entries(mem.outputRowOverrides)) {
+              if (!ovV || typeof ovV !== "object") continue;
+              const ti = ovK.indexOf("::TECH:");
+              if (ti >= 0) {
+                const tNm = _u(ovK.slice(ti + 7)).replace(/\s+/g, " ").trim();
+                if (tNm && mem.outputJobOverrides[tNm] && ovV.job !== mem.outputJobOverrides[tNm]) {
+                  ovV.job = mem.outputJobOverrides[tNm];
+                  ovV.manual_konversi = false;
+                  ovV.manual_target = false;
+                  ovV.manual_selisih = false;
+                  ovV.manual_ket = false;
+                  ovV.manual_insentif = false;
+                }
               }
             }
           }
@@ -39421,6 +39559,7 @@ function _isOnlineDbMutationPost(url, body) {
     "/api/local_data_mode",
     "/api/psr/mode",
     "/api/output_insentif/batal_option",
+    "/api/output_insentif/refresh",
     "/api/report_stock/priority",
     "/api/report_stock/sync",
     "/api/checkboxes/clear",
@@ -49996,7 +50135,7 @@ function renderTradeInDoc(sh, valAt, cellAt, picMap = {}, tradeInData = null) {
   };
 
   return `
-    <div class="doc-layout">
+    <div class="doc-layout doc-layout-trd">
       <div class="doc-pages-stack">
         <!-- HALAMAN 1 (PORTRAIT): HANYA SURAT TRADE IN -->
         <div class="doc-sheet doc-portrait doc-trd-p1">
@@ -50169,11 +50308,6 @@ function renderTradeInDoc(sh, valAt, cellAt, picMap = {}, tradeInData = null) {
 
         <div class="doc-trd-side-grid">
           <div class="doc-trd-side-col">
-            <div class="doc-side-group">
-              <div style="font-size:10px;font-weight:700;color:#b91c1c;margin-bottom:3px;">*KHUSUS SIZE INI, KOLOM TYPE &amp; BIAYA HARUS KOSONG</div>
-              <img class="doc-matrix-img" src="assets/forms/image27.png" alt="Tabel Umur LED TV" onclick="window.open(this.src,'_blank')" title="Klik untuk perbesar tabel Umur LED TV" />
-            </div>
-
             ${docSideInput(sh, "Tanggal beli : (DD/MM/YYYY)", 8, 17, cellAt(8, 17), "Isi DD/MM/YYYY (cth: 16/08/2023)")}
 
             <div class="doc-side-group">
@@ -50236,18 +50370,24 @@ function renderTradeInDoc(sh, valAt, cellAt, picMap = {}, tradeInData = null) {
               </div>
             </div>
 
-            <div class="doc-side-group" style="border-top:1px solid #e2e8f0;padding-top:6px;margin-bottom:0;">
+            <div class="doc-side-group doc-trd-pic-group" style="margin-bottom:0;">
               <div class="doc-side-label">Lampiran Foto (Halaman 2)</div>
               <div class="doc-pic-btn-grid">
-                ${[1, 2, 3, 4, 5, 6, 7, 8].map((s) => `
+                ${[1, 2, 3, 4, 5, 6, 7, 8].map((s) => {
+                  const hasPic = !!picMap[String(s)];
+                  return `
                   <div class="doc-pic-slot-ctrl">
-                    <button class="btn btn-sm doc-pic-ins-btn" onclick="triggerPicUpload('TRADE_IN',${s})">INSERT PIC ${s}</button>
+                    <button type="button" class="btn btn-sm doc-pic-ins-btn${hasPic ? " has-pic" : ""}" onclick="triggerPicUpload('TRADE_IN',${s})" title="Input Foto PIC ${s}${hasPic ? " (Sudah ada foto)" : ""}" aria-label="Input Foto PIC ${s}">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                      <span class="doc-pic-slot-badge">${s}</span>
+                    </button>
                     <button type="button" class="btn btn-sm doc-pic-del-btn" onclick="clearSingleFormPic('TRADE_IN',${s})" title="Hapus Foto PIC ${s}" aria-label="Hapus Foto PIC ${s}">🗑</button>
                     <input id="picInput_TRADE_IN_${s}" type="file" accept="image/*" style="display:none" onchange="uploadFormPic('TRADE_IN',${s},this)" />
                   </div>
-                `).join("")}
+                `;
+                }).join("")}
               </div>
-              <button class="btn btn-sm doc-btn-danger" style="width:100%;" onclick="clearFormPics('TRADE_IN')">HAPUS SEMUA PICTURE</button>
+              <button class="btn btn-sm doc-btn-danger" style="width:100%;justify-content:center;" onclick="clearFormPics('TRADE_IN')">HAPUS SEMUA PICTURE</button>
             </div>
           </div>
         </div>
@@ -55588,6 +55728,7 @@ function _ensureOutputViewDom() {
   el.style.display = "none";
   const isOnl = !!window.ONLINE_VIEWER_MODE;
   const addIconSvg = `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`;
+  const refreshIconSvg = `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>`;
   el.innerHTML = `
     <div class="table-bar no-print" style="background:#fff;border:1px solid var(--border);border-radius:8px;">
       <div class="bar-group">
@@ -55595,6 +55736,7 @@ function _ensureOutputViewDom() {
         <button type="button" class="btn btn-soft btn-sm" onclick="goBack()">← Kembali</button>
         <span class="view-bar-title">OUTPUT &amp; INSENTIF</span>
         <button type="button" id="btnOutputHarian" class="btn btn-blue btn-sm" onclick="openOutputHarianModal()">Finish Harian</button>
+        <button type="button" id="btnOutputRefresh" class="btn btn-soft btn-sm btn-icon-only" onclick="refreshOutputInsentifNow()" title="Refresh data sesuai data Finish terbaru" aria-label="Refresh Output &amp; Insentif">${refreshIconSvg}</button>
         ${isOnl
           ? `<button type="button" id="btnOutputAddDriver" class="btn btn-blue btn-sm btn-icon-only" onclick="openOutputDriverModal()" title="Tambah Driver / Anggota" aria-label="Tambah Driver / Anggota">${addIconSvg}</button>
              <button type="button" id="btnOutputEditMode" class="btn btn-soft btn-sm btn-icon-only" onclick="toggleOutputInsentifEditMode()" title="Edit Data" aria-label="Edit Data">✏️</button>
@@ -55723,6 +55865,40 @@ function resetOutputFilter() {
   outputInsentifState.editMode = false;
   _resetModalPopupTableStates("outputView");
   loadOutputInsentifData(cur);
+}
+
+async function refreshOutputInsentifNow() {
+  await _runWithLoader("Menyegarkan Output & Insentif...", async () => {
+    if (window.ONLINE_VIEWER_MODE && window.LocalEngine && typeof window.LocalEngine.loadTsmOnlineSnapshot === "function") {
+      await window.LocalEngine.loadTsmOnlineSnapshot(true).catch(() => {});
+    } else if (typeof _isTsmLocalOnlineSwitchActive === "function" && _isTsmLocalOnlineSwitchActive() && typeof _pullTsmLocalOnlineDataNow === "function") {
+      await _pullTsmLocalOnlineDataNow(true).catch(() => {});
+    }
+    const curM = outputInsentifState.month || "";
+    const qSync = curM ? `?month=${encodeURIComponent(curM)}&sync=1` : "?sync=1";
+    await apiGet(`/api/output_insentif${qSync}`).catch(() => {});
+    const res = await apiPost("/api/output_insentif/refresh", { month: curM });
+    if (res && res.ok) {
+      outputInsentifState.month = res.month || "";
+      outputInsentifState.current_month = res.current_month || res.month || "";
+      outputInsentifState.months = res.months || [];
+      outputInsentifState.include_batal = !!res.include_batal;
+      if (res.ev_rules) outputInsentifState.ev_rules = res.ev_rules;
+      outputInsentifState.drivers = Array.isArray(res.drivers) ? res.drivers : [];
+      outputInsentifState.rows = res.rows || [];
+      outputInsentifState.records = res.records || [];
+      outputInsentifState.draftRows = (outputInsentifState.rows || []).map((r) => ({ ...r }));
+      outputInsentifState.totals = res.totals || {};
+      outputInsentifState.tiers_in = res.tiers_in || [];
+      outputInsentifState.tiers_out = res.tiers_out || [];
+      outputInsentifState.editMode = false;
+      _outputEditModePswUnlocked = false;
+      renderOutputInsentifView();
+      showToast("✔ Data Output & Insentif disegarkan sesuai data Finish terbaru");
+    } else {
+      showToast((res && res.error) || "Gagal menyegarkan Output & Insentif");
+    }
+  }, 150);
 }
 
 function _computeOutputDraftTotals(rows) {
