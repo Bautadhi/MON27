@@ -10597,6 +10597,7 @@ body[data-online-viewer="1"] #modalNotifHistory .notif-history-item {
                     <th>QTY AVAILABLE</th>
                     <th>HASIL SO</th>
                     <th>SELISIH SO</th>
+                    <th>FOTO</th>
                   </tr>
                 </thead>
                 <tbody id="soPartTbody"></tbody>
@@ -11539,6 +11540,7 @@ body[data-online-viewer="1"] #modalNotifHistory .notif-history-item {
               <th>Jabatan</th>
               <th>Password</th>
               <th style="text-align:center;">Status</th>
+              <th style="text-align:center;">INPUT PIC</th>
               <th style="text-align:center;">Aksi</th>
             </tr>
           </thead>
@@ -11588,9 +11590,16 @@ body[data-online-viewer="1"] #modalNotifHistory .notif-history-item {
             <option value="NONAKTIF">NONAKTIF</option>
           </select>
         </div>
-        <div class="form-field" style="margin:0;grid-column:span 2;">
+        <div class="form-field" style="margin:0;">
           <label for="soUserPassword">Password *</label>
           <input id="soUserPassword" type="text" placeholder="Password login APK SO" autocomplete="off" />
+        </div>
+        <div class="form-field" style="margin:0;">
+          <label for="soUserInputPic">INPUT PIC (Wajib Foto di SO)</label>
+          <select id="soUserInputPic">
+            <option value="OFF">OFF</option>
+            <option value="ON">ON</option>
+          </select>
         </div>
         <div style="grid-column:span 2;display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
           <button type="button" class="btn btn-sm btn-soft" onclick="closeModalWithBack('modalSoPartUserForm')">Batal</button>
@@ -11614,6 +11623,10 @@ body[data-online-viewer="1"] #modalNotifHistory .notif-history-item {
         <div class="form-field" style="margin:0;">
           <label for="soAdminQtyInput">QTY SO *</label>
           <input id="soAdminQtyInput" type="number" min="0" step="any" placeholder="Masukkan jumlah fisik (angka >= 0)" required style="height:38px;" />
+        </div>
+        <div class="form-field" style="margin:0;">
+          <label for="soAdminFotoInput">Upload / Ganti Foto SO ke Google Drive (Opsional)</label>
+          <input id="soAdminFotoInput" type="file" accept="image/*" style="font-size:12px;" />
         </div>
       </div>
       <div class="modal-foot">
@@ -16874,9 +16887,9 @@ function _bonParseRp(val) {
   if (typeof val === "number" && isFinite(val)) return Math.round(val);
   var cl = String(val || "").replace(/^'+/, "").trim();
   if (!cl) return 0;
-  if (/^-?\d+(?:\.\d{1,2})?$/.test(cl)) return Math.round(parseFloat(cl) || 0);
-  if (/^-?\d+(?:,\d{1,2})$/.test(cl)) return Math.round(parseFloat(cl.replace(",", ".")) || 0);
-  if (/^-?\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{1,2})$/.test(cl)) cl = cl.replace(/[.,]\d{1,2}$/, "");
+  if (/^-?\\d+(?:\\.\\d{1,2})?$/.test(cl)) return Math.round(parseFloat(cl) || 0);
+  if (/^-?\\d+(?:,\\d{1,2})$/.test(cl)) return Math.round(parseFloat(cl.replace(",", ".")) || 0);
+  if (/^-?\\d{1,3}(?:[.,]\\d{3})+(?:[.,]\\d{1,2})$/.test(cl)) cl = cl.replace(/[.,]\\d{1,2}$/, "");
   var digits = cl.replace(/[^0-9-]/g, "");
   return Math.round(parseFloat(digits || "0") || 0);
 }
@@ -17195,23 +17208,27 @@ function _soParseNum(v) {
   if (typeof v === "number" && isFinite(v)) return v;
   var s = _soCleanTxt(v);
   if (!s) return NaN;
-  if (/^-?\d{1,3}(?:\.\d{3})+(?:,\d+)?$/.test(s)) return parseFloat(s.replace(/\./g, "").replace(",", "."));
+  if (/^-?\\d{1,3}(?:\\.\\d{3})+(?:,\\d+)?$/.test(s)) return parseFloat(s.replace(/\\./g, "").replace(",", "."));
   return parseFloat(s.replace(",", "."));
 }
 function _soEnsureUsersSheet() {
-  var hdrs = ["NIK", "NAMA", "PASSWORD", "SITE", "JABATAN", "STATUS", "CREATED_AT", "UPDATED_AT"];
+  var hdrs = ["NIK", "NAMA", "PASSWORD", "SITE", "JABATAN", "STATUS", "CREATED_AT", "UPDATED_AT", "INPUT_PIC"];
   var sh = _ensureSheet("USER SO", hdrs);
   try {
+    var curH = sh.getRange(1, 1, 1, Math.max(hdrs.length, sh.getLastColumn())).getDisplayValues()[0];
+    if (String(curH[8] || "").trim().toUpperCase() !== "INPUT_PIC") {
+      sh.getRange(1, 9).setValue("INPUT_PIC");
+    }
     sh.getRange(1, 1, Math.max(sh.getMaxRows(), 2), 1).setNumberFormat("@");
     sh.getRange(1, 3, Math.max(sh.getMaxRows(), 2), 1).setNumberFormat("@");
   } catch (_) {}
   return sh;
 }
 function _soEnsurePartSheet() {
-  var hdrs = ["KEY_SO", "SITE", "DESKRIPSI_LOKASI", "NIK", "NAMA_TEKNISI", "PART", "DESKRIPSI_PART", "UOM", "QTY_AVAILABLE", "QTY_SO", "SELISIH", "SO_BY", "SO_AT", "UPDATED_AT", "STOCK_UPDATED_AT"];
+  var hdrs = ["KEY_SO", "SITE", "DESKRIPSI_LOKASI", "NIK", "NAMA_TEKNISI", "PART", "DESKRIPSI_PART", "UOM", "QTY_AVAILABLE", "QTY_SO", "SELISIH", "SO_BY", "SO_AT", "UPDATED_AT", "STOCK_UPDATED_AT", "LINK_FOTO"];
   var sh = _ensureSheet("SO PART", hdrs);
   try {
-    var curH = sh.getRange(1, 1, 1, hdrs.length).getDisplayValues()[0];
+    var curH = sh.getRange(1, 1, 1, Math.max(hdrs.length, sh.getLastColumn())).getDisplayValues()[0];
     var h2 = String(curH[2] || "").trim().toUpperCase();
     var h5 = String(curH[5] || "").trim().toUpperCase();
     var h6 = String(curH[6] || "").trim().toUpperCase();
@@ -17239,13 +17256,17 @@ function _soEnsurePartSheet() {
       if (String(curH[14] || "").trim().toUpperCase() !== "STOCK_UPDATED_AT") {
         sh.getRange(1, 15).setValue("STOCK_UPDATED_AT");
       }
+      if (String(curH[15] || "").trim().toUpperCase() !== "LINK_FOTO") {
+        sh.getRange(1, 16).setValue("LINK_FOTO");
+      }
     }
   } catch (_) {}
   return sh;
 }
 function _soReadUsers() {
   var sh = _soEnsureUsersSheet();
-  var vals = sh.getLastRow() > 1 ? sh.getRange(2, 1, sh.getLastRow() - 1, 8).getDisplayValues() : [];
+  var colCnt = Math.max(9, sh.getLastColumn());
+  var vals = sh.getLastRow() > 1 ? sh.getRange(2, 1, sh.getLastRow() - 1, colCnt).getDisplayValues() : [];
   var out = [];
   for (var i = 0; i < vals.length; i++) {
     var r = vals[i];
@@ -17260,7 +17281,8 @@ function _soReadUsers() {
       jabatan: String(r[4] || "TEKNISI").trim().toUpperCase() || "TEKNISI",
       status: String(r[5] || "AKTIF").trim().toUpperCase() || "AKTIF",
       created_at: String(r[6] || "").trim(),
-      updated_at: String(r[7] || "").trim()
+      updated_at: String(r[7] || "").trim(),
+      input_pic: _soParseConfirmFlag(r[8], false)
     });
   }
   return out;
@@ -17269,7 +17291,8 @@ function _soReadRows() {
   var sh = _soEnsurePartSheet();
   var lastR = sh.getLastRow();
   if (lastR <= 1) return [];
-  var rng = sh.getRange(2, 1, lastR - 1, 15);
+  var colCnt = Math.max(16, sh.getLastColumn());
+  var rng = sh.getRange(2, 1, lastR - 1, colCnt);
   var vals = rng.getDisplayValues();
   var raws = rng.getValues();
   var out = [];
@@ -17305,10 +17328,57 @@ function _soReadRows() {
       so_by: String(r[11] || "").trim(),
       so_at: String(r[12] || "").trim(),
       updated_at: String(r[13] || "").trim(),
-      stock_updated_at: String(r[14] || "").trim()
+      stock_updated_at: String(r[14] || "").trim(),
+      link_foto: String(r[15] || "").trim()
     });
   }
   return out;
+}
+function _soGetOrCreatePhotoFolder() {
+  var baseFolder = null;
+  try { baseFolder = DriveApp.getFolderById("1MXmh8-CgF8Ndfrl9E1vw9KbobAvS7xxg"); } catch (_) { baseFolder = null; }
+  if (!baseFolder) {
+    try {
+      var ss = SpreadsheetApp.getActiveSpreadsheet();
+      if (ss) {
+        var parents = DriveApp.getFileById(ss.getId()).getParents();
+        if (parents.hasNext()) baseFolder = parents.next();
+      }
+    } catch (_) {}
+  }
+  if (!baseFolder) baseFolder = DriveApp.getRootFolder();
+  var subIt = baseFolder.getFoldersByName("SO_PART_FOTO");
+  if (subIt.hasNext()) return subIt.next();
+  return baseFolder.createFolder("SO_PART_FOTO");
+}
+function _soSavePhotoToDrive(b64Raw, rawName, site, nik, part) {
+  var raw = String(b64Raw || "").trim();
+  if (!raw) return null;
+  var mime = "image/jpeg";
+  var m = raw.match(/^data:(image\\/[a-zA-Z0-9+.-]+);base64,/i);
+  if (m && m[1]) mime = String(m[1]).toLowerCase();
+  var cleanB64 = raw.replace(/^data:image\\/[a-zA-Z0-9+.-]+;base64,/i, "").trim();
+  if (!cleanB64) return null;
+  var ext = mime.indexOf("png") !== -1 ? "png" : (mime.indexOf("webp") !== -1 ? "webp" : "jpg");
+  var stamp = Utilities.formatDate(new Date(), _bonTz(), "yyyyMMdd_HHmmss");
+  var cleanPart = String(part || "PART").replace(/[^A-Za-z0-9_-]+/g, "_").slice(0, 32) || "PART";
+  var cleanNik = String(nik || "TSM").replace(/[^A-Za-z0-9_-]+/g, "_").slice(0, 20) || "TSM";
+  var fName = String(rawName || "").trim() || ("SO_PART_" + (site || "TSM") + "_" + cleanNik + "_" + cleanPart + "_" + stamp + "." + ext);
+  var blob = Utilities.newBlob(Utilities.base64Decode(cleanB64), mime, fName);
+  var folder = _soGetOrCreatePhotoFolder();
+  var file = folder.createFile(blob);
+  try { file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW); } catch (_) {}
+  return { link_foto: file.getUrl(), file_id: file.getId() };
+}
+function _soResolveUserInputPic(users, nik, nama) {
+  var qNik = _bonCleanNik(nik);
+  var qNama = String(nama || "").trim().toUpperCase();
+  for (var i = 0; i < users.length; i++) {
+    var u = users[i];
+    if (qNik && _bonMatchNik(u.nik, qNik)) return !!u.input_pic;
+    if (!qNik && qNama && String(u.nama || "").trim().toUpperCase() === qNama) return !!u.input_pic;
+  }
+  return false;
 }
 function _soParseConfirmFlag(v, fb) {
   if (v === undefined || v === null || v === "") return fb !== false;
@@ -17383,7 +17453,7 @@ function _handleSoPartAction(action, body) {
       if (!found) return { ok: false, error: "NIK belum terdaftar di USER SO." };
       if (found.status === "NONAKTIF") return { ok: false, error: "Akun USER SO sedang NONAKTIF." };
       if (String(found.password) !== String(psw)) return { ok: false, error: "Password salah." };
-      return { ok: true, user: { nik: found.nik, nama: found.nama, site: found.site, jabatan: found.jabatan, status: found.status } };
+      return { ok: true, user: { nik: found.nik, nama: found.nama, site: found.site, jabatan: found.jabatan, status: found.status, input_pic: !!found.input_pic } };
     }
     if (act === "so_part_change_password") {
       var cNik = _bonCleanNik(p.nik);
@@ -17424,12 +17494,15 @@ function _handleSoPartAction(action, body) {
       }
       var finalPsw = sPsw || (tgt ? tgt.password : "");
       if (!finalPsw) return { ok: false, error: "Password wajib diisi untuk user baru." };
-      var rVals = [sNik, sNama, finalPsw, sSite, sJab, sSt, tgt ? (tgt.created_at || nowStr) : nowStr, nowStr];
+      var sPic = (p.input_pic !== undefined && p.input_pic !== null && String(p.input_pic).trim() !== "")
+        ? (_soParseConfirmFlag(p.input_pic, false) ? "ON" : "OFF")
+        : ((tgt && tgt.input_pic) ? "ON" : "OFF");
+      var rVals = [sNik, sNama, finalPsw, sSite, sJab, sSt, tgt ? (tgt.created_at || nowStr) : nowStr, nowStr, sPic];
       if (tgt) {
-        shUs.getRange(tgt.row_num, 1, 1, 8).setNumberFormat("@").setValues([rVals]);
+        shUs.getRange(tgt.row_num, 1, 1, 9).setNumberFormat("@").setValues([rVals]);
       } else {
         shUs.appendRow(rVals);
-        shUs.getRange(shUs.getLastRow(), 1, 1, 8).setNumberFormat("@");
+        shUs.getRange(shUs.getLastRow(), 1, 1, 9).setNumberFormat("@");
       }
       SpreadsheetApp.flush();
       return { ok: true, sheet: "USER SO", nik: sNik, users: _soReadUsers() };
@@ -17450,9 +17523,9 @@ function _handleSoPartAction(action, body) {
         }
       }
       var rgRow = shRg.getLastRow() + 1;
-      shRg.getRange(rgRow, 1, 1, 8).setNumberFormat("@").setValues([[rgNik, rgNama, rgPsw, rgSite, rgJab, "AKTIF", nowStr, nowStr]]);
+      shRg.getRange(rgRow, 1, 1, 9).setNumberFormat("@").setValues([[rgNik, rgNama, rgPsw, rgSite, rgJab, "AKTIF", nowStr, nowStr, "OFF"]]);
       SpreadsheetApp.flush();
-      return { ok: true, sheet: "USER SO", user: { nik: rgNik, nama: rgNama, site: rgSite, jabatan: rgJab, status: "AKTIF" } };
+      return { ok: true, sheet: "USER SO", user: { nik: rgNik, nama: rgNama, site: rgSite, jabatan: rgJab, status: "AKTIF", input_pic: false } };
     }
     if (act === "so_part_user_delete") {
       var dNik = _bonCleanNik(p.nik);
@@ -17475,8 +17548,9 @@ function _handleSoPartAction(action, body) {
       try { PropertiesService.getScriptProperties().setProperty("SO_PART_STOCK_UPDATED_AT", stockUpdStr); } catch (_) {}
       var shS = _soEnsurePartSheet();
       var lastRS = shS.getLastRow();
-      var oldRawS = lastRS > 1 ? shS.getRange(2, 1, lastRS - 1, 15).getValues() : [];
-      var oldDispS = lastRS > 1 ? shS.getRange(2, 1, lastRS - 1, 15).getDisplayValues() : [];
+      var colCntS = Math.max(16, shS.getLastColumn());
+      var oldRawS = lastRS > 1 ? shS.getRange(2, 1, lastRS - 1, colCntS).getValues() : [];
+      var oldDispS = lastRS > 1 ? shS.getRange(2, 1, lastRS - 1, colCntS).getDisplayValues() : [];
       var otherSiteRows = [];
       var scannedByKey = {};
       for (var ios = 0; ios < oldRawS.length; ios++) {
@@ -17503,7 +17577,8 @@ function _handleSoPartAction(action, body) {
           String(rDisp[11] || "").trim(),
           String(rDisp[12] || "").trim(),
           String(rDisp[13] || "").trim(),
-          String(rDisp[14] || stockUpdStr).trim()
+          String(rDisp[14] || stockUpdStr).trim(),
+          String(rDisp[15] || "").trim()
         ];
         var hasQty = _soCleanTxt(rDisp[9]) !== "" || (typeof rRaw[9] === "number" && isFinite(rRaw[9]));
         if (hasQty) {
@@ -17557,20 +17632,22 @@ function _handleSoPartAction(action, body) {
           "",
           "",
           nowStr,
-          stockUpdStr
+          stockUpdStr,
+          ""
         ]);
         updatedCnt++;
       }
       var allOutS = otherSiteRows.concat(tsmOut);
-      if (lastRS > 1) shS.getRange(2, 1, lastRS - 1, 15).clearContent();
+      if (lastRS > 1) shS.getRange(2, 1, lastRS - 1, 16).clearContent();
       if (allOutS.length) {
         try {
           shS.getRange(2, 1, allOutS.length, 1).setNumberFormat("@");
           shS.getRange(2, 4, allOutS.length, 1).setNumberFormat("@");
           shS.getRange(2, 6, allOutS.length, 1).setNumberFormat("@");
           shS.getRange(2, 9, allOutS.length, 3).setNumberFormat("#,##0.##");
+          shS.getRange(2, 16, allOutS.length, 1).setNumberFormat("@");
         } catch (_) {}
-        shS.getRange(2, 1, allOutS.length, 15).setValues(allOutS);
+        shS.getRange(2, 1, allOutS.length, 16).setValues(allOutS);
       }
       SpreadsheetApp.flush();
       return { ok: true, sheet: "SO PART", site: siteS, stock_updated_at: stockUpdStr, total: tsmOut.length, preserved_scanned: preservedCnt, updated_unscanned: updatedCnt };
@@ -17607,17 +17684,37 @@ function _handleSoPartAction(action, body) {
       }
       if (!tgtSq) tgtSq = fbNikPart || (!qNik ? fbPartOnly : null);
       if (!tgtSq) return { ok: false, error: "Baris part tidak ditemukan di sheet SO PART (coba Refresh / Sync Stok TSM)." };
+      var usersSq = _soReadUsers();
+      var reqPic = _soResolveUserInputPic(usersSq, qNik || tgtSq.nik, tgtSq.nama_teknisi) || (soBy !== "TSM" && _soResolveUserInputPic(usersSq, soBy, ""));
+      var b64Foto = String(p.foto_base64 || "").trim();
+      var existingFoto = String(p.link_foto || tgtSq.link_foto || "").trim();
+      if (reqPic && soBy !== "TSM" && !b64Foto && !existingFoto) {
+        return { ok: false, require_pic: true, error: "Foto wajib diupload karena pengaturan INPUT PIC aktif." };
+      }
+      var finalLinkFoto = existingFoto;
+      if (b64Foto) {
+        var drvRes = _soSavePhotoToDrive(b64Foto, p.foto_name, tgtSq.site || "TSM", qNik || tgtSq.nik || soBy, tgtSq.part || qPart);
+        if (!drvRes || !drvRes.link_foto) {
+          return { ok: false, error: "Gagal mengunggah foto ke Google Drive." };
+        }
+        finalLinkFoto = drvRes.link_foto;
+      }
       var sel = qtyNum - (Number(tgtSq.qty_available) || 0);
       shSq.getRange(tgtSq.row_num, 10, 1, 2).setNumberFormat("#,##0.##").setValues([[qtyNum, sel]]);
-      shSq.getRange(tgtSq.row_num, 12, 1, 3).setNumberFormat("@").setValues([[soBy, nowStr, nowStr]]);
+      shSq.getRange(tgtSq.row_num, 12, 1, 5).setNumberFormat("@").setValues([[soBy, nowStr, nowStr, String(tgtSq.stock_updated_at || ""), finalLinkFoto]]);
       SpreadsheetApp.flush();
-      return { ok: true, sheet: "SO PART", key_so: tgtSq.key_so, qty_so: qtyNum, selisih: sel, so_by: soBy, so_at: nowStr };
+      return { ok: true, sheet: "SO PART", key_so: tgtSq.key_so, qty_so: qtyNum, selisih: sel, so_by: soBy, so_at: nowStr, link_foto: finalLinkFoto };
     }
-    var rowsAll = _soReadRows();
+    var usersAllSo = _soReadUsers();
+    var rowsAll = _soReadRows().map(function(rItem) {
+      rItem.input_pic = _soResolveUserInputPic(usersAllSo, rItem.nik, rItem.nama_teknisi);
+      return rItem;
+    });
     var fSite = String(p.site || "TSM").trim().toUpperCase();
     var fNik = _bonCleanNik(p.nik);
     var fNama = String(p.nama || "").trim().toUpperCase();
     var wantAll = String(p.all || "") === "1";
+    var userInputPic = (fNik || fNama) ? _soResolveUserInputPic(usersAllSo, fNik, fNama) : false;
     var outRows = rowsAll.filter(function(r) {
       if (fSite && fSite !== "ALL" && r.site !== fSite) return false;
       if (wantAll) return true;
@@ -17642,8 +17739,8 @@ function _handleSoPartAction(action, body) {
     if (!stockUpdOut && rowsAll.length) {
       for (var sj = 0; sj < rowsAll.length; sj++) if (rowsAll[sj].stock_updated_at) { stockUpdOut = rowsAll[sj].stock_updated_at; break; }
     }
-    var resSo = { ok: true, sheet: "SO PART", site: fSite || "TSM", confirm_on_save: _soReadConfirmOnSave(), stock_updated_at: stockUpdOut, total: outRows.length, scanned_count: scannedCnt, pending_count: pendingCnt, selisih_count: selisihCnt, rows: outRows };
-    if (String(p.include_users || "") === "1") resSo.users = _soReadUsers();
+    var resSo = { ok: true, sheet: "SO PART", site: fSite || "TSM", confirm_on_save: _soReadConfirmOnSave(), input_pic: userInputPic, stock_updated_at: stockUpdOut, total: outRows.length, scanned_count: scannedCnt, pending_count: pendingCnt, selisih_count: selisihCnt, rows: outRows };
+    if (String(p.include_users || "") === "1") resSo.users = usersAllSo;
     return resSo;
   } finally { lock.releaseLock(); }
 }
@@ -19640,6 +19737,8 @@ function nonaktifkanTriggerAsr10SatuJam() {
       so_at: _s(r.so_at ?? r.SO_AT).trim(),
       updated_at: _s(r.updated_at ?? r.UPDATED_AT).trim(),
       stock_updated_at: _s(r.stock_updated_at ?? r.STOCK_UPDATED_AT).trim(),
+      link_foto: _s(r.link_foto ?? r.LINK_FOTO).trim(),
+      input_pic: _parseSoPartConfirmFlag(r.input_pic ?? r.INPUT_PIC, false),
     };
   }
 
@@ -19654,6 +19753,7 @@ function nonaktifkanTriggerAsr10SatuJam() {
       status: _u(r.status ?? r.STATUS ?? "AKTIF") || "AKTIF",
       created_at: _s(r.created_at ?? r.CREATED_AT).trim(),
       updated_at: _s(r.updated_at ?? r.UPDATED_AT).trim(),
+      input_pic: _parseSoPartConfirmFlag(r.input_pic ?? r.INPUT_PIC, false),
     };
   }
 
@@ -19731,7 +19831,9 @@ function nonaktifkanTriggerAsr10SatuJam() {
         if (!Array.isArray(item) || item.length < 8) continue;
         const site = _u(item[0]);
         if (site !== "TSM") continue;
-        const avail = Number(item[7] || 0);
+        const availRaw = Number(item[7] || 0);
+        const allocRaw = Number(item[6] || 0);
+        const avail = Math.round((availRaw - allocRaw) * 1e6) / 1e6;
         if (!(avail > 0)) continue;
         const tipeLabel = Number(item[1] || 0) === 0 ? "SPAREPART BAIK" : "SPAREPART TEKNISI";
         const nik = _s(item[3]).replace(/^'+/, "").trim();
@@ -19742,7 +19844,7 @@ function nonaktifkanTriggerAsr10SatuJam() {
         const keySo = `TSM|${partUp}|${who}|${descLok.toUpperCase()}`;
         const prev = byKey.get(keySo);
         if (prev) {
-          prev.qty_available += avail;
+          prev.qty_available = Math.round((prev.qty_available + avail) * 1e6) / 1e6;
         } else {
           byKey.set(keySo, {
             key_so: keySo,
@@ -19758,10 +19860,12 @@ function nonaktifkanTriggerAsr10SatuJam() {
         }
       }
     }
-    return Array.from(byKey.values()).sort((a, b) => {
-      if (a.nama_teknisi !== b.nama_teknisi) return a.nama_teknisi.localeCompare(b.nama_teknisi);
-      return a.part.localeCompare(b.part);
-    });
+    return Array.from(byKey.values())
+      .filter((r) => Math.round((Number(r.qty_available) || 0) * 1e6) / 1e6 > 0)
+      .sort((a, b) => {
+        if (a.nama_teknisi !== b.nama_teknisi) return a.nama_teknisi.localeCompare(b.nama_teknisi);
+        return a.part.localeCompare(b.part);
+      });
   }
 
   function listSoPartTechOptionsLocal() {
@@ -19963,6 +20067,9 @@ function nonaktifkanTriggerAsr10SatuJam() {
       site: "TSM",
       jabatan: _s(body.jabatan || "TEKNISI").trim().toUpperCase() || "TEKNISI",
       status: _u(body.status || "AKTIF") || "AKTIF",
+      input_pic: (body.input_pic !== undefined && body.input_pic !== null && _s(body.input_pic).trim() !== "")
+        ? (_parseSoPartConfirmFlag(body.input_pic, false) ? "ON" : "OFF")
+        : "",
     }, false);
     if (!res || res.ok === false) return { ok: false, error: (res && res.error) || "Gagal menyimpan USER SO" };
     if (Array.isArray(res.users)) {
@@ -20012,6 +20119,9 @@ function nonaktifkanTriggerAsr10SatuJam() {
       nik: _s(body.nik || "").trim(),
       qty_so: qtyNum,
       so_by: _s(body.so_by || "TSM").trim().toUpperCase(),
+      foto_base64: _s(body.foto_base64 || "").trim(),
+      foto_name: _s(body.foto_name || "").trim(),
+      link_foto: _s(body.link_foto || "").trim(),
     }, false);
     if (!res || res.ok === false) return { ok: false, error: (res && res.error) || "Gagal menyimpan QTY SO" };
     const nowTxt = fmtDateTimeSec(Date.now());
@@ -20023,6 +20133,7 @@ function nonaktifkanTriggerAsr10SatuJam() {
         so_by: res.so_by || _s(body.so_by || "TSM").trim().toUpperCase(),
         so_at: res.so_at || nowTxt,
         updated_at: nowTxt,
+        link_foto: _s(res.link_foto || body.link_foto || r.link_foto).trim(),
       });
     });
     await idbSet("kv", "soPartRows", mem.soPartRows).catch(() => {});
@@ -20038,7 +20149,7 @@ function nonaktifkanTriggerAsr10SatuJam() {
     const hdr = [
       "NO", "SITE", "DESKRIPSI LOKASI", "NIK", "NAMA TEKNISI",
       "PART", "DESKRIPSI PART", "UOM", "QTY AVAILABLE", "QTY SO", "SELISIH",
-      "STATUS SO", "SO OLEH", "WAKTU SO", "UPDATE FILE STOK",
+      "STATUS SO", "SO OLEH", "WAKTU SO", "UPDATE FILE STOK", "LINK FOTO",
     ];
     const aoa = [hdr];
     srcRows.forEach((r, idx) => {
@@ -20058,6 +20169,7 @@ function nonaktifkanTriggerAsr10SatuJam() {
         r.so_by,
         r.so_at,
         r.stock_updated_at || mem.soPartStockUpdatedAt || "",
+        r.link_foto || "",
       ]);
     });
     const d = new Date();
@@ -37072,6 +37184,24 @@ function nonaktifkanTriggerAsr10SatuJam() {
     return Math.max(1, cnt);
   }
 
+  function _isInvoicedOrCanceledStatusValLocal(rawVal) {
+    const u = _u(rawVal).replace(/\s+/g, " ").trim();
+    if (!u) return false;
+    if (u.includes("BELUM INVOICED") || u.includes("NOT INVOICED") || u.includes("NON INVOICED")) return false;
+    return /\b(INVOICED|CANCELED|CANCEL|BATAL)\b/.test(u);
+  }
+
+  function _isStockInFlagLocal(confirmVal, stockInVal) {
+    const cUp = _u(confirmVal).replace(/\s+/g, " ").trim();
+    const sUp = _u(stockInVal).replace(/\s+/g, " ").trim();
+    const negSet = new Set(["TIDAK", "TDK", "NO", "N", "BELUM", "FALSE", "0", "UNCONFIRMED"]);
+    const posSet = new Set(["YA", "Y", "YES", "CONFIRMED", "COMFRED", "CONFIRM"]);
+    if (sUp && negSet.has(sUp)) return "";
+    if (cUp && negSet.has(cUp)) return "";
+    if (posSet.has(cUp) || posSet.has(sUp)) return "YA";
+    return "";
+  }
+
   function collectLivePendingLocal(model) {
     const siteUp = _u(mem.siteCode || "TSM") || "TSM";
     const todayDate = model?.todayDate || new Date();
@@ -37091,6 +37221,13 @@ function nonaktifkanTriggerAsr10SatuJam() {
       const s = _s(v);
       return (!s || s === "-") ? "" : s;
     };
+    const isClosedRec = (recObj) => !!recObj && (
+      _isInvoicedOrCanceledStatusValLocal(recObj.workStatus) ||
+      _isInvoicedOrCanceledStatusValLocal(recObj.statusScl) ||
+      _isInvoicedOrCanceledStatusValLocal(recObj.payStatus) ||
+      _isInvoicedOrCanceledStatusValLocal(recObj.statusCase) ||
+      _isInvoicedOrCanceledStatusValLocal(recObj.statusBeres)
+    );
     const srcRecs = hasAsaMaster
       ? mem.asaActive.masterRecs
       : (Array.isArray(mem.records) ? mem.records : []);
@@ -37100,8 +37237,10 @@ function nonaktifkanTriggerAsr10SatuJam() {
       if (!mRow) continue;
       const r = mRow.rec || rec;
       const fbRec = hasAsaMaster ? (extraByCase.get(_u(r.caseNo)) || extraByScl.get(_u(r.sclNo)) || null) : null;
-      const stokUp = _u(r.confirmStok);
-      const stokIn = (stokUp === "CONFIRMED" || stokUp === "YA") ? "YA" : "";
+      if (isClosedRec(r) || _isInvoicedOrCanceledStatusValLocal(mRow.auUp) || isClosedRec(fbRec)) continue;
+      const cRaw = _s(r.confirmStok) || _s(fbRec?.confirmStok);
+      const sRaw = _s(r.stockIn) || _s(fbRec?.stockIn);
+      const stokIn = _isStockInFlagLocal(cRaw, sRaw);
       const kelVal = cleanDesc(r.keluhan) || cleanDesc(r.keluhanKet) || (fbRec ? (cleanDesc(fbRec.keluhan) || cleanDesc(fbRec.keluhanKet)) : "");
       out.push({
         no: out.length + 1,
@@ -37115,7 +37254,10 @@ function nonaktifkanTriggerAsr10SatuJam() {
         garansi: _s(r.garansi),
         stok_in: stokIn,
         status: _s(r.workStatus || r.statusScl),
+        status_scl: _s(r.statusScl),
+        pay_status: _s(r.payStatus),
         cUp: mRow.cUp || "",
+        au_up: mRow.auUp || "",
         teknisi: _s(r.teknisi),
         ket_part: _s(r.scRemarks),
         keluhan: kelVal,
@@ -37272,9 +37414,17 @@ function nonaktifkanTriggerAsr10SatuJam() {
       return pendRows
         .filter((pr) => {
           const stIn = _u(pr.stok_in);
-          const stUp = _u(pr.status);
-          const cUp = _u(pr.cUp);
-          return (stIn === "YA" || stIn === "CONFIRMED") && stUp !== "INVOICED" && cUp !== "INVOICED";
+          if (!(stIn === "YA" || stIn === "CONFIRMED" || stIn === "COMFRED")) return false;
+          if (
+            _isInvoicedOrCanceledStatusValLocal(pr.status) ||
+            _isInvoicedOrCanceledStatusValLocal(pr.cUp) ||
+            _isInvoicedOrCanceledStatusValLocal(pr.status_scl) ||
+            _isInvoicedOrCanceledStatusValLocal(pr.pay_status) ||
+            _isInvoicedOrCanceledStatusValLocal(pr.au_up)
+          ) {
+            return false;
+          }
+          return true;
         })
         .slice(0, 199)
         .map((pr) => [
@@ -46562,7 +46712,7 @@ function renderSoPartViewTable() {
   if (!tbody) return;
   const filtered = _getFilteredSoPartRows();
   if (!filtered.length) {
-    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:18px;">Belum ada data SO PART untuk site TSM. Muat ReportStock TSM agar otomatis terkirim, lalu klik Refresh.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:18px;">Belum ada data SO PART untuk site TSM. Muat ReportStock TSM agar otomatis terkirim, lalu klik Refresh.</td></tr>';
   } else {
     tbody.innerHTML = filtered.map((r, i) => {
       const keyArg = escapeHtml(r.key_so).replace(/'/g, "");
@@ -46570,6 +46720,10 @@ function renderSoPartViewTable() {
       const selColor = selVal === null ? "var(--muted)" : (Math.abs(selVal) > 0.0001 ? "#dc2626" : "#15803d");
       const qtySoTxt = r.has_so ? `<b>${escapeHtml(_fmtSoNum(r.qty_so))}</b>` : '<span style="color:var(--muted);">-</span>';
       const selTxt = selVal === null ? '<span style="color:var(--muted);">-</span>' : `<b style="color:${selColor};">${escapeHtml((selVal > 0 ? "+" : "") + _fmtSoNum(selVal))}</b>`;
+      const fotoUrl = String(r.link_foto || "").trim();
+      const fotoCell = fotoUrl
+        ? `<a href="${escapeHtml(fotoUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="btn btn-xs btn-soft" style="text-decoration:none;white-space:nowrap;font-weight:700;">📷 Lihat Foto</a>`
+        : '<span style="color:var(--muted);">-</span>';
       return `
         <tr style="cursor:pointer;" onclick="openSoPartAdminQtyModal('${keyArg}')">
           <td class="col-no">${i + 1}</td>
@@ -46580,6 +46734,7 @@ function renderSoPartViewTable() {
           <td style="text-align:right;font-weight:700;">${escapeHtml(_fmtSoNum(r.qty_available))}</td>
           <td style="text-align:right;">${qtySoTxt}</td>
           <td style="text-align:right;">${selTxt}</td>
+          <td style="text-align:center;">${fotoCell}</td>
         </tr>
       `;
     }).join("");
@@ -46729,12 +46884,13 @@ function renderSoPartUsersTable() {
     return `${u.nik} ${u.nama} ${u.jabatan} ${u.status}`.toLowerCase().includes(q);
   });
   if (!filtered.length) {
-    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:16px;">Belum ada User SO. Klik <b>➕ Tambah User SO</b> untuk menambahkan.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:16px;">Belum ada User SO. Klik <b>➕ Tambah User SO</b> untuk menambahkan.</td></tr>';
     return;
   }
   tbody.innerHTML = filtered.map((u, idx) => {
     const nikArg = escapeHtml(u.nik).replace(/'/g, "");
     const stBadge = u.status === "NONAKTIF" ? '<span class="badge bad">NONAKTIF</span>' : '<span class="badge ok">AKTIF</span>';
+    const picOn = !!u.input_pic;
     return `
       <tr>
         <td style="text-align:center;">${idx + 1}</td>
@@ -46745,6 +46901,13 @@ function renderSoPartUsersTable() {
         <td style="font-family:Consolas,monospace;">${escapeHtml(u.password || "")}</td>
         <td style="text-align:center;">${stBadge}</td>
         <td style="text-align:center;">
+          <label class="sla-toko-switch" style="justify-content:center;gap:6px;" title="Wajibkan upload foto ke Google Drive saat teknisi ini input SO PART">
+            <input type="checkbox" ${picOn ? "checked" : ""} onchange="toggleSoPartUserInputPic('${nikArg}', this.checked, this)" />
+            <span class="sla-sw-track"><span class="sla-sw-thumb"></span></span>
+            <span class="sla-sw-lbl" style="min-width:26px;font-weight:700;color:${picOn ? "#0f766e" : "var(--muted)"};">${picOn ? "ON" : "OFF"}</span>
+          </label>
+        </td>
+        <td style="text-align:center;">
           <div class="bk-actions-row">
             <button type="button" class="btn btn-sm bk-btn-fixed bk-btn-rekap" onclick="openSoPartUserFormModal('${nikArg}')">✏️ Edit</button>
             <button type="button" class="btn btn-sm bk-btn-fixed bk-btn-reject" onclick="deleteSoPartUserByNik('${nikArg}')">🗑 Hapus</button>
@@ -46753,6 +46916,46 @@ function renderSoPartUsersTable() {
       </tr>
     `;
   }).join("");
+}
+
+async function toggleSoPartUserInputPic(nik, checkedVal, chkEl) {
+  const users = Array.isArray(state.soPartUsers) ? state.soPartUsers : [];
+  const u = users.find((x) => String(x.nik || "").trim() === String(nik || "").trim());
+  if (!u) return;
+  const prev = !!u.input_pic;
+  const next = !!checkedVal;
+  u.input_pic = next;
+  if (chkEl) chkEl.disabled = true;
+  renderSoPartUsersTable();
+  try {
+    await ensureAppEngineReady();
+    const res = await apiPost("/api/so_part/users/save", {
+      orig_nik: u.nik,
+      nik: u.nik,
+      nama: u.nama,
+      site: u.site || "TSM",
+      jabatan: u.jabatan || "TEKNISI",
+      status: u.status || "AKTIF",
+      input_pic: next ? "ON" : "OFF",
+    });
+    if (!res || !res.ok) {
+      u.input_pic = prev;
+      renderSoPartUsersTable();
+      if (!res?.cancelled_psw) {
+        showToast((res && res.error) || "Gagal menyimpan pengaturan INPUT PIC", 3500);
+      }
+      return;
+    }
+    if (Array.isArray(res.users)) state.soPartUsers = res.users;
+    renderSoPartUsersTable();
+    showToast(`INPUT PIC ${u.nama || u.nik}: ${next ? "ON" : "OFF"}`, 2500);
+  } catch (e) {
+    u.input_pic = prev;
+    renderSoPartUsersTable();
+    showToast(String(e?.message || e || "Gagal menyimpan pengaturan INPUT PIC"), 3500);
+  } finally {
+    if (chkEl) chkEl.disabled = false;
+  }
 }
 
 async function loadSoPartUsersTable(forceSync = true) {
@@ -46802,6 +47005,8 @@ function openSoPartUserFormModal(editNik = "") {
   document.getElementById("soUserJabatan").value = u ? (u.jabatan || "TEKNISI") : "TEKNISI";
   document.getElementById("soUserStatus").value = u ? (u.status || "AKTIF") : "AKTIF";
   document.getElementById("soUserPassword").value = u ? (u.password || "") : "";
+  const picSel = document.getElementById("soUserInputPic");
+  if (picSel) picSel.value = (u && u.input_pic) ? "ON" : "OFF";
   document.getElementById("soUserSite").value = "TSM";
   openModalWithBack("modalSoPartUserForm");
 }
@@ -46814,6 +47019,7 @@ async function saveSoPartUserForm(ev) {
   const jabatan = String(document.getElementById("soUserJabatan")?.value || "TEKNISI").trim().toUpperCase() || "TEKNISI";
   const status = String(document.getElementById("soUserStatus")?.value || "AKTIF").trim().toUpperCase();
   const password = String(document.getElementById("soUserPassword")?.value || "");
+  const inputPic = String(document.getElementById("soUserInputPic")?.value || "OFF").trim().toUpperCase() === "ON" ? "ON" : "OFF";
   if (!nik || !nama) { showToast("NIK dan Nama wajib diisi"); return; }
   if (!origNik && !password) { showToast("Password wajib diisi untuk user baru"); return; }
   const btn = document.getElementById("btnSoUserSave");
@@ -46827,6 +47033,7 @@ async function saveSoPartUserForm(ev) {
       jabatan,
       status,
       password,
+      input_pic: inputPic,
     }), 0);
     if (!res || !res.ok) {
       showToast(res?.error || "Gagal menyimpan USER SO", 4000);
@@ -46860,21 +47067,56 @@ async function deleteSoPartUserByNik(nik) {
   showToast(`User SO ${cleanNik} dihapus`, 3000);
 }
 
+function _compressSoAdminFotoToBase64(file, maxDim = 960, quality = 0.74) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error("Gagal membaca file gambar"));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error("Format gambar tidak valid"));
+      img.onload = () => {
+        let w = img.naturalWidth || img.width || 0;
+        let h = img.naturalHeight || img.height || 0;
+        if (!w || !h) { reject(new Error("Dimensi gambar tidak valid")); return; }
+        if (w > maxDim || h > maxDim) {
+          const scale = Math.min(maxDim / w, maxDim / h);
+          w = Math.max(1, Math.round(w * scale));
+          h = Math.max(1, Math.round(h * scale));
+        }
+        const cv = document.createElement("canvas");
+        cv.width = w;
+        cv.height = h;
+        const ctx = cv.getContext("2d");
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(cv.toDataURL("image/jpeg", quality));
+      };
+      img.src = String(reader.result || "");
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
 function openSoPartAdminQtyModal(keySo) {
   const row = (Array.isArray(state.soPartRows) ? state.soPartRows : []).find((r) => r.key_so === keySo);
   if (!row) return;
   _soPartTargetKey = row.key_so;
   const detEl = document.getElementById("soAdminPartDetailBox");
   if (detEl) {
+    const fotoLinkHtml = row.link_foto
+      ? `<div><b>Foto Google Drive:</b> <a href="${escapeHtml(row.link_foto)}" target="_blank" rel="noopener noreferrer" style="color:#0369a1;font-weight:700;">📷 Buka Foto di Google Drive</a></div>`
+      : `<div><b>Foto Google Drive:</b> <span style="color:var(--muted);">Belum ada foto</span></div>`;
     detEl.innerHTML = `
       <div><b>Lokasi:</b> ${escapeHtml(row.deskripsi_lokasi || "-")}</div>
       <div><b>Teknisi:</b> ${escapeHtml(row.nama_teknisi || "-")} (NIK: ${escapeHtml(row.nik || "-")})</div>
       <div><b>Part:</b> ${escapeHtml(row.part)} — ${escapeHtml(row.deskripsi_part || "-")}</div>
       <div><b>QTY Available:</b> ${escapeHtml(_fmtSoNum(row.qty_available))} ${escapeHtml(row.uom || "EA")}</div>
+      ${fotoLinkHtml}
     `;
   }
   const inp = document.getElementById("soAdminQtyInput");
   if (inp) inp.value = row.has_so ? String(row.qty_so) : "";
+  const fInp = document.getElementById("soAdminFotoInput");
+  if (fInp) fInp.value = "";
   openModalWithBack("modalSoPartQtyEdit");
   setTimeout(() => inp?.focus(), 60);
 }
@@ -46888,7 +47130,15 @@ async function submitSoPartAdminQty(ev) {
   const btn = document.getElementById("btnSoAdminQtySave");
   if (btn) btn.disabled = true;
   try {
-    const res = await _runWithLoader("Menyimpan QTY SO...", () => apiPost("/api/so_part/save_qty", {
+    let fotoB64 = "";
+    let fotoName = "";
+    const fObj = document.getElementById("soAdminFotoInput")?.files?.[0];
+    if (fObj) {
+      fotoB64 = await _compressSoAdminFotoToBase64(fObj);
+      fotoName = fObj.name || "";
+    }
+    const loadLabel = fotoB64 ? "Mengunggah foto ke Drive & menyimpan QTY SO..." : "Menyimpan QTY SO...";
+    const res = await _runWithLoader(loadLabel, () => apiPost("/api/so_part/save_qty", {
       key_so: row.key_so,
       site: "TSM",
       deskripsi_lokasi: row.deskripsi_lokasi,
@@ -46896,6 +47146,9 @@ async function submitSoPartAdminQty(ev) {
       nik: row.nik,
       qty_so: qtyVal,
       so_by: "TSM",
+      foto_base64: fotoB64,
+      foto_name: fotoName,
+      link_foto: row.link_foto || "",
     }), 0);
     if (!res || !res.ok) {
       showToast(res?.error || "Gagal menyimpan QTY SO", 4000);
