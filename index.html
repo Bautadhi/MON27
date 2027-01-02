@@ -691,24 +691,77 @@ body.light-theme .pdf-notify-card.ka-access-notify-card {
     overflow-y: auto;
   }
 }
-.um-nas-table th.um-hdr-inap {
-  background: #00ff00 !important;
-  color: #000000 !important;
+#umNasView .um-nas-table thead tr.hdr-titles th {
+  background: #1e40af !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+  font-weight: 800;
+  cursor: pointer;
 }
-.um-nas-table th.um-hdr-pp {
-  background: #ff0000 !important;
-  color: #000000 !important;
+#umNasView .um-nas-table thead tr.hdr-titles th .pop-th-ind {
+  color: inherit !important;
+  opacity: 0.85;
+}
+#umNasView .um-nas-table thead tr.hdr-titles th:hover {
+  filter: brightness(0.92);
+}
+#umNasView .um-nas-table thead tr.hdr-titles th.sorted {
+  box-shadow: inset 0 -3px 0 #38bdf8;
+}
+#umNasView .um-nas-table thead tr.hdr-titles th.filtered {
+  box-shadow: inset 0 -3px 0 #fde047;
+}
+.um-nas-table th.um-hdr-inap,
+#umNasView .um-nas-table thead tr.hdr-titles th.um-hdr-inap {
+  background: #16a34a !important;
+  color: #ffffff !important;
+}
+.um-nas-table th.um-hdr-pp,
+#umNasView .um-nas-table thead tr.hdr-titles th.um-hdr-pp {
+  background: #dc2626 !important;
+  color: #ffffff !important;
 }
 .um-nas-table th.um-hdr-total,
+#umNasView .um-nas-table thead tr.hdr-titles th.um-hdr-total {
+  background: #facc15 !important;
+  color: #0f172a !important;
+  font-weight: 800;
+}
+#umNasView .um-nas-table thead tr.hdr-titles th.um-hdr-total.sorted,
+#umNasView .um-nas-table thead tr.hdr-titles th.um-hdr-total.filtered,
+#umNasView .um-nas-table thead tr.hdr-titles th.um-hdr-grand.sorted,
+#umNasView .um-nas-table thead tr.hdr-titles th.um-hdr-grand.filtered {
+  box-shadow: inset 0 -3px 0 #1e3a8a;
+}
+.um-nas-table th.um-hdr-lembur,
+#umNasView .um-nas-table thead tr.hdr-titles th.um-hdr-lembur {
+  background: #0284c7 !important;
+  color: #ffffff !important;
+}
+.um-nas-table th.um-hdr-insentif,
+#umNasView .um-nas-table thead tr.hdr-titles th.um-hdr-insentif {
+  background: #7c3aed !important;
+  color: #ffffff !important;
+}
+.um-nas-table th.um-hdr-tunj,
+#umNasView .um-nas-table thead tr.hdr-titles th.um-hdr-tunj {
+  background: #c2410c !important;
+  color: #ffffff !important;
+}
 .um-nas-table td.um-col-total {
-  background: #ffff00 !important;
-  color: #000000 !important;
+  background: #fef9c3 !important;
+  color: #0f172a !important;
   font-weight: 700;
 }
 .um-nas-table th.um-hdr-grand,
+#umNasView .um-nas-table thead tr.hdr-titles th.um-hdr-grand {
+  background: #84cc16 !important;
+  color: #0f172a !important;
+  font-weight: 800;
+}
 .um-nas-table td.um-col-grand {
-  background: #92d050 !important;
-  color: #000000 !important;
+  background: #ecfccb !important;
+  color: #0f172a !important;
   font-weight: 700;
 }
 .um-nas-edit-inp,
@@ -3494,6 +3547,30 @@ body:not([data-view="DASHBOARD"]) #absensiView.abs-view {
   top: 0;
   z-index: 2;
 }
+#absensiView.abs-view > .table-bar {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#absensiView.abs-view > .table-bar > .bar-group:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-wrap: nowrap;
+}
+#absensiView.abs-view > .table-bar > .bar-group:first-child > .view-bar-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#absensiView.abs-view > .table-bar > .bar-group + .wa-btn-row,
+#absensiView.abs-view > .table-bar > .sla-tab-group[style*="display: none"] + .wa-btn-row,
+#absensiView.abs-view > .table-bar > .sla-tab-group[style*="display:none"] + .wa-btn-row {
+  margin-left: auto;
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+}
 #absensiView.abs-view > .wa-subbar {
   padding: 8px 10px;
   border-bottom: 1px solid var(--border);
@@ -3662,6 +3739,15 @@ body.theme-dark #soBarangView .so-stat-filter.active {
   #waView.table-card {
     height: auto;
     padding: 8px;
+  }
+  #absensiView.abs-view > .table-bar {
+    flex-wrap: nowrap !important;
+    padding: 5px 8px !important;
+    gap: 6px !important;
+  }
+  #absensiView.abs-view > .table-bar > .wa-btn-row {
+    margin-left: auto !important;
+    flex-shrink: 0 !important;
   }
   #absensiView.abs-view > .wa-subbar {
     padding: 6px 8px;
@@ -10661,20 +10747,20 @@ body[data-online-viewer="1"] #modalNotifHistory .notif-history-item {
         <div id="umNasTablePane" class="table-scroll" style="flex:1;min-height:0;overflow:auto;">
           <table id="tblUmNas" data-pop-tbl-key="tblUmNas" class="clean-table um-nas-table">
             <thead>
-              <tr>
+              <tr class="hdr-titles">
                 <th style="width:62px;">SITE</th>
                 <th style="width:92px;">NIK</th>
                 <th style="min-width:155px;">Nama Karyawan</th>
                 <th style="min-width:130px;">Technician (pilih 1)</th>
                 <th style="width:88px;text-align:center;">OUTPUT UNIT</th>
-                <th class="um-hdr-inap" style="width:76px;text-align:center;">JUMLAH HARI</th>
+                <th class="um-hdr-inap" data-pop-label="JUMLAH HARI (INAP)" style="width:76px;text-align:center;">JUMLAH HARI</th>
                 <th class="um-hdr-inap" style="min-width:105px;text-align:center;">INAP</th>
-                <th class="um-hdr-pp" style="width:76px;text-align:center;">JUMLAH HARI</th>
+                <th class="um-hdr-pp" data-pop-label="JUMLAH HARI (PP)" style="width:76px;text-align:center;">JUMLAH HARI</th>
                 <th class="um-hdr-pp" style="min-width:100px;text-align:center;">PP</th>
                 <th class="um-hdr-total" style="min-width:105px;text-align:center;">TOTAL</th>
-                <th style="min-width:100px;text-align:center;">U.Lembur</th>
-                <th style="min-width:95px;text-align:center;">INSENTIVE</th>
-                <th style="min-width:115px;text-align:center;">TUNJ. PENEMPATAN</th>
+                <th class="um-hdr-lembur" style="min-width:100px;text-align:center;">U.Lembur</th>
+                <th class="um-hdr-insentif" style="min-width:95px;text-align:center;">INSENTIVE</th>
+                <th class="um-hdr-tunj" style="min-width:115px;text-align:center;">TUNJ. PENEMPATAN</th>
                 <th class="um-hdr-grand" style="min-width:115px;text-align:center;">GRAND TOTAL</th>
                 <th id="umNasActTh" data-pop-no-filter="1" class="no-print" style="display:none;width:90px;text-align:center;">Aksi</th>
               </tr>
@@ -10687,7 +10773,7 @@ body[data-online-viewer="1"] #modalNotifHistory .notif-history-item {
             <div id="umNasDataBanner" class="um-data-banner"></div>
             <table id="tblUmNasData" data-pop-tbl-key="tblUmNasData" class="clean-table um-nas-table">
               <thead>
-                <tr>
+                <tr class="hdr-titles">
                   <th class="col-no" data-pop-no-filter="1" style="width:42px;text-align:center;">No</th>
                   <th style="width:95px;">NIK</th>
                   <th style="min-width:165px;">Nama Karyawan</th>
@@ -10709,7 +10795,7 @@ body[data-online-viewer="1"] #modalNotifHistory .notif-history-item {
             <div id="umNasIndoorBanner" class="um-data-banner"></div>
             <table id="tblUmNasIndoor" data-pop-tbl-key="tblUmNasIndoor" class="clean-table um-nas-table">
               <thead>
-                <tr>
+                <tr class="hdr-titles">
                   <th class="col-no" data-pop-no-filter="1" style="width:42px;text-align:center;">No</th>
                   <th style="width:95px;">NIK</th>
                   <th style="min-width:170px;">Nama Karyawan</th>
@@ -17908,10 +17994,10 @@ function _handleSoPartAction(action, body) {
       if (!tgtDel) tgtDel = fbDelNikPart || (!dNik ? fbDelPart : null);
       if (!tgtDel) return { ok: false, error: "Baris part tidak ditemukan (coba Refresh / Sync Stok TSM)." };
       var prevFotoUrl = String(tgtDel.link_foto || "").trim();
-      var deletedFoto = prevFotoUrl ? _soTrashDriveFileByUrl(prevFotoUrl) : false;
       shDel.getRange(tgtDel.row_num, 10, 1, 2).clearContent();
       shDel.getRange(tgtDel.row_num, 12, 1, 5).setNumberFormat("@").setValues([["", "", nowStr, String(tgtDel.stock_updated_at || ""), ""]]);
       SpreadsheetApp.flush();
+      var deletedFoto = prevFotoUrl ? _soTrashDriveFileByUrl(prevFotoUrl) : false;
       return { ok: true, sheet: "SO PART", key_so: tgtDel.key_so, deleted_foto: deletedFoto, link_foto: "" };
     }
     if (act === "so_part_delete_all_so") {
@@ -17923,6 +18009,7 @@ function _handleSoPartAction(action, body) {
       var trashedFotos = 0;
       var otherSiteHasFoto = false;
       var trashedSetDa = {};
+      var urlsToTrashDa = [];
       if (lastRDa > 1) {
         var colDaCnt = Math.max(16, shDa.getLastColumn());
         var subRng = shDa.getRange(2, 10, lastRDa - 1, 7);
@@ -17936,19 +18023,22 @@ function _handleSoPartAction(action, body) {
             continue;
           }
           if (rDa.has_so || rDa.link_foto) clearedCnt++;
-          if (rDa.link_foto) {
-            var fidDa = _soExtractDriveFileId(rDa.link_foto);
-            if (fidDa && !trashedSetDa[fidDa]) {
-              if (_soTrashDriveFileByUrl(rDa.link_foto)) {
-                trashedSetDa[fidDa] = true;
-                trashedFotos++;
-              }
-            }
-          }
+          if (rDa.link_foto) urlsToTrashDa.push(rDa.link_foto);
           subVals[idxArr] = ["", "", "", "", nowStr, String(rDa.stock_updated_at || ""), ""];
         }
         shDa.getRange(2, 12, lastRDa - 1, 5).setNumberFormat("@");
         subRng.setValues(subVals);
+        SpreadsheetApp.flush();
+        for (var uit = 0; uit < urlsToTrashDa.length; uit++) {
+          var uUrlDa = urlsToTrashDa[uit];
+          var fidDa = _soExtractDriveFileId(uUrlDa);
+          if (fidDa && !trashedSetDa[fidDa]) {
+            if (_soTrashDriveFileByUrl(uUrlDa)) {
+              trashedSetDa[fidDa] = true;
+              trashedFotos++;
+            }
+          }
+        }
       }
       if (!otherSiteHasFoto) {
         try {
@@ -19154,7 +19244,8 @@ function nonaktifkanTriggerAsr10SatuJam() {
     const isBonKasOp = !!(payload && (String(payload.action || "").toLowerCase().startsWith("bon_kas_") || _u(payload.sheet) === "BON KAS" || _u(payload.sheet) === "BON KAS USERS"));
     const isUmNasOp = !!(payload && (payload.action === "sync_um_nas" || _u(payload.sheet) === "UM_NAS"));
     const isOutputDriverOp = !!(payload && (payload.action === "sync_output_drivers" || _u(payload.sheet) === "OUTPUT_DRIVERS" || (payload.action === "sync_wa_config" && String(payload.config_key || "").toUpperCase().startsWith("OUTPUT_DRIVERS_"))));
-    if (curSite !== "TSM" && !isLiburnasOp && !isWipCompOp && !isEditAsa1Op && !isFinTsnNrOp && !isArtemisAccessOp && !isArtemisExtSettOp && !isSliderSettOp && !isBonKasOp && !isUmNasOp && !isOutputDriverOp) {
+    const isAbsenPsrOp = !!(payload && (String(payload.key || "") === "ABSEN_PSR_2026" || ["delete_all_absen", "delete_absen", "submit_absen", "list"].includes(String(payload.action || "").toLowerCase()) || String(payload.config_key || "").toUpperCase() === "ABSEN_PSR_WEBAPP_URL"));
+    if (curSite !== "TSM" && !isLiburnasOp && !isWipCompOp && !isEditAsa1Op && !isFinTsnNrOp && !isArtemisAccessOp && !isArtemisExtSettOp && !isSliderSettOp && !isBonKasOp && !isUmNasOp && !isOutputDriverOp && !isAbsenPsrOp) {
       return {
         ok: false,
         skipped: true,
@@ -19318,7 +19409,8 @@ function nonaktifkanTriggerAsr10SatuJam() {
     const isUmNasOp = (_u(sheetName) === "UM_NAS" || actLow === "get_um_nas");
     const isOutputDriverOp = (_u(sheetName) === "OUTPUT_DRIVERS" || actLow === "get_output_drivers" || (_u(sheetName) === "WA_CONFIG" && actLow === "get_wa_config_output_drivers"));
     const isUmNasDataWaOp = (_u(sheetName) === "WA_CONFIG" && actLow === "get_wa_config_um_nas_data");
-    if (curSite !== "TSM" && !isLiburnasOp && !isWipCompOp && !isFinTsnNrOp && !isArtemisAccessOp && !isArtemisExtSettOp && !isSliderSettOp && !isBonKasOp && !isUmNasOp && !isOutputDriverOp && !isUmNasDataWaOp) {
+    const isAbsenPsrOp = (_u(sheetName) === "ABSEN_PSR" || actLow === "get_absen_psr");
+    if (curSite !== "TSM" && !isLiburnasOp && !isWipCompOp && !isFinTsnNrOp && !isArtemisAccessOp && !isArtemisExtSettOp && !isSliderSettOp && !isBonKasOp && !isUmNasOp && !isOutputDriverOp && !isUmNasDataWaOp && !isAbsenPsrOp) {
       return {
         ok: false,
         skipped: true,
@@ -20101,30 +20193,19 @@ function nonaktifkanTriggerAsr10SatuJam() {
     if (mem._soPartIdbLoaded) return;
     mem._soPartIdbLoaded = true;
     try {
-      const [rowsCached, usersCached, sigCached, updCached, confCached, cfgObjCached] = await Promise.all([
-        idbGet("kv", "soPartRows").catch(() => null),
-        idbGet("kv", "soPartUsers").catch(() => null),
+      const [sigCached, updCached] = await Promise.all([
         idbGet("kv", "soPartLastSyncSig").catch(() => ""),
         idbGet("kv", "soPartStockUpdatedAt").catch(() => ""),
-        idbGet("kv", "soPartConfirmOnSave").catch(() => undefined),
-        idbGet("kv", "soPartConfig").catch(() => null),
       ]);
-      mem.soPartRows = Array.isArray(rowsCached) ? rowsCached.map(_normalizeSoPartRowLocal) : (Array.isArray(mem.soPartRows) ? mem.soPartRows : []);
-      mem.soPartUsers = Array.isArray(usersCached) ? usersCached.map(_normalizeSoPartUserLocal) : (Array.isArray(mem.soPartUsers) ? mem.soPartUsers : []);
+      mem.soPartRows = Array.isArray(mem.soPartRows) ? mem.soPartRows : [];
+      mem.soPartUsers = Array.isArray(mem.soPartUsers) ? mem.soPartUsers : [];
       mem.soPartLastSyncSig = _s(sigCached || mem.soPartLastSyncSig);
       mem.soPartStockUpdatedAt = _s(updCached || mem.soPartStockUpdatedAt);
-      if (confCached !== undefined && confCached !== null && confCached !== "") {
-        mem.soPartConfirmOnSave = _parseSoPartConfirmFlag(confCached, true);
-      } else if (mem.soPartConfirmOnSave === undefined) {
-        mem.soPartConfirmOnSave = true;
-      }
-      const prevCfg = (cfgObjCached && typeof cfgObjCached === "object") ? cfgObjCached : {};
-      mem.soPartConfig = {
-        confirm_on_save: prevCfg.confirm_on_save !== undefined ? _parseSoPartConfirmFlag(prevCfg.confirm_on_save, mem.soPartConfirmOnSave !== false) : (mem.soPartConfirmOnSave !== false),
-        pic_rtf_filter: _normSoPicRtfFilterLocal(prevCfg.pic_rtf_filter),
-        pic_min_total_harga: _normSoPicMinHargaLocal(prevCfg.pic_min_total_harga),
-      };
-      mem.soPartConfirmOnSave = mem.soPartConfig.confirm_on_save;
+      if (mem.soPartConfirmOnSave === undefined) mem.soPartConfirmOnSave = true;
+      if (!mem.soPartConfig) mem.soPartConfig = { confirm_on_save: true, pic_rtf_filter: "ALL", pic_min_total_harga: 0 };
+      // Bersihkan cache data SO PART lokal lama bila pernah tersimpan di perangkat
+      idbSet("kv", "soPartRows", []).catch(() => {});
+      idbSet("kv", "soPartUsers", []).catch(() => {});
     } catch {
       if (!Array.isArray(mem.soPartRows)) mem.soPartRows = [];
       if (!Array.isArray(mem.soPartUsers)) mem.soPartUsers = [];
@@ -20145,11 +20226,13 @@ function nonaktifkanTriggerAsr10SatuJam() {
         if (!Array.isArray(item) || item.length < 8) continue;
         const site = _u(item[0]);
         if (site !== "TSM") continue;
+        // Hanya kirim stok lokasi Teknisi (SPAREPART TEKNISI) ke online SO PART
+        if (Number(item[1] || 0) !== 1) continue;
         const availRaw = Number(item[7] || 0);
         const allocRaw = Number(item[6] || 0);
         const avail = Math.round((availRaw - allocRaw) * 1e6) / 1e6;
         if (!(avail > 0)) continue;
-        const tipeLabel = Number(item[1] || 0) === 0 ? "SPAREPART BAIK" : "SPAREPART TEKNISI";
+        const tipeLabel = "SPAREPART TEKNISI";
         const nik = _s(item[3]).replace(/^'+/, "").trim();
         const namaTek = (_s(item[4]) || "-").trim();
         const descLok = _s(item[8] || tipeLabel).trim() || tipeLabel;
@@ -20230,11 +20313,11 @@ function nonaktifkanTriggerAsr10SatuJam() {
     await _ensureSoPartIdbLoaded();
     const tsmRows = extractTsmSoPartStockRowsLocal();
     if (!tsmRows.length) {
-      return { ok: false, empty: true, error: "Belum ada data stok (ReportStock) untuk site TSM. Muat ReportStock terlebih dahulu." };
+      return { ok: false, empty: true, error: "Belum ada data stok lokasi Teknisi untuk site TSM. Muat ReportStock terlebih dahulu." };
     }
     const meta = getReportStockMetaLocal();
     const stockUpdStr = _s(meta.last_updated || fmtDateTimeSec(Date.now())).trim();
-    const sig = `${stockUpdStr}|${tsmRows.length}|${tsmRows.reduce((s, r) => s + r.qty_available, 0)}|${tsmRows.reduce((s, r) => s + (Number(r.total_harga) || 0), 0)}|${tsmRows.filter((r) => r.return_to_factory === "YES").length}|${tsmRows[0].key_so}`;
+    const sig = `teknisi_only|${stockUpdStr}|${tsmRows.length}|${tsmRows.reduce((s, r) => s + r.qty_available, 0)}|${tsmRows.reduce((s, r) => s + (Number(r.total_harga) || 0), 0)}|${tsmRows.filter((r) => r.return_to_factory === "YES").length}|${tsmRows[0].key_so}`;
     if (!force && mem.soPartLastSyncSig === sig) {
       return { ok: true, skipped: true, total: tsmRows.length, stock_updated_at: stockUpdStr };
     }
@@ -20280,11 +20363,11 @@ function nonaktifkanTriggerAsr10SatuJam() {
           mem.soPartStockUpdatedAt = _s(syncRes.stock_updated_at);
           await idbSet("kv", "soPartStockUpdatedAt", mem.soPartStockUpdatedAt).catch(() => {});
         }
-        await idbSet("kv", "soPartRows", mem.soPartRows).catch(() => {});
         if (Array.isArray(syncRes.users)) {
           mem.soPartUsers = syncRes.users.map(_normalizeSoPartUserLocal);
-          await idbSet("kv", "soPartUsers", mem.soPartUsers).catch(() => {});
         }
+      } else {
+        mem.soPartRows = [];
       }
       if (syncRes && syncRes.ok) {
         const curCfg = mem.soPartConfig || { confirm_on_save: true, pic_rtf_filter: "ALL", pic_min_total_harga: 0 };
@@ -20295,8 +20378,6 @@ function nonaktifkanTriggerAsr10SatuJam() {
         };
         mem.soPartConfig = nextCfg;
         mem.soPartConfirmOnSave = nextCfg.confirm_on_save;
-        await idbSet("kv", "soPartConfig", nextCfg).catch(() => {});
-        await idbSet("kv", "soPartConfirmOnSave", nextCfg.confirm_on_save).catch(() => {});
       }
       if (syncRes && syncRes.ok && (syncRes.confirm_on_save === undefined || syncRes.pic_rtf_filter === undefined)) {
         const gasUrl = _bonKasGasUrlLocal();
@@ -20307,8 +20388,6 @@ function nonaktifkanTriggerAsr10SatuJam() {
           if (foundCfg) {
             mem.soPartConfig = foundCfg;
             mem.soPartConfirmOnSave = foundCfg.confirm_on_save;
-            await idbSet("kv", "soPartConfig", foundCfg).catch(() => {});
-            await idbSet("kv", "soPartConfirmOnSave", foundCfg.confirm_on_save).catch(() => {});
           }
         }
       }
@@ -20389,30 +20468,33 @@ function nonaktifkanTriggerAsr10SatuJam() {
       updated_at: stamp,
       site: "TSM",
     };
-    const waRes = await postGasBrowser(gasUrl, {
-      key: "VBA_ONLY_1234567",
-      action: "sync_wa_config",
-      sheet: "WA_CONFIG",
-      config_key: "SO_PART_CONFIG_TSM",
-      value_json: JSON.stringify(cfgPayload),
-      updated_at: stamp,
-      site: "TSM",
-    }).catch((e) => ({ ok: false, error: String(e?.message || e) }));
+    mem.soPartConfig = nextCfg;
+    mem.soPartConfirmOnSave = nextCfg.confirm_on_save;
+    await idbSet("kv", "soPartConfig", nextCfg).catch(() => {});
+    await idbSet("kv", "soPartConfirmOnSave", nextCfg.confirm_on_save).catch(() => {});
     const rpcRes = await _bonKasRpcLocal("so_part_config_save", {
       site: "TSM",
       confirm_on_save: nextCfg.confirm_on_save,
       pic_rtf_filter: nextCfg.pic_rtf_filter,
       pic_min_total_harga: nextCfg.pic_min_total_harga,
     }, false).catch((e) => ({ ok: false, error: String(e?.message || e) }));
-    const waOk = !!(waRes && waRes.ok);
     const rpcOk = !!(rpcRes && rpcRes.ok);
+    let waRes = null;
+    if (!rpcOk) {
+      waRes = await postGasBrowser(gasUrl, {
+        key: "VBA_ONLY_1234567",
+        action: "sync_wa_config",
+        sheet: "WA_CONFIG",
+        config_key: "SO_PART_CONFIG_TSM",
+        value_json: JSON.stringify(cfgPayload),
+        updated_at: stamp,
+        site: "TSM",
+      }).catch((e) => ({ ok: false, error: String(e?.message || e) }));
+    }
+    const waOk = !!(waRes && waRes.ok);
     if (!waOk && !rpcOk) {
       return { ok: false, error: (rpcRes && rpcRes.error) || (waRes && waRes.error) || "Gagal menyimpan pengaturan" };
     }
-    mem.soPartConfig = nextCfg;
-    mem.soPartConfirmOnSave = nextCfg.confirm_on_save;
-    await idbSet("kv", "soPartConfig", nextCfg).catch(() => {});
-    await idbSet("kv", "soPartConfirmOnSave", nextCfg.confirm_on_save).catch(() => {});
     addLog("SO-PART", `Pengaturan SO PART: Konfirmasi=${nextCfg.confirm_on_save ? "ON" : "OFF"}, RTF=${nextCfg.pic_rtf_filter}, MinHarga=${nextCfg.pic_min_total_harga}`);
     return {
       ok: true,
@@ -20507,7 +20589,6 @@ function nonaktifkanTriggerAsr10SatuJam() {
         link_foto: _s(res.link_foto || body.link_foto || r.link_foto).trim(),
       });
     });
-    await idbSet("kv", "soPartRows", mem.soPartRows).catch(() => {});
     addLog("SO-PART", `Update QTY SO ${keySo} -> ${qtyNum}`);
     return { ok: true, ..._summarizeSoPartRowsLocal(mem.soPartRows) };
   }
@@ -20550,7 +20631,6 @@ function nonaktifkanTriggerAsr10SatuJam() {
         link_foto: "",
       });
     });
-    await idbSet("kv", "soPartRows", mem.soPartRows).catch(() => {});
     addLog("SO-PART", `Hapus SO & foto ${keySo || partCode}`);
     return { ok: true, deleted_foto: !!res.deleted_foto, ..._summarizeSoPartRowsLocal(mem.soPartRows) };
   }
@@ -20584,7 +20664,6 @@ function nonaktifkanTriggerAsr10SatuJam() {
         link_foto: "",
       });
     });
-    await idbSet("kv", "soPartRows", mem.soPartRows).catch(() => {});
     addLog("SO-PART", `Hapus semua hasil SO (${Number(res.cleared_count || 0)} item) & foto (${Number(res.deleted_foto_count || 0)})`);
     return {
       ok: true,
@@ -30734,15 +30813,13 @@ function nonaktifkanTriggerAsr10SatuJam() {
     return gasUrl || DEFAULT_ABSEN_PSR_GAS_URL_LOCAL;
   }
 
-  async function _deleteAllAbsenPsrLocal() {
-    const curSite = _u(mem.siteCode || "TSM") || "TSM";
-    if (curSite !== "TSM") {
-      return { ok: false, blocked_non_tsm: true, error: `Hapus semua data khusus login TSM (site aktif: ${curSite})` };
-    }
+  async function _deleteAllAbsenPsrLocal(body = {}) {
+    const curSite = _u((body && body.site) || mem.siteCode || "TSM") || "TSM";
     const gasUrl = _resolveAbsenPsrGasUrlLocal();
     const res = await postGasBrowser(gasUrl, {
       key: "ABSEN_PSR_2026",
       action: "delete_all_absen",
+      site: curSite,
     }).catch((e) => ({ ok: false, error: String(e?.message || e) }));
     if (!res || !res.ok) {
       const errMsg = _s((res && res.error) || "Gagal menghapus seluruh data & foto Absen PSR");
@@ -30752,14 +30829,18 @@ function nonaktifkanTriggerAsr10SatuJam() {
         error: errMsg,
       };
     }
-    mem.absenPsrRows = [];
-    if (!_isOnlineViewer()) await idbSet("kv", "absenPsrRows", []).catch(() => {});
-    addLog("AbsenPSR", `Hapus seluruh data (${Number(res.deleted_rows || 0)}) & foto (${Number(res.trashed_files || 0)}) Absen PSR`);
+    mem.absenPsrRows = (Array.isArray(mem.absenPsrRows) ? mem.absenPsrRows : []).filter(
+      (r) => (_u((r && r.SITE) || "TSM") || "TSM") !== curSite
+    );
+    if (!_isOnlineViewer()) await idbSet("kv", "absenPsrRows", mem.absenPsrRows.slice(0, 500)).catch(() => {});
+    addLog("AbsenPSR", `Hapus seluruh data site ${curSite} (${Number(res.deleted_rows || 0)}) & foto (${Number(res.trashed_files || 0)}) Absen PSR`);
     return {
       ok: true,
+      site: curSite,
+      site_scoped: !!res.site_scoped,
       deleted_rows: Number(res.deleted_rows || 0),
       trashed_files: Number(res.trashed_files || 0),
-      rows: [],
+      rows: _filterAbsenPsrRowsForActiveSiteLocal(mem.absenPsrRows),
     };
   }
 
@@ -34724,7 +34805,7 @@ function nonaktifkanTriggerAsr10SatuJam() {
     }
 
     if (p === "/api/absen_psr/delete_all") {
-      return await _deleteAllAbsenPsrLocal();
+      return await _deleteAllAbsenPsrLocal(body || {});
     }
 
     if (p === "/api/absen_psr/delete") {
@@ -36203,6 +36284,36 @@ function nonaktifkanTriggerAsr10SatuJam() {
     return downloadXlsxFile(`${base}.xlsx`, [{ name: sh, rows: sheetRows, headerRow1 }]);
   }
 
+  function _getAbsenPsrKetStatusLocal(tanggal, jam, jenis) {
+    const sTgl = _s(tanggal).trim();
+    const sJam = _s(jam).trim();
+    const sJenis = _u(jenis);
+    if (!sTgl || !sJam || !sJenis) return "-";
+    let y = 0, m = 0, d = 0;
+    const mIso = sTgl.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+    const mDmy = sTgl.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
+    if (mIso) {
+      y = Number(mIso[1]); m = Number(mIso[2]); d = Number(mIso[3]);
+    } else if (mDmy) {
+      d = Number(mDmy[1]); m = Number(mDmy[2]); y = Number(mDmy[3]);
+    }
+    const mTime = sJam.match(/(\d{1,2})[:.](\d{2})/);
+    if (!y || m < 1 || m > 12 || d < 1 || d > 31 || !mTime) return "-";
+    const dt = new Date(y, m - 1, d);
+    if (Number.isNaN(dt.getTime())) return "-";
+    const day = dt.getDay();
+    if (day === 0) return "-";
+    const mins = Number(mTime[1]) * 60 + Number(mTime[2]);
+    if (sJenis.includes("MASUK") || sJenis === "IN" || sJenis === "DATANG") {
+      return mins > 8 * 60 + 30 ? "TELAT" : "TEPAT WAKTU";
+    }
+    if (sJenis.includes("PULANG") || sJenis.includes("KELUAR") || sJenis === "OUT") {
+      const limitMins = day === 6 ? (14 * 60 + 30) : (16 * 60 + 30);
+      return mins < limitMins ? "PULANG AWAL" : "TEPAT WAKTU";
+    }
+    return "-";
+  }
+
   function exportAbsensiXlsxLocal(activeSheet = "M ABSEN") {
     const ab = ensureLocalAbsensiState();
     const mkRows = (hdr, list, mapFn) => [hdr, ...(list || []).map((item, idx) => mapFn(item, idx + 1))];
@@ -36241,8 +36352,8 @@ function nonaktifkanTriggerAsr10SatuJam() {
       "ABSEN PSR": {
         name: "ABSEN PSR",
         headerRow1: true,
-        rows: mkRows(["No", "Tanggal", "Jam", "NIK", "Nama PSR", "Site", "Jenis", "Keterangan", "Latitude", "Longitude", "Alamat", "Link Maps", "Link Foto"], _filterAbsenPsrRowsForActiveSiteLocal(mem.absenPsrRows), (r, no) => [
-          no, _s(r?.TANGGAL), _s(r?.JAM), _s(r?.NIK), _s(r?.NAMA_PSR), _s(r?.SITE), _s(r?.JENIS_ABSEN), _s(r?.LOKASI_TUJUAN || r?.CATATAN), _s(r?.LATITUDE), _s(r?.LONGITUDE), _s(r?.ALAMAT), _s(r?.LINK_MAPS), _s(r?.LINK_FOTO),
+        rows: mkRows(["No", "Tanggal", "Jam", "NIK", "Nama PSR", "Site", "Jenis", "Ket. Jam", "Lokasi / Tujuan", "Latitude", "Longitude", "Alamat", "Link Maps", "Link Foto"], _filterAbsenPsrRowsForActiveSiteLocal(mem.absenPsrRows), (r, no) => [
+          no, _s(r?.TANGGAL), _s(r?.JAM), _s(r?.NIK), _s(r?.NAMA_PSR), _s(r?.SITE), _s(r?.JENIS_ABSEN), _getAbsenPsrKetStatusLocal(r?.TANGGAL, r?.JAM, r?.JENIS_ABSEN), _s(r?.LOKASI_TUJUAN || r?.CATATAN), _s(r?.LATITUDE), _s(r?.LONGITUDE), _s(r?.ALAMAT), _s(r?.LINK_MAPS), _s(r?.LINK_FOTO),
         ]),
       },
     };
@@ -41788,6 +41899,7 @@ async function saveSiteCodeSetting(bypassPsw = false) {
     else if (state.activeView === "WA") await loadWaView();
     else if (state.activeView === "REKAP_FORM") await openRekapFormView(false);
     else if (state.activeView === "REKAP_NO_SURAT") await loadRekapNoSuratData(false);
+    else if (state.activeView === "ABSENSI") await openAbsensiView(false, true);
     else if (state.activeView === "LIBURNAS") await loadLiburnasList(false);
     if (res && res.synced) {
       showToast(`Site "${finalSite}" disimpan & disinkronkan (${res.rows || 0} baris)`);
@@ -47294,29 +47406,40 @@ async function saveSoPartPicRuleFromModal(ev) {
   const rtfVal = _normSoRtfFilter(document.getElementById("soPicRuleRtfSelect")?.value || "ALL");
   const rawMin = Number(document.getElementById("soPicRuleMinHargaInput")?.value || 0);
   const minVal = (Number.isFinite(rawMin) && rawMin > 0) ? Math.round(rawMin) : 0;
-  const btn = document.getElementById("btnSoPicRuleSave");
-  if (btn) btn.disabled = true;
-  try {
-    await ensureAppEngineReady();
-    const res = await _runWithLoader("Menyimpan aturan foto SO PART...", () => apiPost("/api/so_part/config", {
-      confirm_on_save: state.soPartConfirmOnSave !== false,
-      pic_rtf_filter: rtfVal,
-      pic_min_total_harga: minVal,
-    }), 0);
-    if (!res || !res.ok) {
-      if (!res?.cancelled_psw) showToast((res && res.error) || "Gagal menyimpan aturan foto SO PART", 3800);
-      return;
+  const prevRtf = _normSoRtfFilter(state.soPartPicRtfFilter || "ALL");
+  const prevMin = Number(state.soPartPicMinHarga || 0) || 0;
+
+  state.soPartPicRtfFilter = rtfVal;
+  state.soPartPicMinHarga = minVal;
+  renderSoPartPicRuleBadge();
+  closeModalWithBack("modalSoPartPicRules");
+  showToast("Aturan wajib foto SO PART disimpan", 2200);
+
+  (async () => {
+    try {
+      await ensureAppEngineReady();
+      const res = await apiPost("/api/so_part/config", {
+        confirm_on_save: state.soPartConfirmOnSave !== false,
+        pic_rtf_filter: rtfVal,
+        pic_min_total_harga: minVal,
+      });
+      if (!res || !res.ok) {
+        state.soPartPicRtfFilter = prevRtf;
+        state.soPartPicMinHarga = prevMin;
+        renderSoPartPicRuleBadge();
+        if (!res?.cancelled_psw) showToast((res && res.error) || "Gagal menyimpan aturan foto SO PART", 3800);
+        return;
+      }
+      state.soPartPicRtfFilter = _normSoRtfFilter(res.pic_rtf_filter ?? rtfVal);
+      state.soPartPicMinHarga = Number(res.pic_min_total_harga ?? minVal) || 0;
+      renderSoPartPicRuleBadge();
+    } catch (e) {
+      state.soPartPicRtfFilter = prevRtf;
+      state.soPartPicMinHarga = prevMin;
+      renderSoPartPicRuleBadge();
+      showToast(String(e?.message || e || "Gagal menyimpan aturan"), 3800);
     }
-    state.soPartPicRtfFilter = _normSoRtfFilter(res.pic_rtf_filter ?? rtfVal);
-    state.soPartPicMinHarga = Number(res.pic_min_total_harga ?? minVal) || 0;
-    renderSoPartPicRuleBadge();
-    closeModalWithBack("modalSoPartPicRules");
-    showToast("Aturan wajib foto SO PART berhasil disimpan online", 3000);
-  } catch (e) {
-    showToast(String(e?.message || e || "Gagal menyimpan aturan"), 3800);
-  } finally {
-    if (btn) btn.disabled = false;
-  }
+  })();
 }
 
 function renderSoPartViewTable() {
@@ -47415,52 +47538,28 @@ function _applySoPartPayloadToState(res) {
   if (res.pic_min_total_harga !== undefined) state.soPartPicMinHarga = Number(res.pic_min_total_harga || 0) || 0;
 }
 
-async function loadSoPartView(forceSync = true, waitOnline = true) {
+async function loadSoPartView(forceSync = true) {
   const seq = ++_soPartLoadSeq;
   renderSoPartConfirmSwitch();
-  await ensureAppEngineReady();
-  const cached = await apiGet("/api/so_part?include_users=1");
-  if (seq !== _soPartLoadSeq || state.activeView !== "SO_PART") return cached;
-  if (cached && cached.ok) {
-    _applySoPartPayloadToState(cached);
-  }
-  const hasCachedRows = Array.isArray(state.soPartRows) && state.soPartRows.length > 0;
-  if ((hasCachedRows && !waitOnline) || !forceSync) {
-    renderSoPartPicRuleBadge();
-    renderSoPartConfirmSwitch();
-    renderSoPartViewTable();
-  }
-  if (!forceSync) return cached;
-
-  const badge = document.getElementById("soPartSummaryBadge");
-  const syncBtn = document.getElementById("btnSoPartRefresh");
-  const runOnlineSync = async () => {
-    const res = await apiGet("/api/so_part?sync=1&include_users=1");
-    if (seq !== _soPartLoadSeq || state.activeView !== "SO_PART") return res;
-    if (res && res.ok) {
-      _applySoPartPayloadToState(res);
-      if (res.gsheet_sync && res.gsheet_sync.ok === false && res.gsheet_sync.error) {
-        showToast(`⚠️ Gagal mengambil data: ${res.gsheet_sync.error}`, 4500);
-      }
-    } else if (res && res.error) {
-      showToast(res.error, 4000);
+  const loadTxt = window.ONLINE_VIEWER_MODE ? "Memuat Data..." : "Mengambil Data...";
+  const res = await _runWithLoader(loadTxt, async () => {
+    await ensureAppEngineReady();
+    return apiGet(`/api/so_part?sync=${forceSync ? "1" : "0"}&include_users=1`);
+  }, 0);
+  if (seq !== _soPartLoadSeq || state.activeView !== "SO_PART") return res;
+  if (res && res.ok) {
+    _applySoPartPayloadToState(res);
+    if (res.gsheet_sync && res.gsheet_sync.ok === false && res.gsheet_sync.error) {
+      showToast(`⚠️ Gagal mengambil data: ${res.gsheet_sync.error}`, 4500);
     }
-    renderSoPartPicRuleBadge();
-    renderSoPartConfirmSwitch();
-    renderSoPartViewTable();
-    return res;
-  };
-
-  if (!hasCachedRows || waitOnline) {
-    const loadTxt = window.ONLINE_VIEWER_MODE ? "Memuat Data..." : "Mengambil Data...";
-    return await _runWithLoader(loadTxt, runOnlineSync, 0);
+  } else {
+    state.soPartRows = [];
+    if (res && res.error) showToast(res.error, 4000);
   }
-  if (badge) badge.textContent = `${state.soPartRows.length} part (menyinkronkan...)`;
-  if (syncBtn) syncBtn.classList.add("is-syncing");
-  runOnlineSync().finally(() => {
-    if (syncBtn) syncBtn.classList.remove("is-syncing");
-  });
-  return cached;
+  renderSoPartPicRuleBadge();
+  renderSoPartConfirmSwitch();
+  renderSoPartViewTable();
+  return res;
 }
 
 function renderSoPartConfirmSwitch() {
@@ -47516,27 +47615,37 @@ async function syncSoPartStockNow() {
     showToast("Menu SO PART khusus untuk site TSM.", 3500);
     return;
   }
-  await ensureAppEngineReady();
-  const res = await _runWithLoader("Mengirim stok TSM (tanpa menindih yang sudah SO)...", () => apiPost("/api/so_part/sync_stock", {}), 0);
-  if (!res || !res.ok) {
-    const msg = (res && res.error) || "Gagal sinkronisasi stok TSM ke SO PART";
-    showToast(msg, 5000);
-    if (res && res.need_gas_update) {
-      const goCfg = await _openPrintConfirmDialog(
-        "Script Perlu Diperbarui",
-        "<div>Aksi <b>SO PART</b> belum tersedia pada Web App script Anda. Salin script terbaru lalu Deploy New Version.</div>",
-        { yesLabel: "Buka Pengaturan", noLabel: "Tutup", showRekapBtn: false }
-      );
-      if (goCfg) openGsheetConfigModal();
+  const syncBtn = document.getElementById("btnSoPartRefresh");
+  if (syncBtn) syncBtn.classList.add("is-syncing");
+  showToast("Memperbarui stok TSM...", 1800);
+  (async () => {
+    try {
+      await ensureAppEngineReady();
+      const res = await apiPost("/api/so_part/sync_stock", {});
+      if (!res || !res.ok) {
+        const msg = (res && res.error) || "Gagal sinkronisasi stok TSM ke SO PART";
+        showToast(msg, 4500);
+        if (res && res.need_gas_update) {
+          const goCfg = await _openPrintConfirmDialog(
+            "Script Perlu Diperbarui",
+            "<div>Aksi <b>SO PART</b> belum tersedia pada Web App script Anda. Salin script terbaru lalu Deploy New Version.</div>",
+            { yesLabel: "Buka Pengaturan", noLabel: "Tutup", showRekapBtn: false }
+          );
+          if (goCfg) openGsheetConfigModal();
+        }
+        return;
+      }
+      state.soPartRows = Array.isArray(res.rows) ? res.rows : state.soPartRows;
+      if (res.stock_updated_at !== undefined) state.soPartStockUpdatedAt = String(res.stock_updated_at || "").trim();
+      renderSoPartViewTable();
+      const sr = res.sync_result || {};
+      showToast(`✅ Sync SO PART selesai (${Number(sr.total || state.soPartRows?.length || 0)} item, ${Number(sr.preserved_scanned || 0)} sudah SO tetap terjaga)`, 3600);
+    } catch (e) {
+      showToast(String(e?.message || e || "Gagal sinkronisasi stok TSM"), 4000);
+    } finally {
+      if (syncBtn) syncBtn.classList.remove("is-syncing");
     }
-    return res;
-  }
-  state.soPartRows = Array.isArray(res.rows) ? res.rows : state.soPartRows;
-  if (res.stock_updated_at !== undefined) state.soPartStockUpdatedAt = String(res.stock_updated_at || "").trim();
-  renderSoPartViewTable();
-  const sr = res.sync_result || {};
-  showToast(`✅ Sync SO PART selesai (${Number(sr.total || state.soPartRows?.length || 0)} item, ${Number(sr.preserved_scanned || 0)} sudah SO tetap terjaga)`, 4200);
-  return res;
+  })();
 }
 
 async function openSoPartView(pushHist = true) {
@@ -47551,18 +47660,18 @@ async function openSoPartView(pushHist = true) {
   document.body.dataset.view = "SO_PART";
   setPrintOrientation(true);
   document.getElementById("pageTitle").textContent = "SO PART (TSM)";
-  document.getElementById("pageSub").textContent = "Stock Opname Sparepart Teknisi & Gudang TSM (SO Berjalan)";
+  document.getElementById("pageSub").textContent = "Stock Opname Sparepart Lokasi Teknisi TSM (SO Berjalan)";
   _hideAllMainViews();
   const el = document.getElementById("soPartView");
   if (el) el.style.display = "flex";
   const tbody = document.getElementById("soPartTbody");
-  if (tbody && (!Array.isArray(state.soPartRows) || !state.soPartRows.length)) {
+  if (tbody) {
     tbody.innerHTML = `<tr><td colspan="12" style="text-align:center;color:var(--muted);padding:18px;">${window.ONLINE_VIEWER_MODE ? "Memuat Data..." : "Mengambil Data..."}</td></tr>`;
   }
   const tblWrap = el?.querySelector(".bk-table-scroll");
   if (tblWrap) { tblWrap.scrollLeft = 0; tblWrap.scrollTop = 0; }
   renderSidebar();
-  await loadSoPartView(true, false);
+  await loadSoPartView(true);
 }
 
 async function exportSoPartXlsx() {
@@ -47724,30 +47833,53 @@ async function saveSoPartUserForm(ev) {
   const inputPic = String(document.getElementById("soUserInputPic")?.value || "OFF").trim().toUpperCase() === "ON" ? "ON" : "OFF";
   if (!nik || !nama) { showToast("NIK dan Nama wajib diisi"); return; }
   if (!origNik && !password) { showToast("Password wajib diisi untuk user baru"); return; }
-  const btn = document.getElementById("btnSoUserSave");
-  if (btn) btn.disabled = true;
-  try {
-    const res = await _runWithLoader("Menyimpan USER SO...", () => apiPost("/api/so_part/users/save", {
-      orig_nik: origNik || nik,
-      nik,
-      nama,
-      site: "TSM",
-      jabatan,
-      status,
-      password,
-      input_pic: inputPic,
-    }), 0);
-    if (!res || !res.ok) {
-      showToast(res?.error || "Gagal menyimpan USER SO", 4000);
-      return;
+
+  const prevUsers = Array.isArray(state.soPartUsers) ? state.soPartUsers.map((x) => ({ ...x })) : [];
+  const matchIdx = prevUsers.findIndex((x) => String(x.nik || "").trim() === (origNik || nik));
+  const optUser = {
+    nik,
+    nama,
+    site: "TSM",
+    jabatan,
+    status,
+    password: password || (matchIdx >= 0 ? (prevUsers[matchIdx].password || "") : ""),
+    input_pic: inputPic === "ON",
+  };
+  const nextUsers = prevUsers.map((x) => ({ ...x }));
+  if (matchIdx >= 0) nextUsers[matchIdx] = { ...nextUsers[matchIdx], ...optUser };
+  else nextUsers.push(optUser);
+  state.soPartUsers = nextUsers;
+  closeModalWithBack("modalSoPartUserForm");
+  renderSoPartUsersTable();
+  showToast(`User SO ${nik} (${nama}) disimpan`, 2400);
+
+  (async () => {
+    try {
+      await ensureAppEngineReady();
+      const res = await apiPost("/api/so_part/users/save", {
+        orig_nik: origNik || nik,
+        nik,
+        nama,
+        site: "TSM",
+        jabatan,
+        status,
+        password,
+        input_pic: inputPic,
+      });
+      if (!res || !res.ok) {
+        state.soPartUsers = prevUsers;
+        renderSoPartUsersTable();
+        if (!res?.cancelled_psw) showToast(res?.error || "Gagal menyimpan USER SO", 4000);
+        return;
+      }
+      state.soPartUsers = Array.isArray(res.users) ? res.users : state.soPartUsers;
+      renderSoPartUsersTable();
+    } catch (e) {
+      state.soPartUsers = prevUsers;
+      renderSoPartUsersTable();
+      showToast(String(e?.message || e || "Gagal menyimpan USER SO"), 4000);
     }
-    state.soPartUsers = Array.isArray(res.users) ? res.users : state.soPartUsers;
-    closeModalWithBack("modalSoPartUserForm");
-    renderSoPartUsersTable();
-    showToast(`User SO ${nik} (${nama}) berhasil disimpan`, 3500);
-  } finally {
-    if (btn) btn.disabled = false;
-  }
+  })();
 }
 
 async function deleteSoPartUserByNik(nik) {
@@ -47759,14 +47891,31 @@ async function deleteSoPartUserByNik(nik) {
     { yesLabel: "Ya, Hapus", noLabel: "Batal", showRekapBtn: false }
   );
   if (!ok) return;
-  const res = await _runWithLoader("Menghapus USER SO...", () => apiPost("/api/so_part/users/delete", { nik: cleanNik }), 0);
-  if (!res || !res.ok) {
-    showToast(res?.error || "Gagal menghapus USER SO", 4000);
-    return;
-  }
-  state.soPartUsers = Array.isArray(res.users) ? res.users : state.soPartUsers;
+  const prevUsers = Array.isArray(state.soPartUsers) ? state.soPartUsers.map((x) => ({ ...x })) : [];
+  state.soPartUsers = prevUsers.filter((x) => String(x?.nik || "").trim() !== cleanNik);
   renderSoPartUsersTable();
-  showToast(`User SO ${cleanNik} dihapus`, 3000);
+  showToast(`User SO ${cleanNik} dihapus`, 2200);
+
+  (async () => {
+    try {
+      await ensureAppEngineReady();
+      const res = await apiPost("/api/so_part/users/delete", { nik: cleanNik });
+      if (!res || !res.ok) {
+        state.soPartUsers = prevUsers;
+        renderSoPartUsersTable();
+        if (!res?.cancelled_psw) showToast(res?.error || "Gagal menghapus USER SO", 4000);
+        return;
+      }
+      if (Array.isArray(res.users)) {
+        state.soPartUsers = res.users;
+        renderSoPartUsersTable();
+      }
+    } catch (e) {
+      state.soPartUsers = prevUsers;
+      renderSoPartUsersTable();
+      showToast(String(e?.message || e || "Gagal menghapus USER SO"), 4000);
+    }
+  })();
 }
 
 function _compressSoAdminFotoToBase64(file, maxDim = 900, quality = 0.74, targetMaxChars = 220000) {
@@ -47847,30 +47996,64 @@ function openSoPartAdminQtyModal(keySo) {
 }
 
 async function deleteSoPartEntryByKey(keySo) {
-  const row = (Array.isArray(state.soPartRows) ? state.soPartRows : []).find((r) => r.key_so === keySo);
-  if (!row) return;
+  const rowsAll = Array.isArray(state.soPartRows) ? state.soPartRows : [];
+  const rowIdx = rowsAll.findIndex((r) => r.key_so === keySo);
+  if (rowIdx < 0) return;
+  const row = rowsAll[rowIdx];
   const ok = await _openPrintConfirmDialog(
     "Hapus Data SO",
     `<div>Hapus hasil SO part <b>${escapeHtml(row.part)}</b> (${escapeHtml(row.nama_teknisi || "-")}) beserta foto yang tersimpan?</div>`,
     { yesLabel: "🗑 Hapus SO", noLabel: "Batal", showRekapBtn: false }
   );
   if (!ok) return;
-  const res = await _runWithLoader("Menghapus hasil SO & foto...", () => apiPost("/api/so_part/delete_so", {
-    key_so: row.key_so,
-    site: "TSM",
-    part: row.part,
-    nik: row.nik,
-    deskripsi_lokasi: row.deskripsi_lokasi,
-  }), 0);
-  if (!res || !res.ok) {
-    showToast((res && res.error) || "Gagal menghapus hasil SO", 4200);
-    return;
-  }
-  state.soPartRows = Array.isArray(res.rows) ? res.rows : state.soPartRows;
+
+  const prevSnapshot = { ...row };
+  state.soPartRows[rowIdx] = {
+    ...row,
+    qty_so: null,
+    selisih: null,
+    has_so: false,
+    so_by: "",
+    so_at: "",
+    link_foto: "",
+  };
   const mod = document.getElementById("modalSoPartQtyEdit");
   if (mod && mod.classList.contains("open")) closeModalWithBack("modalSoPartQtyEdit");
   renderSoPartViewTable();
-  showToast(`Hasil SO ${row.part} & foto berhasil dihapus`, 3200);
+  showToast(`Hasil SO ${row.part} dihapus`, 2200);
+
+  (async () => {
+    try {
+      await ensureAppEngineReady();
+      const res = await apiPost("/api/so_part/delete_so", {
+        key_so: row.key_so,
+        site: "TSM",
+        part: row.part,
+        nik: row.nik,
+        deskripsi_lokasi: row.deskripsi_lokasi,
+      });
+      if (!res || !res.ok) {
+        const curIdx = (state.soPartRows || []).findIndex((r) => r.key_so === keySo);
+        if (curIdx >= 0) {
+          state.soPartRows[curIdx] = prevSnapshot;
+          renderSoPartViewTable();
+        }
+        if (!res?.cancelled_psw) showToast((res && res.error) || "Gagal menghapus hasil SO", 4200);
+        return;
+      }
+      if (Array.isArray(res.rows)) {
+        state.soPartRows = res.rows;
+        renderSoPartViewTable();
+      }
+    } catch (e) {
+      const curIdx = (state.soPartRows || []).findIndex((r) => r.key_so === keySo);
+      if (curIdx >= 0) {
+        state.soPartRows[curIdx] = prevSnapshot;
+        renderSoPartViewTable();
+      }
+      showToast(String(e?.message || e || "Gagal menghapus hasil SO"), 4200);
+    }
+  })();
 }
 
 function deleteSoPartFromAdminModal() {
@@ -47890,58 +48073,111 @@ async function deleteAllSoPartResultsWithConfirm() {
     { yesLabel: "Ya, Hapus Semua", noLabel: "Batal", showRekapBtn: false }
   );
   if (!ok) return;
-  const res = await _runWithLoader("Menghapus semua hasil SO & foto...", () => apiPost("/api/so_part/delete_all_so", { site: "TSM" }), 0);
-  if (!res || !res.ok) {
-    if (!res?.cancelled_psw) showToast((res && res.error) || "Gagal menghapus semua hasil SO", 4200);
-    return;
-  }
-  state.soPartRows = Array.isArray(res.rows) ? res.rows : state.soPartRows;
+
+  const prevRows = rowsAll.map((r) => ({ ...r }));
+  state.soPartRows = rowsAll.map((r) => ({
+    ...r,
+    qty_so: null,
+    selisih: null,
+    has_so: false,
+    so_by: "",
+    so_at: "",
+    link_foto: "",
+  }));
   const mod = document.getElementById("modalSoPartQtyEdit");
   if (mod && mod.classList.contains("open")) closeModalWithBack("modalSoPartQtyEdit");
   renderSoPartViewTable();
-  showToast(`✅ Semua hasil SO (${Number(res.cleared_count || scannedCnt)} item) & foto berhasil dihapus`, 3600);
+  showToast(`✅ Semua hasil SO (${scannedCnt} item) dihapus`, 2600);
+
+  (async () => {
+    try {
+      await ensureAppEngineReady();
+      const res = await apiPost("/api/so_part/delete_all_so", { site: "TSM" });
+      if (!res || !res.ok) {
+        state.soPartRows = prevRows;
+        renderSoPartViewTable();
+        if (!res?.cancelled_psw) showToast((res && res.error) || "Gagal menghapus semua hasil SO", 4200);
+        return;
+      }
+      if (Array.isArray(res.rows)) {
+        state.soPartRows = res.rows;
+        renderSoPartViewTable();
+      }
+    } catch (e) {
+      state.soPartRows = prevRows;
+      renderSoPartViewTable();
+      showToast(String(e?.message || e || "Gagal menghapus semua hasil SO"), 4200);
+    }
+  })();
 }
 
 async function submitSoPartAdminQty(ev) {
   ev.preventDefault();
-  const row = (Array.isArray(state.soPartRows) ? state.soPartRows : []).find((r) => r.key_so === _soPartTargetKey);
-  if (!row) return;
+  const rowsAll = Array.isArray(state.soPartRows) ? state.soPartRows : [];
+  const rowIdx = rowsAll.findIndex((r) => r.key_so === _soPartTargetKey);
+  if (rowIdx < 0) return;
+  const row = rowsAll[rowIdx];
   const qtyVal = Number(document.getElementById("soAdminQtyInput")?.value);
   if (!Number.isFinite(qtyVal) || qtyVal < 0) { showToast("QTY SO harus angka >= 0"); return; }
-  const btn = document.getElementById("btnSoAdminQtySave");
-  if (btn) btn.disabled = true;
-  try {
-    let fotoB64 = "";
-    let fotoName = "";
-    const fObj = document.getElementById("soAdminFotoInput")?.files?.[0];
-    if (fObj) {
-      fotoB64 = await _compressSoAdminFotoToBase64(fObj);
-      fotoName = fObj.name || "";
-    }
-    const loadLabel = fotoB64 ? "Mengunggah foto & menyimpan QTY SO..." : "Menyimpan QTY SO...";
-    const res = await _runWithLoader(loadLabel, () => apiPost("/api/so_part/save_qty", {
-      key_so: row.key_so,
-      site: "TSM",
-      deskripsi_lokasi: row.deskripsi_lokasi,
-      part: row.part,
-      nik: row.nik,
-      qty_so: qtyVal,
-      so_by: "TSM",
-      foto_base64: fotoB64,
-      foto_name: fotoName,
-      link_foto: row.link_foto || "",
-    }), 0);
-    if (!res || !res.ok) {
-      showToast(res?.error || "Gagal menyimpan QTY SO", 4000);
-      return;
-    }
-    state.soPartRows = Array.isArray(res.rows) ? res.rows : state.soPartRows;
-    closeModalWithBack("modalSoPartQtyEdit");
-    renderSoPartViewTable();
-    showToast(`QTY SO ${row.part} disimpan (${qtyVal})`, 3200);
-  } finally {
-    if (btn) btn.disabled = false;
+
+  let fotoB64 = "";
+  let fotoName = "";
+  const fObj = document.getElementById("soAdminFotoInput")?.files?.[0];
+  if (fObj) {
+    fotoB64 = await _compressSoAdminFotoToBase64(fObj);
+    fotoName = fObj.name || "";
   }
+  const prevSnapshot = { ...row };
+  const avail = Number(row.qty_available) || 0;
+  state.soPartRows[rowIdx] = {
+    ...row,
+    qty_so: qtyVal,
+    has_so: true,
+    selisih: qtyVal - avail,
+    so_by: "TSM",
+    link_foto: fotoB64 || row.link_foto || "",
+  };
+  closeModalWithBack("modalSoPartQtyEdit");
+  renderSoPartViewTable();
+  showToast(`QTY SO ${row.part} disimpan (${qtyVal})`, 2200);
+
+  (async () => {
+    try {
+      await ensureAppEngineReady();
+      const res = await apiPost("/api/so_part/save_qty", {
+        key_so: row.key_so,
+        site: "TSM",
+        deskripsi_lokasi: row.deskripsi_lokasi,
+        part: row.part,
+        nik: row.nik,
+        qty_so: qtyVal,
+        so_by: "TSM",
+        foto_base64: fotoB64,
+        foto_name: fotoName,
+        link_foto: row.link_foto || "",
+      });
+      if (!res || !res.ok) {
+        const curIdx = (state.soPartRows || []).findIndex((r) => r.key_so === prevSnapshot.key_so);
+        if (curIdx >= 0) {
+          state.soPartRows[curIdx] = prevSnapshot;
+          renderSoPartViewTable();
+        }
+        if (!res?.cancelled_psw) showToast(res?.error || "Gagal menyimpan QTY SO", 4000);
+        return;
+      }
+      if (Array.isArray(res.rows)) {
+        state.soPartRows = res.rows;
+        renderSoPartViewTable();
+      }
+    } catch (e) {
+      const curIdx = (state.soPartRows || []).findIndex((r) => r.key_so === prevSnapshot.key_so);
+      if (curIdx >= 0) {
+        state.soPartRows[curIdx] = prevSnapshot;
+        renderSoPartViewTable();
+      }
+      showToast(String(e?.message || e || "Gagal menyimpan QTY SO"), 4000);
+    }
+  })();
 }
 
 function _refreshFbbNrManualSubText() {
@@ -56197,12 +56433,14 @@ function _ensureAbsensiViewDom() {
   const isOnl = !!window.ONLINE_VIEWER_MODE;
   const addKarSvg = `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`;
   const delAllSvg = `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>`;
-  const tabsHtml = `
+  const tabGroupHtml = `
       <div class="sla-tab-group">
         <button type="button" class="sla-tab-btn active" data-abstab="M ABSEN" onclick="switchAbsensiTab('M ABSEN')">REKAP ABSEN</button>
         <button type="button" class="sla-tab-btn" data-abstab="ABSEN PSR" onclick="switchAbsensiTab('ABSEN PSR')">ABSENSI PSR</button>
         <button type="button" class="sla-tab-btn" data-abstab="KARYAWAN" onclick="switchAbsensiTab('KARYAWAN')">DATA KARYAWAN</button>
       </div>
+  `;
+  const btnRowHtml = `
       <div class="wa-btn-row">
         <button type="button" id="btnAbsKarAdd" class="btn btn-blue btn-sm btn-icon-only" style="display:none;" onclick="onAbsensiAddClick()" title="Input Absensi" aria-label="Input Absensi">${addKarSvg}</button>
         <button type="button" id="btnAbsPsrDeleteAll" class="btn btn-danger btn-sm btn-icon-only" style="display:none;" onclick="deleteAllAbsenPsrWithConfirm()" title="Hapus Seluruh Data &amp; Foto Absensi PSR" aria-label="Hapus Semua Absensi PSR">${delAllSvg}</button>
@@ -56217,9 +56455,9 @@ function _ensureAbsensiViewDom() {
         <button type="button" class="btn btn-soft btn-sm" onclick="goBack()">← Kembali</button>
         <span class="view-bar-title">ABSENSI</span>
       </div>
-      ${isOnl ? tabsHtml : ""}
+      ${isOnl ? `${tabGroupHtml}${btnRowHtml}` : btnRowHtml}
     </div>
-    ${isOnl ? "" : `<div class="wa-subbar">${tabsHtml}</div>`}
+    ${isOnl ? "" : `<div id="absWaSubbar" class="wa-subbar">${tabGroupHtml}</div>`}
     <div id="absStatusBar" class="gsheet-sync-bar" style="margin-bottom:0;">
       <div class="gsheet-pill"><span id="absGsheetDot" class="gsheet-dot ok"></span><span id="absGsheetText">Rekap Absen, Absensi PSR, &amp; Data Karyawan aktif</span></div>
       <div id="absPeriodeInfo" style="display:none;font-size:11.5px;color:var(--muted);"></div>
@@ -56271,6 +56509,8 @@ async function openAbsensiView(pushHist = true, bypassPsw = false) {
   if (viewBarTitle) viewBarTitle.textContent = titleTxt;
   const tabGroupEl = document.querySelector("#absensiView .sla-tab-group");
   if (tabGroupEl) tabGroupEl.style.display = isTsmSite ? "" : "none";
+  const subbarEl = document.getElementById("absWaSubbar");
+  if (subbarEl) subbarEl.style.display = isTsmSite ? "" : "none";
   if (!isTsmSite) {
     absensiState.tab = "ABSEN PSR";
   } else if (!["M ABSEN", "ABSEN PSR", "KARYAWAN"].includes(absensiState.tab)) {
@@ -56931,9 +57171,8 @@ function _filterAbsenPsrRowsByActiveSite(rows) {
 
 function _renderAbsenPsrLoading() {
   if (absensiState.tab !== "ABSEN PSR") return;
-  const isTsmSite = String(state.siteCode || "TSM").trim().toUpperCase() === "TSM";
   const delAllPsrBtn = document.getElementById("btnAbsPsrDeleteAll");
-  if (delAllPsrBtn) delAllPsrBtn.style.display = isTsmSite ? "inline-flex" : "none";
+  if (delAllPsrBtn) delAllPsrBtn.style.display = "inline-flex";
   const addKarBtn = document.getElementById("btnAbsKarAdd");
   if (addKarBtn) addKarBtn.style.display = "none";
   const pMain = document.getElementById("absPanelMain");
@@ -56950,12 +57189,12 @@ function _renderAbsenPsrLoading() {
   if (!tbl) return;
   window.__absenPsrFilteredRows = [];
   const overlayOpen = !!document.getElementById("viewLoadingOverlay")?.classList?.contains("open");
-  tbl.querySelector("thead").innerHTML = `<tr class="hdr-titles"><th class="col-no" data-pop-no-filter="1">No</th><th data-pop-no-filter="1">Foto</th><th>Tanggal</th><th>Jam</th><th>Nama PSR</th><th>Site</th><th>Jenis</th><th>Lokasi / Alamat</th><th data-pop-no-filter="1">Aksi</th></tr>`;
+  tbl.querySelector("thead").innerHTML = `<tr class="hdr-titles"><th class="col-no" data-pop-no-filter="1">No</th><th data-pop-no-filter="1">Foto</th><th>Tanggal</th><th>Jam</th><th>Nama PSR</th><th>Site</th><th>Jenis</th><th>Keterangan</th><th>Lokasi / Alamat</th><th data-pop-no-filter="1">Aksi</th></tr>`;
   tbl.querySelector("tbody").innerHTML = overlayOpen
-    ? `<tr class="abs-psr-loading-row"><td colspan="9" style="text-align:center;padding:34px 12px;color:var(--muted);font-size:12px;font-weight:700;">Memuat data Absensi PSR...</td></tr>`
+    ? `<tr class="abs-psr-loading-row"><td colspan="10" style="text-align:center;padding:34px 12px;color:var(--muted);font-size:12px;font-weight:700;">Memuat data Absensi PSR...</td></tr>`
     : `
       <tr class="abs-psr-loading-row">
-        <td colspan="9" style="text-align:center;padding:34px 12px;">
+        <td colspan="10" style="text-align:center;padding:34px 12px;">
           <div class="dots-loader" aria-label="Memuat data Absensi PSR"><span></span><span></span><span></span></div>
           <div style="margin-top:8px;font-size:12px;font-weight:700;color:var(--muted);">Memuat data Absensi PSR...</div>
         </td>
@@ -57037,12 +57276,48 @@ async function saveAbsenPsrGasConfig() {
   }
 }
 
+function _computeAbsenPsrKetStatus(tanggal, jam, jenis) {
+  const sTgl = String(tanggal || "").trim();
+  const sJam = String(jam || "").trim();
+  const sJenis = String(jenis || "").trim().toUpperCase();
+  if (!sTgl || !sJam || !sJenis) return { code: "-", label: "-", cls: "muted" };
+  let y = 0, m = 0, d = 0;
+  const mIso = sTgl.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+  const mDmy = sTgl.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
+  if (mIso) {
+    y = Number(mIso[1]); m = Number(mIso[2]); d = Number(mIso[3]);
+  } else if (mDmy) {
+    d = Number(mDmy[1]); m = Number(mDmy[2]); y = Number(mDmy[3]);
+  }
+  const mTime = sJam.match(/(\d{1,2})[:.](\d{2})/);
+  if (!y || m < 1 || m > 12 || d < 1 || d > 31 || !mTime) {
+    return { code: "-", label: "-", cls: "muted" };
+  }
+  const dt = new Date(y, m - 1, d);
+  if (Number.isNaN(dt.getTime())) return { code: "-", label: "-", cls: "muted" };
+  const day = dt.getDay();
+  if (day === 0) return { code: "-", label: "-", cls: "muted" };
+  const mins = Number(mTime[1]) * 60 + Number(mTime[2]);
+  if (sJenis.includes("MASUK") || sJenis === "IN" || sJenis === "DATANG") {
+    return mins > (8 * 60 + 30)
+      ? { code: "TELAT", label: "TELAT", cls: "telat" }
+      : { code: "TEPAT WAKTU", label: "TEPAT WAKTU", cls: "aman" };
+  }
+  if (sJenis.includes("PULANG") || sJenis.includes("KELUAR") || sJenis === "OUT") {
+    const limitMins = day === 6 ? (14 * 60 + 30) : (16 * 60 + 30);
+    return mins < limitMins
+      ? { code: "PULANG AWAL", label: "PULANG AWAL", cls: "pulang" }
+      : { code: "TEPAT WAKTU", label: "TEPAT WAKTU", cls: "aman" };
+  }
+  return { code: "-", label: "-", cls: "muted" };
+}
+
 function renderAbsenPsrTab() {
   if (absensiState.tab !== "ABSEN PSR") return;
   const curSite = String(state.siteCode || "TSM").trim().toUpperCase() || "TSM";
   const isTsmSite = curSite === "TSM";
   const delAllPsrBtn = document.getElementById("btnAbsPsrDeleteAll");
-  if (delAllPsrBtn) delAllPsrBtn.style.display = isTsmSite ? "inline-flex" : "none";
+  if (delAllPsrBtn) delAllPsrBtn.style.display = "inline-flex";
   const addKarBtn = document.getElementById("btnAbsKarAdd");
   if (addKarBtn) addKarBtn.style.display = "none";
   const pMain = document.getElementById("absPanelMain");
@@ -57068,16 +57343,18 @@ function renderAbsenPsrTableOnly() {
     if (mFilter && !String(r.TANGGAL || "").startsWith(mFilter)) return false;
     if (jFilter !== "ALL" && String(r.JENIS_ABSEN || "").toUpperCase() !== jFilter) return false;
     if (q) {
-      const hay = `${r.NAMA_PSR || ""} ${r.NIK || ""} ${r.SITE || ""} ${r.TANGGAL || ""} ${r.ALAMAT || ""} ${r.LOKASI_TUJUAN || ""}`.toLowerCase();
+      const ks = _computeAbsenPsrKetStatus(r.TANGGAL, r.JAM, r.JENIS_ABSEN).label;
+      const hay = `${r.NAMA_PSR || ""} ${r.NIK || ""} ${r.SITE || ""} ${r.TANGGAL || ""} ${ks} ${r.ALAMAT || ""} ${r.LOKASI_TUJUAN || ""}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
   });
   window.__absenPsrFilteredRows = filtered;
-  tbl.querySelector("thead").innerHTML = `<tr class="hdr-titles"><th class="col-no" data-pop-no-filter="1">No</th><th data-pop-no-filter="1">Foto</th><th>Tanggal</th><th>Jam</th><th>Nama PSR</th><th>Site</th><th>Jenis</th><th>Lokasi / Alamat</th><th data-pop-no-filter="1">Aksi</th></tr>`;
+  tbl.querySelector("thead").innerHTML = `<tr class="hdr-titles"><th class="col-no" data-pop-no-filter="1">No</th><th data-pop-no-filter="1">Foto</th><th>Tanggal</th><th>Jam</th><th>Nama PSR</th><th>Site</th><th>Jenis</th><th>Keterangan</th><th>Lokasi / Alamat</th><th data-pop-no-filter="1">Aksi</th></tr>`;
   tbl.querySelector("tbody").innerHTML = filtered.length
     ? filtered.map((r, i) => {
         const thumb = r.THUMB_URL || (r.FILE_ID ? `https://drive.google.com/thumbnail?id=${encodeURIComponent(r.FILE_ID)}&sz=w300` : "");
+        const ketStat = _computeAbsenPsrKetStatus(r.TANGGAL, r.JAM, r.JENIS_ABSEN);
         return `
           <tr style="cursor:pointer;" onclick="openAbsenPsrDetailModal(${i})">
             <td class="col-no">${i + 1}</td>
@@ -57087,6 +57364,7 @@ function renderAbsenPsrTableOnly() {
             <td><b>${escapeHtml(r.NAMA_PSR || "-")}</b>${r.NIK ? `<br><small style="color:var(--muted);">${escapeHtml(r.NIK)}</small>` : ""}</td>
             <td>${escapeHtml(r.SITE || "TSM")}</td>
             <td><span class="badge-jenis" style="padding:2px 6px;border-radius:999px;font-size:10px;font-weight:800;background:${r.JENIS_ABSEN === "PULANG" ? "#fef3c7" : "#dcfce7"};color:${r.JENIS_ABSEN === "PULANG" ? "#b45309" : "#15803d"};">${escapeHtml(r.JENIS_ABSEN || "-")}</span></td>
+            <td style="text-align:center;"><span class="absh-badge ${escapeHtml(ketStat.cls)}">${escapeHtml(ketStat.label)}</span></td>
             <td style="max-width:220px;white-space:normal;">${r.LOKASI_TUJUAN ? `<b>${escapeHtml(r.LOKASI_TUJUAN)}</b> • ` : ""}${escapeHtml(r.ALAMAT || `${r.LATITUDE || ""}, ${r.LONGITUDE || ""}`)}</td>
             <td onclick="event.stopPropagation()" style="white-space:nowrap;">
               ${r.LINK_MAPS ? `<a class="btn btn-xs btn-soft" href="${escapeHtml(r.LINK_MAPS)}" target="_blank" rel="noopener">🗺 Maps</a> ` : ""}
@@ -57096,7 +57374,7 @@ function renderAbsenPsrTableOnly() {
           </tr>
         `;
       }).join("")
-    : `<tr><td colspan="9" style="text-align:center;padding:24px;color:var(--muted);">Belum ada data Absen PSR</td></tr>`;
+    : `<tr><td colspan="10" style="text-align:center;padding:24px;color:var(--muted);">Belum ada data Absen PSR</td></tr>`;
   _resetModalPopupTableStates("absensiView");
   _attachModalPopupTables("absensiView");
 }
@@ -57296,12 +57574,13 @@ function openAbsenPsrDetailModal(idx) {
     document.body.appendChild(wrap);
   }
   const thumb = r.THUMB_URL || (r.FILE_ID ? `https://drive.google.com/thumbnail?id=${encodeURIComponent(r.FILE_ID)}&sz=w1000` : "");
+  const ketStat = _computeAbsenPsrKetStatus(r.TANGGAL, r.JAM, r.JENIS_ABSEN);
   document.getElementById("absPsrModalTitle").textContent = `${r.NAMA_PSR || "-"} • ${r.JENIS_ABSEN || "-"}`;
   const bodyEl = document.getElementById("absPsrModalBody");
   bodyEl.innerHTML = `
     ${thumb ? `<img class="abs-detail-thumb" src="${escapeHtml(thumb)}" alt="Foto Absen PSR" onclick="openAbsenPsrLightbox(this.getAttribute('src'))" title="Klik gambar untuk perbesar / rotasi" />` : ""}
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 8px;font-size:11.5px;margin-bottom:6px;">
-      <div><b>Tanggal / Jam:</b><br>${escapeHtml(r.TANGGAL || "-")} ${escapeHtml(r.JAM || "-")}</div>
+      <div><b>Tanggal / Jam:</b><br>${escapeHtml(r.TANGGAL || "-")} ${escapeHtml(r.JAM || "-")} <span class="absh-badge ${escapeHtml(ketStat.cls)}" style="margin-left:4px;">${escapeHtml(ketStat.label)}</span></div>
       <div><b>NIK / Site:</b><br>${escapeHtml(r.NIK || "-")} / ${escapeHtml(r.SITE || "-")}</div>
       <div><b>Keterangan:</b><br>${escapeHtml(r.LOKASI_TUJUAN || r.CATATAN || "-")}</div>
       <div><b>Koordinat:</b><br>${escapeHtml(r.LATITUDE || "-")}, ${escapeHtml(r.LONGITUDE || "-")} (±${escapeHtml(r.AKURASI_M || "-")}m)</div>
@@ -57318,28 +57597,44 @@ function openAbsenPsrDetailModal(idx) {
 }
 
 async function deleteAllAbsenPsrWithConfirm() {
+  const curSite = String(state.siteCode || "TSM").trim().toUpperCase() || "TSM";
   const ok = await _openPrintConfirmDialog(
-    "Hapus Seluruh Data Absensi PSR",
-    `<div>Apakah Anda yakin ingin menghapus <b>SELURUH data riwayat</b> dan <b>seluruh foto absensi PSR</b>?<br><br><small style="color:#dc2626;">Semua baris absensi PSR dan seluruh foto absensi PSR akan dihapus permanen.</small></div>`,
+    `Hapus Seluruh Data Absensi PSR (${curSite})`,
+    `<div>Apakah Anda yakin ingin menghapus <b>SELURUH data riwayat</b> dan <b>seluruh foto absensi PSR</b> untuk site <b>${escapeHtml(curSite)}</b>?<br><br><small style="color:#dc2626;">Semua baris &amp; foto absensi PSR milik site ${escapeHtml(curSite)} akan dihapus permanen.</small></div>`,
     { yesLabel: "🗑 Ya, Hapus Semua", noLabel: "Batal", showRekapBtn: false }
   );
   if (!ok) return;
-  const res = await _runWithLoader("Menghapus seluruh data & foto Absen PSR...", () => apiPost("/api/absen_psr/delete_all", {}), 0);
-  if (!res || !res.ok) {
-    if (!res?.cancelled_psw) {
-      if (res?.need_gas_update) {
-        showToast("⚠️ Script Web App Absen PSR perlu diperbarui (Deploy New Version absen_psr/Code.gs) agar hapus berfungsi.", 5500);
-      } else {
-        showToast((res && res.error) || "Gagal menghapus seluruh data Absen PSR", 4200);
-      }
-    }
-    return;
-  }
-  absensiState.items["ABSEN PSR"] = [];
+
+  const prevRows = Array.isArray(absensiState.items["ABSEN PSR"]) ? absensiState.items["ABSEN PSR"].slice() : [];
+  absensiState.items["ABSEN PSR"] = prevRows.filter(
+    (r) => (String(r?.SITE || "TSM").trim().toUpperCase() || "TSM") !== curSite
+  );
   const mod = document.getElementById("modalAbsenPsrPhoto");
   if (mod && mod.classList.contains("open")) closeModalWithBack("modalAbsenPsrPhoto");
   renderAbsenPsrTab();
-  showToast(`✅ Seluruh data (${Number(res.deleted_rows || 0)}) & foto (${Number(res.trashed_files || 0)}) Absen PSR berhasil dihapus`, 3800);
+  showToast(`✅ Seluruh data Absensi PSR (${curSite}) dihapus`, 2600);
+
+  (async () => {
+    try {
+      await ensureAppEngineReady();
+      const res = await apiPost("/api/absen_psr/delete_all", { site: curSite });
+      if (!res || !res.ok) {
+        absensiState.items["ABSEN PSR"] = prevRows;
+        renderAbsenPsrTab();
+        if (!res?.cancelled_psw) {
+          if (res?.need_gas_update) {
+            showToast("⚠️ Script Web App Absen PSR perlu diperbarui (Deploy New Version absen_psr/Code.gs) agar hapus berfungsi.", 5500);
+          } else {
+            showToast((res && res.error) || "Gagal menghapus seluruh data Absen PSR", 4200);
+          }
+        }
+      }
+    } catch (e) {
+      absensiState.items["ABSEN PSR"] = prevRows;
+      renderAbsenPsrTab();
+      showToast(String(e?.message || e || "Gagal menghapus seluruh data Absen PSR"), 4200);
+    }
+  })();
 }
 
 async function deleteAbsenPsrSingleRow(idx) {
@@ -57351,29 +57646,47 @@ async function deleteAbsenPsrSingleRow(idx) {
     { yesLabel: "🗑 Ya, Hapus", noLabel: "Batal", showRekapBtn: false }
   );
   if (!ok) return;
-  const res = await _runWithLoader("Menghapus data & foto Absen PSR...", () => apiPost("/api/absen_psr/delete", {
-    id: r.ID || "",
-    tanggal: r.TANGGAL || "",
-    jam: r.JAM || "",
-    nama_psr: r.NAMA_PSR || "",
-    file_id: r.FILE_ID || "",
-    link_foto: r.LINK_FOTO || "",
-  }), 0);
-  if (!res || !res.ok) {
-    if (!res?.cancelled_psw) {
-      if (res?.need_gas_update) {
-        showToast("⚠️ Script Web App Absen PSR perlu diperbarui (Deploy New Version absen_psr/Code.gs).", 5000);
-      } else {
-        showToast((res && res.error) || "Gagal menghapus data Absen PSR", 4000);
-      }
-    }
-    return;
-  }
-  absensiState.items["ABSEN PSR"] = Array.isArray(res.rows) ? res.rows : (absensiState.items["ABSEN PSR"] || []).filter((x) => x !== r);
+
+  const prevRows = Array.isArray(absensiState.items["ABSEN PSR"]) ? absensiState.items["ABSEN PSR"].slice() : [];
+  absensiState.items["ABSEN PSR"] = prevRows.filter((x) => x !== r);
   const mod = document.getElementById("modalAbsenPsrPhoto");
   if (mod && mod.classList.contains("open")) closeModalWithBack("modalAbsenPsrPhoto");
   renderAbsenPsrTab();
-  showToast("✅ Data & foto Absen PSR berhasil dihapus", 3000);
+  showToast("✅ Data Absensi PSR dihapus", 2400);
+
+  (async () => {
+    try {
+      await ensureAppEngineReady();
+      const res = await apiPost("/api/absen_psr/delete", {
+        id: r.ID || "",
+        tanggal: r.TANGGAL || "",
+        jam: r.JAM || "",
+        nama_psr: r.NAMA_PSR || "",
+        file_id: r.FILE_ID || "",
+        link_foto: r.LINK_FOTO || "",
+      });
+      if (!res || !res.ok) {
+        absensiState.items["ABSEN PSR"] = prevRows;
+        renderAbsenPsrTab();
+        if (!res?.cancelled_psw) {
+          if (res?.need_gas_update) {
+            showToast("⚠️ Script Web App Absen PSR perlu diperbarui (Deploy New Version absen_psr/Code.gs).", 5000);
+          } else {
+            showToast((res && res.error) || "Gagal menghapus data Absen PSR", 4000);
+          }
+        }
+        return;
+      }
+      if (Array.isArray(res.rows)) {
+        absensiState.items["ABSEN PSR"] = _filterAbsenPsrRowsByActiveSite(res.rows);
+        renderAbsenPsrTab();
+      }
+    } catch (e) {
+      absensiState.items["ABSEN PSR"] = prevRows;
+      renderAbsenPsrTab();
+      showToast(String(e?.message || e || "Gagal menghapus data Absen PSR"), 4000);
+    }
+  })();
 }
 
 async function submitKaryawanEntry() {
@@ -58013,6 +58326,8 @@ function renderUmNasIndoorTable() {
   if (!tbody) return;
   if (!filtered.length) {
     tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:18px;color:var(--muted);">Belum ada data karyawan.</td></tr>`;
+    const indoorTblEmpty = document.getElementById("tblUmNasIndoor");
+    if (indoorTblEmpty) _attachPopupTable(indoorTblEmpty, "umNasView", "tblUmNasIndoor");
     return;
   }
   tbody.innerHTML = filtered.map((de, idx) => {
@@ -58178,6 +58493,8 @@ function renderUmNasDataTable() {
   if (!tbody) return;
   if (!filtered.length) {
     tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;padding:18px;color:var(--muted);">Belum ada data karyawan sesuai filter.</td></tr>`;
+    const dataTblEmpty = document.getElementById("tblUmNasData");
+    if (dataTblEmpty) _attachPopupTable(dataTblEmpty, "umNasView", "tblUmNasData");
     return;
   }
   const dayShort = { 1: "Sen", 2: "Sel", 3: "Rab", 4: "Kam", 5: "Jum", 6: "Sab" };
@@ -58482,6 +58799,8 @@ function renderUmNasTableOnly() {
   if (!tbody) return;
   if (!filtered.length) {
     tbody.innerHTML = `<tr><td colspan="${umNasState.editMode ? 15 : 14}" style="text-align:center;color:var(--muted);padding:18px;">Belum ada data teknisi / driver di Output Teknisi.</td></tr>`;
+    const umTblEmpty = document.getElementById("tblUmNas");
+    if (umTblEmpty) _attachPopupTable(umTblEmpty, "umNasView", "tblUmNas");
     return;
   }
   const jOpts = ["INDOOR", "OUTDOOR", "DRIVER", "STAFF PART"];
@@ -58532,10 +58851,8 @@ function renderUmNasTableOnly() {
       </tr>
     `;
   }).join("");
-  if (!umNasState.editMode) {
-    const umTbl = document.getElementById("tblUmNas");
-    if (umTbl) _attachPopupTable(umTbl, "umNasView", "tblUmNas");
-  }
+  const umTbl = document.getElementById("tblUmNas");
+  if (umTbl) _attachPopupTable(umTbl, "umNasView", "tblUmNas");
 }
 
 function onUmNasCellEdit(idx, field, val) {
